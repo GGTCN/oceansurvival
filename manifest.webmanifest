@@ -1,0 +1,17 @@
+{
+  "name": "Ocean Survival: Deep Horizon",
+  "short_name": "Ocean Survival",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#01070c",
+  "theme_color": "#01070c",
+  "description": "Build your sea base with your own hands. v5.0",
+  "icons": [
+    {
+      "src": "https://i.ibb.co/KctxHWn9/photo-output.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
