@@ -1,2531 +1,1782 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OCEAN SURVIVAL | ggtcn</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
-    <style>
-        * {
-            user-select: none;
-            -webkit-user-select: none;
-            box-sizing: border-box;
-        }
-        html, body {
-            margin: 0;
-            padding: 0;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            background-color: #03111c;
-            font-family: 'Inter', 'Noto Sans TC', sans-serif;
-        }
-        .font-tech {
-            font-family: 'Rajdhani', 'Noto Sans TC', sans-serif;
-        }
-        /* Ocean Survival 風格深海玻璃擬態 UI */
-        .os-glass {
-            background: linear-gradient(160deg, rgba(10, 24, 38, 0.84) 0%, rgba(6, 15, 25, 0.92) 100%);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(125, 211, 252, 0.22);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-        }
-        .os-glass-light {
-            background: rgba(15, 35, 54, 0.72);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(148, 163, 184, 0.2);
-        }
-        .os-btn-primary {
-            background: linear-gradient(180deg, #06b6d4 0%, #0284c7 100%);
-            border: 1px solid #67e8f9;
-            box-shadow: 0 0 24px rgba(6, 182, 212, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.4);
-            transition: all 0.16s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .os-btn-primary:hover {
-            transform: translateY(-2px) scale(1.015);
-            filter: brightness(1.1);
-            box-shadow: 0 0 34px rgba(34, 211, 238, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.6);
-        }
-        .os-btn-primary:active {
-            transform: translateY(1px) scale(0.99);
-        }
-        .os-btn-secondary {
-            background: rgba(12, 28, 44, 0.82);
-            border: 1px solid rgba(125, 211, 252, 0.28);
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
-            transition: all 0.15s ease;
-        }
-        .os-btn-secondary:hover {
-            background: rgba(20, 48, 72, 0.9);
-            border-color: rgba(56, 189, 248, 0.65);
-            transform: translateY(-1px);
-        }
-        /* 快捷欄格子 */
-        .hotbar-slot {
-            background: rgba(8, 20, 32, 0.78);
-            border: 1.5px solid rgba(148, 163, 184, 0.25);
-            transition: all 0.14s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .hotbar-slot:hover {
-            border-color: rgba(125, 211, 252, 0.55);
-            background: rgba(14, 34, 52, 0.88);
-        }
-        .hotbar-slot.active {
-            background: linear-gradient(180deg, rgba(14, 116, 144, 0.55) 0%, rgba(8, 51, 68, 0.85) 100%);
-            border-color: #38bdf8;
-            transform: translateY(-5px) scale(1.06);
-            box-shadow: 0 0 20px rgba(56, 189, 248, 0.55), inset 0 0 12px rgba(56, 189, 248, 0.25);
-        }
-        .vital-bar-track {
-            background: rgba(4, 12, 20, 0.85);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.7);
-        }
-        .vital-bar-fill {
-            transition: width 0.25s ease-out;
-        }
-        .keycap {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-width: 22px;
-            height: 22px;
-            padding: 0 6px;
-            font-size: 11px;
-            font-weight: 800;
-            color: #e0f2fe;
-            background: rgba(15, 35, 54, 0.95);
-            border: 1px solid rgba(56, 189, 248, 0.45);
-            border-bottom-width: 2.5px;
-            border-radius: 5px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.5);
-        }
-        /* 水下濾鏡與危險紅光 */
-        #underwater-tint {
-            background: radial-gradient(circle at center, rgba(6, 182, 212, 0.28) 0%, rgba(3, 45, 78, 0.78) 100%);
-            backdrop-filter: blur(2px);
-        }
-        @keyframes sharkPulse {
-            0%, 100% { box-shadow: inset 0 0 0px rgba(239, 68, 68, 0); }
-            50% { box-shadow: inset 0 0 70px rgba(239, 68, 68, 0.52); }
-        }
-        .danger-vignette {
-            animation: sharkPulse 1.1s infinite;
-        }
-        ::-webkit-scrollbar { width: 5px; height: 5px; }
-        ::-webkit-scrollbar-track { background: rgba(6, 16, 26, 0.6); }
-        ::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.35); border-radius: 99px; }
-        ::-webkit-scrollbar-thumb:hover { background: rgba(56, 189, 248, 0.65); }
-    </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+  <meta name="theme-color" content="#050b12" />
+  <title>Ocean Survival: Deep Horizon - 中文版 (ggtcn)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --appW: 100vw;
+      --appH: 100vh;
+      --vvT: 0px;
+      --vvL: 0px;
+      --accent: #f59e0b;
+      --danger: #ef4444;
+      --ocean-deep: #04101a;
+      --ocean-mid: #082336;
+      --panel-bg: rgba(7, 17, 27, 0.88);
+      --panel-border: rgba(148, 163, 184, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--ocean-deep);
+      color: #f1f5f9;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    #gameCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+      cursor: crosshair;
+    }
+
+    .ocean-scanlines {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0) 0px,
+        rgba(255, 255, 255, 0) 2px,
+        rgba(0, 0, 0, 0.12) 3px,
+        rgba(0, 0, 0, 0.12) 4px
+      );
+      opacity: 0.45;
+    }
+
+    .lag-jitter {
+      animation: frameStutterJitter 0.14s steps(2, end) 2;
+    }
+
+    @keyframes frameStutterJitter {
+      0% { transform: translate(0, 0) skewX(0deg); filter: hue-rotate(0deg); }
+      35% { transform: translate(-4px, 2px) skewX(-1deg); filter: hue-rotate(12deg); }
+      70% { transform: translate(4px, -2px) skewX(1deg); filter: hue-rotate(-10deg); }
+      100% { transform: translate(0, 0) skewX(0deg); filter: hue-rotate(0deg); }
+    }
+
+    #uiLayer {
+      position: fixed;
+      top: var(--vvT);
+      left: var(--vvL);
+      width: var(--appW);
+      height: var(--appH);
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    #uiLayer .interactive,
+    .modal-backdrop,
+    .screen-overlay,
+    #loadingScreen,
+    #serverAlertModal {
+      pointer-events: auto;
+    }
+
+    .glass-panel {
+      background: var(--panel-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--panel-border);
+      border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .company-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: #fef08a;
+      background: linear-gradient(90deg, rgba(14, 116, 144, 0.35), rgba(217, 119, 6, 0.35));
+      border: 1px solid rgba(251, 191, 36, 0.5);
+    }
+
+    .lag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+    }
+
+    .btn-action {
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 700;
+      transition: transform 0.08s ease, background-color 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
+    }
+
+    .btn-action:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary-amber {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #090d16;
+      border: 1px solid #fcd34d;
+    }
+
+    .btn-primary-amber:hover {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    }
+
+    .btn-ghost {
+      background: rgba(30, 41, 59, 0.72);
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(51, 65, 85, 0.85);
+      border-color: rgba(248, 250, 252, 0.35);
+    }
+
+    #joystickZone {
+      position: fixed;
+      left: 18px;
+      bottom: 18px;
+      width: 116px;
+      height: 116px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      touch-action: none;
+    }
+
+    #joystickKnob {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 44px;
+      height: 44px;
+      margin-left: -22px;
+      margin-top: -22px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.85);
+      border: 2px solid #fef3c7;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+    }
+
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.5);
+      border-radius: 999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.4);
+      border-radius: 999px;
+    }
+  </style>
 </head>
 <body>
+  <!-- 主游戏画布 -->
+  <canvas id="gameCanvas"></canvas>
+  <div class="ocean-scanlines" aria-hidden="true"></div>
 
-    <!-- 3D WebGL 渲染畫布 -->
-    <div id="webgl-container" class="fixed inset-0 w-full h-full z-0"></div>
+  <!-- 顶层 UI 容器 -->
+  <div id="uiLayer" class="flex flex-col justify-between p-3 sm:p-4">
+    <!-- 游玩 HUD -->
+    <div id="hudTop" class="hidden flex flex-wrap items-start justify-between gap-2">
+      <!-- 生命与状态条 -->
+      <div class="glass-panel interactive p-3 w-full sm:w-72 space-y-2">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-bold text-amber-300 flex items-center gap-1.5">
+            <span>生存状态</span>
+            <span class="company-badge" style="padding:1px 6px;font-size:10px;">ggtcn</span>
+          </span>
+          <span id="hudClock" class="text-slate-300 font-mono">DAY 1 · 06:00</span>
+        </div>
 
-    <!-- 水下視覺濾鏡 (落水游泳時啟動) -->
-    <div id="underwater-tint" class="fixed inset-0 z-10 pointer-events-none hidden transition-opacity duration-300"></div>
-
-    <!-- 危險 / 鯊魚攻擊 / 瀕死邊緣泛紅 -->
-    <div id="danger-vignette" class="fixed inset-0 z-10 pointer-events-none hidden danger-vignette"></div>
-
-    <!-- ==================== 1. 載入畫面 ==================== -->
-    <div id="loading-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#030e17] text-white transition-opacity duration-700">
-        <div class="mb-6 relative">
-            <div class="w-20 h-20 rounded-2xl bg-gradient-to-tr from-sky-600 to-cyan-400 flex items-center justify-center shadow-[0_0_40px_rgba(6,182,212,0.45)]">
-                <svg class="w-11 h-11 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M2 16c2.5-2 5-2 7.5 0s5 2 7.5 0 4.5-2 5-1.5M2 20c2.5-2 5-2 7.5 0s5 2 7.5 0 4.5-2 5-1.5M12 3v9m0 0l-3-3m3 3l3-3"/>
-                </svg>
+        <div class="space-y-1.5 text-xs">
+          <div>
+            <div class="flex justify-between mb-0.5"><span>生命值 HP</span><span id="valHp">100</span></div>
+            <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+              <div id="barHp" class="h-full bg-rose-500 transition-all duration-150" style="width:100%"></div>
             </div>
-        </div>
-        <h1 class="font-tech text-4xl sm:text-5xl font-bold tracking-[0.18em] text-white mb-1">
-            OCEAN <span class="text-cyan-400">SURVIVAL</span>
-        </h1>
-        <div class="px-3 py-0.5 rounded-full bg-cyan-950/80 border border-cyan-500/30 text-[11px] font-bold tracking-[0.25em] text-cyan-300 mb-8">
-            BY GGTCN
+          </div>
+          <div>
+            <div class="flex justify-between mb-0.5"><span>口渴度</span><span id="valThirst">74</span></div>
+            <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+              <div id="barThirst" class="h-full bg-sky-400 transition-all duration-150" style="width:74%"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-0.5"><span>饥饿度</span><span id="valHunger">78</span></div>
+            <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+              <div id="barHunger" class="h-full bg-amber-400 transition-all duration-150" style="width:78%"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-0.5"><span>精神值</span><span id="valSanity">82</span></div>
+            <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+              <div id="barSanity" class="h-full bg-purple-400 transition-all duration-150" style="width:82%"></div>
+            </div>
+          </div>
         </div>
 
-        <div class="w-64 sm:w-80 h-1.5 bg-slate-900 rounded-full overflow-hidden border border-slate-800 mb-3">
-            <div id="load-progress" class="h-full bg-gradient-to-r from-sky-500 via-cyan-400 to-teal-300 w-0 transition-all duration-300"></div>
+        <div class="pt-1 border-t border-slate-700/70 flex items-center justify-between text-xs">
+          <span class="text-amber-300 font-bold">◈ <b id="hudCoins">0</b> 金币</span>
+          <span class="text-slate-400" id="hudRaftInfo">木筏 Lv.1 · 竿 Lv.1</span>
         </div>
-        <p id="load-status" class="text-xs text-slate-400 tracking-wide">Initializing Gerstner Ocean Shaders...</p>
+      </div>
 
-        <div class="absolute bottom-6 text-center text-[11px] text-slate-500 tracking-wider">
-            © ggtcn — All Rights Reserved
+      <!-- 中央任务与提示 -->
+      <div class="hidden md:flex flex-col items-center gap-2 max-w-md text-center">
+        <div class="glass-panel px-4 py-2 text-xs">
+          <div class="text-amber-300 font-bold">当前目标：<span id="hudQuestTitle">打捞漂流物、钓鱼或击退鲨鱼（3 次）</span></div>
+          <div id="hudQuestProgress" class="text-slate-300 mt-0.5">进度：0 / 3 · 所属公司：ggtcn</div>
         </div>
+        <div id="hudBannerMsg" class="hidden px-3 py-1.5 rounded-xl bg-rose-950/90 border border-rose-400/50 text-rose-200 text-xs font-bold shadow-lg"></div>
+      </div>
+
+      <!-- 右侧性能/卡顿监控与功能按钮 -->
+      <div class="flex flex-col items-end gap-2">
+        <div class="flex flex-wrap items-center justify-end gap-1.5">
+          <span id="fpsBadge" class="lag-pill text-rose-300 font-mono">
+            <span>●</span>
+            <b id="fpsValue">-- FPS</b>
+            <span id="lagStateTag" class="text-amber-300">(严重卡顿中)</span>
+          </span>
+          <button id="btnQuickLagPulse" type="button" class="btn-action btn-ghost text-xs px-2.5 py-1.5">触发卡顿</button>
+          <button id="btnOpenMarketHud" type="button" class="btn-action btn-ghost text-xs px-2.5 py-1.5">市场(T)</button>
+          <button id="btnOpenBuildHud" type="button" class="btn-action btn-ghost text-xs px-2.5 py-1.5">建造(B)</button>
+          <button id="btnOpenWikiHud" type="button" class="btn-action btn-ghost text-xs px-2.5 py-1.5">百科(K)</button>
+          <button id="btnPauseHud" type="button" class="btn-action btn-primary-amber text-xs px-3 py-1.5">暂停(Esc)</button>
+        </div>
+        <div id="toastStack" class="flex flex-col items-end gap-1.5 max-w-xs"></div>
+      </div>
     </div>
 
-    <!-- ==================== 2. 主選單畫面 (即時 3D 環繞運鏡背景) ==================== -->
-    <div id="main-menu" class="fixed inset-0 z-40 flex flex-col justify-between p-6 sm:p-10 bg-gradient-to-b from-[#03101c]/55 via-transparent to-[#020a12]/80 hidden">
-        <div class="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(2,12,22,0.52)_0%,rgba(2,10,18,0.18)_48%,rgba(2,8,15,0.72)_100%)] -z-10"></div>
-
-        <!-- 頂部狀態與語言切換 -->
-        <div class="flex items-center justify-between">
-            <div class="os-glass px-3.5 py-1.5 rounded-xl flex items-center gap-2.5">
-                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
-                <span class="text-xs font-bold tracking-wider text-cyan-100">BUILD 2.8 • GGTCN ENGINE</span>
-            </div>
-            <button id="btn-lang-toggle" class="os-glass hover:border-cyan-400 px-3.5 py-1.5 rounded-xl text-xs font-bold text-cyan-200 cursor-pointer transition flex items-center gap-1.5">
-                <span>🌐</span> <span id="lang-label">ENGLISH (切換中文)</span>
-            </button>
-        </div>
-
-        <!-- 中央標題與按鈕群 -->
-        <div class="flex flex-col items-center text-center my-auto">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-cyan-300 text-xs font-extrabold tracking-[0.25em] mb-3">
-                BY GGTCN
-            </div>
-            <h1 class="font-tech text-6xl sm:text-7xl md:text-8xl font-bold tracking-wider text-white drop-shadow-[0_8px_28px_rgba(0,0,0,0.85)] leading-none">
-                OCEAN <span class="text-transparent bg-clip-text bg-gradient-to-b from-cyan-300 to-sky-500">SURVIVAL</span>
-            </h1>
-            <p id="menu-subtitle" class="mt-2.5 text-sm sm:text-base font-medium text-sky-100/80 tracking-[0.2em] uppercase">
-                3D Raft Survival Simulator
-            </p>
-
-            <div class="mt-9 flex flex-col gap-3 w-full max-w-xs sm:max-w-sm">
-                <button id="btn-play" class="os-btn-primary py-3.5 px-8 rounded-xl text-white font-black text-lg tracking-[0.14em] flex items-center justify-center gap-2.5 cursor-pointer">
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
-                    <span data-i18n="play">PLAY</span>
-                </button>
-
-                <button id="btn-continue" class="hidden os-btn-secondary py-3 px-6 rounded-xl text-cyan-200 font-bold text-sm tracking-wider flex items-center justify-center gap-2 cursor-pointer">
-                    <span>💾</span> <span data-i18n="continue">CONTINUE SAVED RAFT</span>
-                </button>
-
-                <div class="grid grid-cols-3 gap-2.5 mt-1">
-                    <button id="btn-how" class="os-btn-secondary py-2.5 px-2 rounded-xl text-slate-200 font-bold text-xs tracking-wider cursor-pointer" data-i18n="howtoplay">
-                        HOW TO PLAY
-                    </button>
-                    <button id="btn-settings" class="os-btn-secondary py-2.5 px-2 rounded-xl text-slate-200 font-bold text-xs tracking-wider cursor-pointer" data-i18n="settings">
-                        SETTINGS
-                    </button>
-                    <button id="btn-credits" class="os-btn-secondary py-2.5 px-2 rounded-xl text-slate-200 font-bold text-xs tracking-wider cursor-pointer" data-i18n="credits">
-                        CREDITS
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- 底部版權列：僅標示 ggtcn，嚴格無任何外部連結 -->
-        <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400 border-t border-white/10 pt-4">
-            <div class="flex items-center gap-2">
-                <span class="px-2 py-0.5 rounded bg-cyan-950/90 border border-cyan-500/30 font-extrabold text-cyan-300 tracking-wider">ggtcn</span>
-                <span data-i18n="studio">Independent Survival Game Studio</span>
-            </div>
-            <div>© ggtcn — All Rights Reserved</div>
-        </div>
+    <!-- 底部快捷列与操作提示 -->
+    <div id="hudBottom" class="hidden flex flex-col items-center gap-2 mb-1">
+      <div id="actionHintBar" class="glass-panel px-3.5 py-1.5 text-xs text-slate-200 flex flex-wrap items-center justify-center gap-3">
+        <span><b>WASD</b> 划水/移动</span>
+        <span><b>空格键</b> 挥刀/攻击</span>
+        <span><b>F</b> 抛竿/收线钓鱼</span>
+        <span><b>E</b> 打捞漂流物</span>
+        <span class="text-amber-300 font-semibold">所属公司：ggtcn</span>
+      </div>
+      <div id="hotbarRow" class="glass-panel interactive p-1.5 flex items-center gap-1.5 overflow-x-auto max-w-full"></div>
     </div>
+  </div>
 
-    <!-- ==================== 3. 遊戲內 HUD 介面 ==================== -->
-    <div id="game-hud" class="fixed inset-0 z-20 pointer-events-none hidden">
+  <!-- 手机虚拟摇杆 -->
+  <div id="joystickZone" class="hidden interactive" title="虚拟摇桿">
+    <div id="joystickKnob"></div>
+  </div>
 
-        <!-- 左上角：三項生理指標條 (Health / Hunger / Thirst + Oxygen) -->
-        <div class="absolute top-4 left-4 w-60 sm:w-68 os-glass p-3.5 rounded-2xl flex flex-col gap-2.5">
-            <!-- Health -->
-            <div>
-                <div class="flex items-center justify-between text-xs font-bold mb-1">
-                    <span class="flex items-center gap-1.5 text-rose-400">
-                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/></svg>
-                        <span data-i18n="health">HEALTH</span>
-                    </span>
-                    <span id="val-hp" class="font-tech text-sm font-bold text-white">100 / 100</span>
-                </div>
-                <div class="vital-bar-track w-full h-2.5 rounded-full overflow-hidden">
-                    <div id="bar-hp" class="vital-bar-fill h-full bg-gradient-to-r from-rose-600 via-red-500 to-rose-400 rounded-full" style="width: 100%"></div>
-                </div>
-            </div>
-
-            <!-- Hunger -->
-            <div>
-                <div class="flex items-center justify-between text-xs font-bold mb-1">
-                    <span class="flex items-center gap-1.5 text-amber-400">
-                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18.06 22.99h1.66c.84 0 1.53-.64 1.63-1.46L23 5.05l-5 2V1h-1.97v6.05l-5-2 1.64 16.48c.1.82.79 1.46 1.63 1.46h3.76zM1 21.99V21h15.03v.99c0 .55-.45 1-1.01 1H2.01c-.56 0-1.01-.45-1.01-1zm15.03-7c0-8-15.03-8-15.03 0h15.03zM1.02 17h15v2h-15z"/></svg>
-                        <span data-i18n="hunger">HUNGER</span>
-                    </span>
-                    <span id="val-hunger" class="font-tech text-sm font-bold text-white">100 / 100</span>
-                </div>
-                <div class="vital-bar-track w-full h-2.5 rounded-full overflow-hidden">
-                    <div id="bar-hunger" class="vital-bar-fill h-full bg-gradient-to-r from-orange-600 via-amber-500 to-yellow-400 rounded-full" style="width: 100%"></div>
-                </div>
-            </div>
-
-            <!-- Thirst -->
-            <div>
-                <div class="flex items-center justify-between text-xs font-bold mb-1">
-                    <span class="flex items-center gap-1.5 text-cyan-400">
-                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 2a1 1 0 01.894.553l4.382 8.764A5.5 5.5 0 114.724 11.317l4.382-8.764A1 1 0 0110 2z" clip-rule="evenodd"/></svg>
-                        <span data-i18n="thirst">THIRST</span>
-                    </span>
-                    <span id="val-thirst" class="font-tech text-sm font-bold text-white">100 / 100</span>
-                </div>
-                <div class="vital-bar-track w-full h-2.5 rounded-full overflow-hidden">
-                    <div id="bar-thirst" class="vital-bar-fill h-full bg-gradient-to-r from-blue-600 via-sky-500 to-cyan-300 rounded-full" style="width: 100%"></div>
-                </div>
-            </div>
-
-            <!-- 氧氣條 (落水/游泳時顯示) -->
-            <div id="oxygen-row" class="hidden pt-1 border-t border-cyan-500/20">
-                <div class="flex items-center justify-between text-xs font-bold mb-1">
-                    <span class="flex items-center gap-1.5 text-teal-300">🫧 OXYGEN</span>
-                    <span id="val-oxygen" class="font-tech text-sm font-bold text-white">100%</span>
-                </div>
-                <div class="vital-bar-track w-full h-2 rounded-full overflow-hidden">
-                    <div id="bar-oxygen" class="vital-bar-fill h-full bg-gradient-to-r from-teal-500 to-emerald-300 rounded-full" style="width: 100%"></div>
-                </div>
-            </div>
+  <!-- 加载画面 -->
+  <div id="loadingScreen" class="fixed inset-0 z-40 flex items-center justify-center bg-slate-950/95 p-4">
+    <div class="glass-panel max-w-lg w-full p-6 sm:p-8 space-y-5 text-center">
+      <div class="space-y-1">
+        <div class="text-xs font-mono tracking-widest text-amber-400">GGTCN · DEEP HORIZON ENGINE</div>
+        <div class="flex items-center justify-center gap-2 flex-wrap">
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">OCEAN SURVIVAL</h1>
+          <span class="company-badge">ggtcn</span>
         </div>
+        <p class="text-sm text-amber-200/90 font-semibold">DEEP HORIZON · 中文版</p>
+      </div>
 
-        <!-- 右上角：生存天數、日夜環形儀與快捷功能 -->
-        <div class="absolute top-4 right-4 flex flex-col items-end gap-2">
-            <div class="os-glass px-4 py-2.5 rounded-2xl flex items-center gap-3.5">
-                <div class="text-right">
-                    <div id="hud-day" class="font-tech text-2xl font-bold text-white leading-none tracking-wider">DAY 1</div>
-                    <div class="flex items-center justify-end gap-1.5 mt-1 text-xs font-semibold text-cyan-300">
-                        <span id="hud-clock">08:00</span>
-                        <span class="text-slate-600">•</span>
-                        <span id="hud-weather-text">CLEAR</span>
-                    </div>
-                </div>
-                <div class="relative w-11 h-11 flex items-center justify-center">
-                    <svg class="w-11 h-11 -rotate-90" viewBox="0 0 36 36">
-                        <circle cx="18" cy="18" r="15" fill="none" stroke="rgba(148,163,184,0.2)" stroke-width="3"/>
-                        <circle id="day-ring-progress" cx="18" cy="18" r="15" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="94.2" stroke-dashoffset="60" stroke-linecap="round"/>
-                    </svg>
-                    <span id="hud-sky-emoji" class="absolute text-base">☀️</span>
-                </div>
-            </div>
-
-            <div class="flex items-center gap-2 pointer-events-auto">
-                <button id="btn-hud-craft" class="os-glass hover:border-cyan-400 px-3 py-1.5 rounded-xl text-xs font-bold text-cyan-100 flex items-center gap-1.5 cursor-pointer transition">
-                    <span class="keycap">Tab</span> <span data-i18n="craftBtn">Craft & Bag</span>
-                </button>
-                <button id="btn-hud-save" class="os-glass hover:border-emerald-400 px-3 py-1.5 rounded-xl text-xs font-bold text-emerald-200 flex items-center gap-1.5 cursor-pointer transition">
-                    <span>💾</span> <span data-i18n="saveBtn">Save</span>
-                </button>
-                <button id="btn-hud-pause" class="os-glass hover:border-amber-400 px-2.5 py-1.5 rounded-xl text-xs font-bold text-slate-200 cursor-pointer transition">
-                    <span class="keycap">ESC</span>
-                </button>
-            </div>
+      <div class="space-y-2 text-left">
+        <div class="flex justify-between text-xs text-slate-300">
+          <span id="loadStepText">正在初始化海洋生存引擎...</span>
+          <span id="loadPctText" class="font-mono text-amber-300">0%</span>
         </div>
-
-        <!-- 鯊魚攻擊警告橫幅 -->
-        <div id="shark-alert" class="hidden absolute top-24 left-1/2 -translate-x-1/2 os-glass border-rose-500/80 bg-rose-950/85 px-5 py-2.5 rounded-2xl flex items-center gap-3 shadow-[0_0_30px_rgba(239,68,68,0.55)]">
-            <span class="text-2xl animate-bounce">🦈</span>
-            <div>
-                <div class="text-xs sm:text-sm font-black tracking-wider text-rose-300 uppercase" data-i18n="sharkWarnTitle">⚠ SHARK ATTACKING RAFT!</div>
-                <div class="text-[11px] text-rose-100/90" data-i18n="sharkWarnDesc">Equip Wooden Spear [3] and strike the shark to defend your raft!</div>
-            </div>
+        <div class="w-full h-3 rounded-full bg-slate-800 overflow-hidden border border-slate-700">
+          <div id="loadBarFill" class="h-full bg-gradient-to-r from-sky-500 via-amber-500 to-yellow-300 transition-all duration-150" style="width:0%"></div>
         </div>
+      </div>
 
-        <!-- 中央準心、弧形蓄力條與動態情境提示 -->
-        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
-            <div class="relative w-14 h-14 flex items-center justify-center">
-                <svg id="hook-charge-svg" class="hidden absolute inset-0 w-14 h-14 -rotate-90" viewBox="0 0 56 56">
-                    <circle cx="28" cy="28" r="22" fill="none" stroke="rgba(15,23,42,0.75)" stroke-width="4"/>
-                    <circle id="hook-charge-arc" cx="28" cy="28" r="22" fill="none" stroke="#22d3ee" stroke-width="4" stroke-dasharray="138.2" stroke-dashoffset="138.2" stroke-linecap="round"/>
-                </svg>
-                <div id="reticle-dot" class="w-2.5 h-2.5 rounded-full bg-white border border-slate-900 shadow-[0_0_8px_rgba(34,211,238,0.9)] transition-all duration-100"></div>
-            </div>
-
-            <div id="context-prompt" class="mt-2 px-3.5 py-1 rounded-full os-glass text-xs font-semibold text-cyan-100 flex items-center gap-2 whitespace-nowrap">
-                <span class="keycap">LMB</span> <span>Click to lock look or Drag / Arrows to turn</span>
-            </div>
-
-            <div id="look-mode-badge" class="mt-1.5 px-2.5 py-0.5 rounded-full bg-slate-950/75 border border-cyan-500/30 text-[10px] font-bold text-cyan-200 tracking-wide">
-                Drag / Arrows to Look • Click for Pointer Lock
-            </div>
-        </div>
-
-        <!-- 右下角：即時拾取/系統通知流 -->
-        <div id="toast-feed" class="absolute bottom-28 right-4 flex flex-col items-end gap-1.5 max-w-xs"></div>
-
-        <!-- 底部 8 格快捷欄 (Hotbar Slots 1 - 8) -->
-        <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 pointer-events-auto max-w-[96vw]">
-            <div id="active-item-label" class="px-3 py-0.5 rounded-md bg-slate-950/80 border border-cyan-500/25 text-cyan-300 text-xs font-bold tracking-wider">
-                Plastic Hook
-            </div>
-            <div id="hotbar-container" class="os-glass p-1.5 sm:p-2 rounded-2xl flex items-center gap-1.5 sm:gap-2 overflow-x-auto">
-                <!-- 由 JS 渲染 1~8 格快捷欄 -->
-            </div>
-        </div>
+      <p id="loadTipText" class="text-xs text-slate-400">提示：無法顯示</p>
+      <div class="text-xs text-slate-400 pt-2 border-t border-slate-800">
+        旗艦版所属公司：<b class="text-amber-300">ggtcn</b>
+      </div>
     </div>
+  </div>
 
-    <!-- ==================== 4. 背包與分類合成介面 (Tab / B 開啟) ==================== -->
-    <div id="craft-modal" class="fixed inset-0 z-30 hidden flex items-center justify-center bg-[#020a12]/80 backdrop-blur-md p-3 sm:p-6">
-        <div class="os-glass w-full max-w-5xl rounded-3xl overflow-hidden flex flex-col max-h-[90vh]">
-            <div class="flex items-center justify-between px-6 py-4 border-b border-cyan-500/20 bg-slate-950/50">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center text-cyan-300 font-black text-lg">
-                        ⚒️
-                    </div>
-                    <div>
-                        <h2 class="text-lg sm:text-xl font-black text-white tracking-wide" data-i18n="craftModalTitle">SURVIVAL CRAFTING & INVENTORY</h2>
-                        <p class="text-xs text-cyan-300/80" data-i18n="craftModalSub">Gather ocean debris, expand your raft, and craft survival gear</p>
-                    </div>
-                </div>
-                <button id="btn-close-craft" class="w-9 h-9 rounded-xl bg-slate-900 hover:bg-rose-600 border border-slate-700 text-white font-bold flex items-center justify-center cursor-pointer transition">
-                    ✕
-                </button>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 sm:p-6 overflow-y-auto">
-                <div class="lg:col-span-5 flex flex-col gap-3">
-                    <div class="os-glass-light p-3.5 rounded-2xl flex items-center justify-between text-xs">
-                        <div>
-                            <div class="text-slate-400 font-bold uppercase">Raft Size</div>
-                            <div id="stat-raft-tiles" class="font-tech text-xl font-bold text-cyan-300">4 Tiles</div>
-                        </div>
-                        <div>
-                            <div class="text-slate-400 font-bold uppercase">Collection Nets</div>
-                            <div id="stat-raft-nets" class="font-tech text-xl font-bold text-emerald-300">0 Nets</div>
-                        </div>
-                        <div>
-                            <div class="text-slate-400 font-bold uppercase">Studio</div>
-                            <div class="font-tech text-xl font-bold text-amber-300">ggtcn</div>
-                        </div>
-                    </div>
-
-                    <div class="os-glass-light p-4 rounded-2xl flex-1">
-                        <div class="flex items-center justify-between mb-3">
-                            <h3 class="text-xs font-extrabold tracking-widest text-cyan-300 uppercase" data-i18n="inventoryHeader">INVENTORY RESOURCES</h3>
-                            <span class="text-[11px] text-slate-400">Click consumables to use</span>
-                        </div>
-                        <div id="inventory-grid" class="grid grid-cols-3 gap-2.5">
-                            <!-- 動態生成資源格子 -->
-                        </div>
-                    </div>
-                </div>
-
-                <div class="lg:col-span-7 os-glass-light p-4 rounded-2xl flex flex-col">
-                    <div class="flex flex-wrap gap-1.5 mb-3 pb-2.5 border-b border-slate-700/70">
-                        <button class="craft-tab active px-3 py-1.5 rounded-lg text-xs font-extrabold bg-cyan-500/25 border border-cyan-400 text-cyan-200 cursor-pointer" data-cat="ALL">ALL</button>
-                        <button class="craft-tab px-3 py-1.5 rounded-lg text-xs font-extrabold bg-slate-900/70 border border-slate-700 text-slate-400 cursor-pointer" data-cat="TOOLS">TOOLS & WEAPONS</button>
-                        <button class="craft-tab px-3 py-1.5 rounded-lg text-xs font-extrabold bg-slate-900/70 border border-slate-700 text-slate-400 cursor-pointer" data-cat="RAFT">RAFT & NETS</button>
-                        <button class="craft-tab px-3 py-1.5 rounded-lg text-xs font-extrabold bg-slate-900/70 border border-slate-700 text-slate-400 cursor-pointer" data-cat="SURVIVAL">SURVIVAL & FOOD</button>
-                    </div>
-
-                    <div id="recipe-list" class="flex flex-col gap-2.5 overflow-y-auto max-h-[52vh] pr-1">
-                        <!-- 動態生成配方卡片 -->
-                    </div>
-                </div>
-            </div>
+  <!-- 开始选单 -->
+  <div id="startScreen" class="screen-overlay fixed inset-0 z-30 hidden flex items-center justify-center p-3 sm:p-6 bg-slate-950/75 backdrop-blur-sm overflow-y-auto">
+    <div class="glass-panel max-w-4xl w-full p-5 sm:p-7 my-auto space-y-6">
+      <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 border-b border-slate-800 pb-5">
+        <div class="space-y-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-xs font-mono uppercase tracking-wider text-amber-400">GGTCN · DEEP HORIZON ENGINE</span>
+            <span class="company-badge">ggtcn</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">v5.0</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            Ocean Survival: Deep Horizon <span class="text-amber-400">- 中文版</span>
+          </h1>
+          <p class="text-sm text-slate-300 max-w-2xl leading-relaxed">
+            你在木筏上醒来。脚下是四千米深渊，眼前是起伏不定的海面。钓鱼、打捞漂流物、挥刀击退鲨鱼、扩建木筏，并在游玩时留意
+            <span class="text-rose-300 font-semibold">“警告:无法连接至FRX官方伺服器”</span>！
+          </p>
         </div>
-    </div>
 
-    <!-- ==================== 5. 玩法說明 / 製作名單彈窗 ==================== -->
-    <div id="info-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-[#020a12]/85 backdrop-blur-md p-4">
-        <div class="os-glass w-full max-w-xl rounded-3xl p-6 text-white">
-            <div class="flex items-center justify-between border-b border-cyan-500/20 pb-3 mb-4">
-                <h2 id="info-modal-title" class="text-lg font-black text-cyan-300 tracking-wider">HOW TO PLAY</h2>
-                <button id="btn-close-info" class="w-8 h-8 rounded-lg bg-slate-900 hover:bg-rose-600 flex items-center justify-center cursor-pointer">✕</button>
-            </div>
-            <div id="info-modal-body" class="space-y-3 text-xs sm:text-sm text-slate-200 max-h-[62vh] overflow-y-auto pr-1">
-                <!-- 動態填入內容 -->
-            </div>
-            <div class="mt-5 pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
-                <span>Owned & Developed by <strong class="text-cyan-300">ggtcn</strong></span>
-                <button id="btn-info-done" class="os-btn-primary px-5 py-2 rounded-xl text-white font-bold cursor-pointer">GOT IT</button>
-            </div>
+        <div class="glass-panel p-3.5 min-w-[210px] space-y-1.5 text-xs bg-slate-900/70">
+          <div class="text-slate-400">版本信息</div>
+          <div class="font-bold text-amber-300 text-sm">中文版</div>
+          <div class="text-slate-200">所属公司：<b class="text-amber-300">ggtcn</b></div>
+          <div class="text-rose-300">?</div>
         </div>
-    </div>
+      </div>
 
-    <!-- ==================== 6. 設定與暫停彈窗 ==================== -->
-    <div id="settings-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-[#020a12]/85 backdrop-blur-md p-4">
-        <div class="os-glass w-full max-w-md rounded-3xl p-6 text-white">
-            <div class="flex items-center justify-between border-b border-cyan-500/20 pb-3 mb-5">
-                <h2 id="settings-header" class="text-lg font-black text-cyan-300 tracking-wider">SETTINGS</h2>
-                <button id="btn-close-settings" class="w-8 h-8 rounded-lg bg-slate-900 hover:bg-rose-600 flex items-center justify-center cursor-pointer">✕</button>
-            </div>
-
-            <div class="space-y-4 text-xs sm:text-sm">
-                <div>
-                    <div class="flex justify-between font-bold mb-1.5">
-                        <span>🔊 Master Ocean & SFX Volume</span>
-                        <span id="lbl-vol" class="text-cyan-300">75%</span>
-                    </div>
-                    <input id="rng-vol" type="range" min="0" max="100" value="75" class="w-full accent-cyan-400 cursor-pointer">
-                </div>
-
-                <div>
-                    <div class="flex justify-between font-bold mb-1.5">
-                        <span>🖱️ Look Sensitivity</span>
-                        <span id="lbl-sens" class="text-cyan-300">50%</span>
-                    </div>
-                    <input id="rng-sens" type="range" min="10" max="100" value="50" class="w-full accent-cyan-400 cursor-pointer">
-                </div>
-
-                <div>
-                    <span class="block font-bold mb-1.5">🌊 Ocean Shader & Quality</span>
-                    <div class="grid grid-cols-2 gap-2">
-                        <button id="btn-gfx-ultra" class="py-2 rounded-xl border border-cyan-400 bg-cyan-500/25 text-cyan-200 font-bold cursor-pointer">ULTRA (Gerstner)</button>
-                        <button id="btn-gfx-fast" class="py-2 rounded-xl border border-slate-700 bg-slate-900 text-slate-400 font-bold cursor-pointer">PERFORMANCE</button>
-                    </div>
-                </div>
-            </div>
-
-            <div id="pause-menu-buttons" class="hidden mt-5 pt-4 border-t border-slate-800 flex flex-col gap-2.5">
-                <button id="btn-resume" class="os-btn-primary py-2.5 rounded-xl text-white font-bold cursor-pointer">RESUME SURVIVAL</button>
-                <button id="btn-quit-menu" class="py-2.5 rounded-xl bg-slate-900 hover:bg-rose-900/70 border border-slate-700 text-slate-200 font-bold cursor-pointer transition">SAVE & RETURN TO TITLE</button>
-            </div>
-
-            <div class="mt-5 pt-3 border-t border-slate-800/80 text-center text-[11px] text-slate-400">
-                © ggtcn — All Rights Reserved
-            </div>
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+        <!-- 主选单按钮 -->
+        <div class="md:col-span-5 space-y-2.5">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400">启航选单 · MAIN MENU</div>
+          <button id="btnStartGame" type="button" class="btn-action btn-primary-amber w-full flex items-center justify-between text-left">
+            <span>▶ 开始漂流</span>
+            <span class="text-xs px-2 py-0.5 rounded bg-slate-950/25">PLAY</span>
+          </button>
+          <button id="btnOpenMarketStart" type="button" class="btn-action btn-ghost w-full flex items-center justify-between text-left">
+            <span>◈ 海上市场 / 贩售</span>
+            <span class="text-xs text-slate-400">T</span>
+          </button>
+          <button id="btnOpenBuildStart" type="button" class="btn-action btn-ghost w-full flex items-center justify-between text-left">
+            <span>⚒ 木筏建造工坊</span>
+            <span class="text-xs text-slate-400">B</span>
+          </button>
+          <button id="btnOpenWikiStart" type="button" class="btn-action btn-ghost w-full flex items-center justify-between text-left">
+            <span>📖 游戏百科</span>
+            <span class="text-xs text-slate-400">K</span>
+          </button>
+          <button id="btnTestServerPopup" type="button" class="btn-action btn-ghost w-full flex items-center justify-between text-left border-rose-500/40 text-rose-200">
+            <span>⚠ 测试伺服器警告</span>
+            <span class="text-xs text-rose-300">FRX</span>
+          </button>
         </div>
-    </div>
 
-    <!-- ==================== 7. 死亡結算畫面 ==================== -->
-    <div id="gameover-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-rose-950/85 backdrop-blur-md p-4">
-        <div class="os-glass w-full max-w-md rounded-3xl p-7 text-center text-white border-rose-500/40">
-            <div class="text-5xl mb-3">🌊</div>
-            <h2 class="font-tech text-4xl font-bold text-rose-400 tracking-wider mb-1">YOU PERISHED AT SEA</h2>
-            <p id="death-cause" class="text-xs sm:text-sm text-slate-300 mb-5">Dehydration or starvation claimed your strength...</p>
-            <div class="bg-slate-950/75 rounded-2xl p-4 mb-6 border border-slate-800 grid grid-cols-2 gap-3">
-                <div>
-                    <div class="text-[11px] text-slate-400 uppercase font-bold">Survived</div>
-                    <div id="end-days" class="font-tech text-2xl font-bold text-cyan-300">DAY 1</div>
-                </div>
-                <div>
-                    <div class="text-[11px] text-slate-400 uppercase font-bold">Raft Built</div>
-                    <div id="end-tiles" class="font-tech text-2xl font-bold text-amber-300">4 TILES</div>
-                </div>
-            </div>
-            <button id="btn-respawn" class="os-btn-primary w-full py-3.5 rounded-xl text-white font-black tracking-wider cursor-pointer">
-                START NEW VOYAGE
-            </button>
-            <div class="mt-4 text-[11px] text-slate-500">OCEAN SURVIVAL • ggtcn</div>
+        <!-- 画质与卡顿设定 -->
+        <div class="md:col-span-7 glass-panel p-4 bg-slate-900/60 space-y-4">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400">画质与卡顿调校</div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <label class="space-y-1 block">
+              <span class="text-slate-300 font-semibold">画质设定</span>
+              <select id="startQualitySelect" class="w-full rounded-xl bg-slate-800 border border-slate-700 px-3 py-2 text-white">
+                <option value="eco">① 省电</option>
+                <option value="low">② 低</option>
+                <option value="medium" selected>③ 中（默认）</option>
+                <option value="high">④ 高</option>
+                <option value="ultra">⑤ 极致</option>
+                <option value="rtx">⑦ RTX 超真实</option>
+              </select>
+            </label>
+
+            <label class="space-y-1 block">
+              <span class="text-slate-300 font-semibold">卡顿强度：<b id="startLagLabel" class="text-rose-400">严重卡顿 (85%)</b></span>
+              <input id="startLagRange" type="range" min="0" max="100" step="5" value="85" class="w-full accent-amber-400 mt-2" />
+            </label>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4 text-xs pt-1">
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input id="optSoundToggle" type="checkbox" checked class="rounded accent-amber-400" />
+              <span>游戏音效</span>
+            </label>
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input id="optServerWarnToggle" type="checkbox" checked class="rounded accent-rose-500" />
+              <span>游玩时跳出“警告:无法连接至FRX官方伺服器”</span>
+            </label>
+          </div>
+
+          <div class="rounded-xl bg-amber-950/30 border border-amber-500/30 p-3 text-xs text-amber-100/90 leading-relaxed">
+            <b>操作说明：</b>使用 <b>WASD</b> 移动与划动木筏，<b>空格键</b> 挥刀攻击，<b>F</b> 抛竿与收线钓鱼，<b>E</b> 打捞漂流物。游玩期间会定期出现卡顿，并跳出 <code>警告:无法连接至FRX官方伺服器</code> 提示。
+          </div>
         </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400 pt-3 border-t border-slate-800">
+        <div>所属公司：<b class="text-amber-300">ggtcn</b></div>
+        <div id="startStatusLog" class="font-mono text-slate-400">引擎就绪 · 等待启航</div>
+      </div>
     </div>
+  </div>
 
-    <script>
-    /**
-     * OCEAN SURVIVAL - 3D WebGL Web Game (Owned & Developed by ggtcn)
-     * Single-File Architecture:
-     * - Procedural PBR Canvas Textures (Wood Planks, Netting)
-     * - GLSL Gerstner Ocean Shader with Fresnel, Specular Sun & Wave Crest Foam
-     * - Clean YXZ First-Person Camera (no roll/tilt distortion), Lower-Right Viewmodels,
-     *   Pointer Lock + Mouse-Drag + Arrow-Key Look Controls
-     * - Complete Simulation Loop: Drift Debris, Collection Nets, Purifier & Grill Timers,
-     *   Catenary Grappling Hook, Vitals/Oxygen/Game-Over & Shark AI
-     */
+  <!-- 暂停画面 -->
+  <div id="pauseScreen" class="screen-overlay fixed inset-0 z-30 hidden flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+    <div class="glass-panel max-w-md w-full p-6 space-y-5 text-center">
+      <div class="space-y-1">
+        <div class="company-badge">ggtcn · 已暂停</div>
+        <h2 class="text-2xl font-extrabold text-white">游戏已暂停 <span class="text-xs font-mono text-slate-400">PAUSED</span></h2>
+        <p class="text-xs text-slate-400">所属公司：<b class="text-amber-300">ggtcn</b></p>
+      </div>
 
-    // ==================== 多語系支援 (English / 繁體中文) ====================
-    let LANG = 'EN';
-    const I18N = {
-        EN: {
-            play: 'PLAY',
-            continue: 'CONTINUE SAVED RAFT',
-            howtoplay: 'HOW TO PLAY',
-            settings: 'SETTINGS',
-            credits: 'CREDITS',
-            studio: 'Independent Survival Game Studio',
-            health: 'HEALTH',
-            hunger: 'HUNGER',
-            thirst: 'THIRST',
-            craftBtn: 'Craft & Bag',
-            saveBtn: 'Save',
-            sharkWarnTitle: '⚠ SHARK ATTACKING RAFT!',
-            sharkWarnDesc: 'Equip Wooden Spear [3] and strike the shark to defend your raft!',
-            craftModalTitle: 'SURVIVAL CRAFTING & INVENTORY',
-            craftModalSub: 'Gather ocean debris, expand your raft, and craft survival gear',
-            inventoryHeader: 'INVENTORY RESOURCES'
-        },
-        ZH: {
-            play: '開始生存 (PLAY)',
-            continue: '繼續上次存檔',
-            howtoplay: '玩法說明',
-            settings: '系統設定',
-            credits: '製作團隊',
-            studio: '獨立海洋生存遊戲工作室',
-            health: '生命值',
-            hunger: '飽食度',
-            thirst: '口渴度',
-            craftBtn: '合成與背包',
-            saveBtn: '儲存進度',
-            sharkWarnTitle: '⚠ 警告！鯊魚正在啃咬木筏！',
-            sharkWarnDesc: '快切換「生存木矛 [3]」點擊鯊魚將其驅趕！',
-            craftModalTitle: '生存工作台與物資背包',
-            craftModalSub: '收集海上漂流物資，擴建木筏並製作生存設備',
-            inventoryHeader: '目前資源庫存'
-        }
-    };
+      <div class="grid grid-cols-1 gap-2.5">
+        <button id="btnResumeGame" type="button" class="btn-action btn-primary-amber">▶ 继续游戏</button>
+        <button id="btnPauseMarket" type="button" class="btn-action btn-ghost">◈ 海上市场</button>
+        <button id="btnPauseBuild" type="button" class="btn-action btn-ghost">⚒ 木筏建造</button>
+        <button id="btnPauseWiki" type="button" class="btn-action btn-ghost">📖 游戏百科</button>
+        <button id="btnPauseTriggerWarn" type="button" class="btn-action btn-ghost border-rose-500/40 text-rose-200">⚠ 测试 FRX 伺服器警告</button>
+        <button id="btnBackToStart" type="button" class="btn-action btn-ghost text-rose-300">↩ 返回主选单</button>
+      </div>
+    </div>
+  </div>
 
-    function applyLanguage() {
-        const dict = I18N[LANG];
-        document.querySelectorAll('[data-i18n]').forEach(el => {
-            const key = el.getAttribute('data-i18n');
-            if (dict[key]) el.textContent = dict[key];
-        });
-        document.getElementById('lang-label').textContent = LANG === 'EN' ? 'ENGLISH (切換中文)' : '繁體中文 (Switch EN)';
-        renderHotbar();
-        updateHUD();
-        updateContextPrompt();
-    }
+  <!-- 市场面板 -->
+  <div id="marketModal" class="modal-backdrop fixed inset-0 z-40 hidden flex items-center justify-center p-3 sm:p-5 bg-black/70 backdrop-blur-xs">
+    <div class="glass-panel max-w-2xl w-full max-h-[85vh] flex flex-col p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 class="text-lg font-extrabold text-white">海上市场</h2>
+            <span class="company-badge" style="padding:1px 7px;font-size:10px;">ggtcn</span>
+          </div>
+          <p class="text-xs text-slate-400">所属公司：ggtcn · 出售渔获换取金币，升级钓竿、小刀与木筏</p>
+        </div>
+        <div class="text-right">
+          <div class="text-xs text-slate-400">持有金币</div>
+          <div class="text-lg font-extrabold text-amber-300">◈ <span id="marketCoinsVal">0</span></div>
+        </div>
+      </div>
 
-    // ==================== 程序化 Web Audio 海洋與動作音效引擎 ====================
-    class OceanAudio {
-        constructor() {
-            this.ctx = null;
-            this.masterVol = 0.75;
-            this.waveGain = null;
-        }
-        init() {
-            if (this.ctx) {
-                if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
-                return;
-            }
-            const AC = window.AudioContext || window.webkitAudioContext;
-            if (!AC) return;
-            try {
-                this.ctx = new AC();
-                this.startOceanWaves();
-            } catch (_) {}
-        }
-        setVolume(v) {
-            this.masterVol = v / 100;
-            if (this.waveGain && this.ctx) {
-                this.waveGain.gain.setTargetAtTime(0.07 * this.masterVol, this.ctx.currentTime, 0.1);
-            }
-        }
-        startOceanWaves() {
-            const sr = this.ctx.sampleRate;
-            const buf = this.ctx.createBuffer(1, sr * 5, sr);
-            const ch = buf.getChannelData(0);
-            let last = 0;
-            for (let i = 0; i < ch.length; i++) {
-                const w = Math.random() * 2 - 1;
-                ch[i] = (last + 0.02 * w) / 1.02;
-                last = ch[i];
-                ch[i] *= 2.8;
-            }
-            const src = this.ctx.createBufferSource();
-            src.buffer = buf;
-            src.loop = true;
+      <div id="marketItemsList" class="custom-scroll overflow-y-auto space-y-2.5 pr-1 flex-1"></div>
 
-            const lpf = this.ctx.createBiquadFilter();
-            lpf.type = 'lowpass';
-            lpf.frequency.value = 340;
+      <div class="flex items-center justify-between pt-2 border-t border-slate-800 text-xs text-slate-400">
+        <span>市场价格随海况波动</span>
+        <button type="button" data-close-modal="marketModal" class="btn-action btn-ghost px-4 py-1.5">关闭</button>
+      </div>
+    </div>
+  </div>
 
-            this.waveGain = this.ctx.createGain();
-            this.waveGain.gain.value = 0.07 * this.masterVol;
+  <!-- 建造面板 -->
+  <div id="buildModal" class="modal-backdrop fixed inset-0 z-40 hidden flex items-center justify-center p-3 sm:p-5 bg-black/70 backdrop-blur-xs">
+    <div class="glass-panel max-w-2xl w-full max-h-[85vh] flex flex-col p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 class="text-lg font-extrabold text-white">木筏建造工坊</h2>
+            <span class="company-badge" style="padding:1px 7px;font-size:10px;">ggtcn</span>
+          </div>
+          <p class="text-xs text-slate-400">所属公司：ggtcn · 消耗木材与废铁扩建你的海上木筏</p>
+        </div>
+        <div id="buildResSummary" class="text-xs text-slate-300 font-mono">木材: 0 | 废铁: 0</div>
+      </div>
 
-            src.connect(lpf);
-            lpf.connect(this.waveGain);
-            this.waveGain.connect(this.ctx.destination);
-            src.start();
-        }
-        tone(freq1, freq2, dur, type = 'sine', vol = 0.25) {
-            if (!this.ctx || this.masterVol <= 0) return;
-            const t = this.ctx.currentTime;
-            const osc = this.ctx.createOscillator();
-            const g = this.ctx.createGain();
-            osc.type = type;
-            osc.frequency.setValueAtTime(freq1, t);
-            osc.frequency.exponentialRampToValueAtTime(Math.max(20, freq2), t + dur);
-            g.gain.setValueAtTime(vol * this.masterVol, t);
-            g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-            osc.connect(g);
-            g.connect(this.ctx.destination);
-            osc.start(t);
-            osc.stop(t + dur + 0.02);
-        }
-        playHookThrow() { this.tone(240, 680, 0.2, 'triangle', 0.25); }
-        playSplash() { this.tone(180, 48, 0.28, 'sine', 0.32); }
-        playPickup() { this.tone(540, 860, 0.16, 'sine', 0.22); }
-        playHammer() { this.tone(150, 52, 0.15, 'square', 0.28); }
-        playSharkBite() { this.tone(115, 42, 0.45, 'sawtooth', 0.35); }
-        playDrink() { this.tone(360, 520, 0.22, 'sine', 0.22); }
-    }
-    const audio = new OceanAudio();
+      <div id="buildModulesList" class="custom-scroll overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-3 pr-1 flex-1"></div>
 
-    // ==================== 程序化 PBR 畫布貼圖生成器 ====================
-    function createWoodTexture() {
-        const canvas = document.createElement('canvas');
-        canvas.width = 256;
-        canvas.height = 256;
-        const ctx = canvas.getContext('2d');
-        ctx.fillStyle = '#7c431d';
-        ctx.fillRect(0, 0, 256, 256);
+      <div class="flex items-center justify-between pt-2 border-t border-slate-800 text-xs text-slate-400">
+        <span>建造完成后木筏面积与状态将实时更新</span>
+        <button type="button" data-close-modal="buildModal" class="btn-action btn-ghost px-4 py-1.5">关闭</button>
+      </div>
+    </div>
+  </div>
 
-        for (let i = 0; i < 420; i++) {
-            const x = Math.random() * 256;
-            const y = Math.random() * 256;
-            const w = 20 + Math.random() * 90;
-            const h = 1 + Math.random() * 2.5;
-            ctx.fillStyle = Math.random() > 0.5 ? 'rgba(54, 26, 9, 0.35)' : 'rgba(168, 102, 54, 0.28)';
-            ctx.fillRect(x, y, w, h);
-        }
-        ctx.fillStyle = 'rgba(30, 14, 4, 0.65)';
-        ctx.fillRect(0, 126, 256, 4);
-        const tex = new THREE.CanvasTexture(canvas);
-        tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-        return tex;
-    }
+  <!-- 游戏百科面板 -->
+  <div id="wikiModal" class="modal-backdrop fixed inset-0 z-40 hidden flex items-center justify-center p-3 sm:p-5 bg-black/70 backdrop-blur-xs">
+    <div class="glass-panel max-w-2xl w-full max-h-[85vh] flex flex-col p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 class="text-lg font-extrabold text-white">游戏百科</h2>
+            <span class="company-badge" style="padding:1px 7px;font-size:10px;">ggtcn</span>
+          </div>
+          <p class="text-xs text-slate-400">Ocean Survival: Deep Horizon · 所属公司：<b class="text-amber-300">ggtcn</b></p>
+        </div>
+        <button type="button" data-close-modal="wikiModal" class="btn-action btn-ghost px-3 py-1 text-xs">✕</button>
+      </div>
 
-    function createNetTexture() {
-        const canvas = document.createElement('canvas');
-        canvas.width = 128;
-        canvas.height = 128;
-        const ctx = canvas.getContext('2d');
-        ctx.clearRect(0, 0, 128, 128);
-        ctx.strokeStyle = '#d6b47c';
-        ctx.lineWidth = 4;
-        for (let i = 0; i <= 128; i += 24) {
-            ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, 128); ctx.stroke();
-            ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(128, i); ctx.stroke();
-        }
-        const tex = new THREE.CanvasTexture(canvas);
-        tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-        return tex;
-    }
+      <div class="custom-scroll overflow-y-auto space-y-3 pr-1 text-xs sm:text-sm text-slate-200 leading-relaxed flex-1">
+        <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800 space-y-1">
+          <h3 class="font-bold text-amber-300">1. 关于本游戏与所属公司 (ggtcn)</h3>
+          <p>本作品为 <b>Ocean Survival: Deep Horizon - 中文版</b>，所属公司为 <b>ggtcn</b>。运行期间会模拟明显的卡顿与掉帧现象。</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800 space-y-1">
+          <h3 class="font-bold text-rose-300">2. 伺服器连接警告</h3>
+          <p>游玩过程中会定期弹出 <code>警告:无法连接至FRX官方伺服器</code> 提示，点击确定后即可继续游戏。</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800 space-y-1">
+          <h3 class="font-bold text-sky-300">3. 生存、钓鱼与击退鲨鱼</h3>
+          <p>按 <b>WASD</b> 划动木筏与移动；按 <b>E</b> 打捞漂流物获得木材与废铁；按 <b>F</b> 抛竿钓鱼（咬钩后再按一次 <b>F</b> 收起渔获）；按 <b>空格键</b> 挥刀攻击靠近的鲨鱼并获取金币。</p>
+        </div>
+      </div>
 
-    const woodPBRTex = createWoodTexture();
-    const netPBRTex = createNetTexture();
+      <div class="flex justify-end pt-2 border-t border-slate-800">
+        <button type="button" data-close-modal="wikiModal" class="btn-action btn-primary-amber px-4 py-1.5 text-xs">我知道了</button>
+      </div>
+    </div>
+  </div>
 
-    // ==================== 遊戲狀態與物品資料庫 ====================
-    const STATE = {
-        mode: 'MENU', // MENU, PLAYING, CRAFTING, PAUSED, INFO, GAMEOVER
-        gfx: 'ULTRA',
-        sens: 0.0022,
+  <!-- 伺服器警告弹窗 -->
+  <div id="serverAlertModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs">
+    <div class="glass-panel max-w-md w-full p-6 border-2 border-rose-500/80 bg-slate-950/95 space-y-4 text-center shadow-2xl">
+      <div class="mx-auto w-12 h-12 rounded-full bg-rose-500/20 border border-rose-400/60 flex items-center justify-center text-2xl text-rose-400">
+        ⚠
+      </div>
+      <div class="space-y-1.5">
+        <div class="company-badge">ggtcn · 连接提示</div>
+        <h3 id="serverAlertTitle" class="text-lg sm:text-xl font-extrabold text-rose-300">
+          警告:无法连接至FRX官方伺服器
+        </h3>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          当前无法连接至 FRX 官方伺服器（所属公司：<b>ggtcn</b>），游戏将继续运行。
+        </p>
+      </div>
+      <div class="flex items-center justify-center gap-3 pt-2">
+        <button id="btnDismissServerAlert" type="button" class="btn-action btn-primary-amber px-5 py-2 text-xs">
+          确定
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. 状态与设定（简体中文 · 所属公司 ggtcn · 卡顿与 FRX 伺服器警告）
+      // =========================================================================
+      const state = {
+        screen: 'loading', // loading | start | playing | paused
+        startedOnce: false,
+        quality: 'medium',
+        lagIntensity: 85, // 0 ~ 100，默认 85% 产生明显卡顿
+        soundEnabled: true,
+        serverWarnEnabled: true,
+        timeSec: 0,
         day: 1,
-        time: 8.5,
-        hp: 100,
-        hunger: 90,
-        thirst: 85,
-        oxygen: 100,
-        inWater: false,
-        activeSlot: 0,
-        pointerLocked: false,
-        buildMode: 'FOUNDATION', // FOUNDATION, NET
-        inv: {
-            plank: 8,
-            plastic: 6,
-            palm: 4,
+        dayTime: 0.28,
+        lastFrameNow: performance.now(),
+        fpsSmooth: 14,
+        freezeRemainingMs: 0,
+        nextFreezeAtSec: 2.0,
+        nextServerWarnAtSec: 8.5,
+        serverAlertOpen: false,
+        alertCooldownUntilSec: 0,
+
+        player: {
+          x: 0,
+          z: 0,
+          vx: 0,
+          vz: 0,
+          angle: 0,
+          hp: 100,
+          thirst: 74,
+          hunger: 78,
+          sanity: 82,
+          coins: 0,
+          rodLv: 1,
+          knifeLv: 1,
+          raftLv: 1,
+          raftRadius: 46,
+          attackCooldown: 0,
+          swingAnim: 0,
+          inv: {
+            wood: 4,
             scrap: 2,
-            rope: 2,
-            rawFish: 1,
-            cookedFish: 2,
-            saltWater: 1,
-            freshWater: 2
+            fish: 1
+          }
         },
-        durability: {
-            hook: 100,
-            hammer: 100,
-            spear: 100,
-            rod: 100
+
+        fishing: {
+          active: false, // false | 'waiting' | 'bite'
+          timer: 0,
+          bobberX: 0,
+          bobberZ: 0
         },
-        purifiers: [],
-        grills: [],
-        hook: {
-            state: 'IDLE', // IDLE, CHARGING, FLYING, RETURNING
-            charge: 0,
-            pos: new THREE.Vector3(),
-            vel: new THREE.Vector3(),
-            caught: null
+
+        quest: {
+          step: 0,
+          target: 3,
+          title: '打捞漂流物、钓鱼或击退鲨鱼（3 次）'
         },
-        shark: {
-            angle: 0,
-            radius: 13.5,
-            state: 'ORBIT', // ORBIT, ATTACKING, FLEEING
-            targetKey: null,
-            biteTimer: 8.5,
-            cooldown: 16,
-            hp: 3
+
+        debris: [],
+        sharks: [],
+        ripples: [],
+        particles: [],
+        keys: Object.create(null),
+        joyVec: { x: 0, y: 0 },
+        selectedSlot: 0,
+        activeModalId: null
+      };
+
+      const HOTBAR_SLOTS = [
+        { id: 'knife', name: '生锈小刀', icon: '🗡', desc: '空格键挥刀打鲨鱼' },
+        { id: 'rod', name: '旧钓竿', icon: '🎣', desc: 'F 键抛竿/收线钓鱼' },
+        { id: 'hook', name: '打捞钩', icon: '🪝', desc: 'E 键打捞附近漂流物' },
+        { id: 'wood', name: '浮木', icon: '🪵', desc: '木筏建造材料' },
+        { id: 'scrap', name: '废铁', icon: '⚙', desc: '木筏升级与防鲨材料' },
+        { id: 'fish', name: '渔获', icon: '🐟', desc: '可在海上市场出售' }
+      ];
+
+      const MARKET_OFFERS = [
+        {
+          id: 'sell_fish',
+          title: '出售 1 条渔获',
+          desc: '将背包中的渔获卖给海上商人换取金币。',
+          costLabel: '消耗：1 渔获',
+          rewardLabel: '获得：◈ 25 金币',
+          canDo: () => (state.player.inv.fish || 0) >= 1,
+          run: () => {
+            state.player.inv.fish -= 1;
+            state.player.coins += 25;
+            advanceQuest();
+            pushToast('成功出售渔获，获得 ◈ 25 金币', 'good');
+          }
+        },
+        {
+          id: 'upgrade_rod',
+          title: '升级钓竿（Lv.' + state.player.rodLv + ' → Lv.' + (state.player.rodLv + 1) + '）',
+          desc: '加快钓鱼咬钩速度。',
+          costLabel: '花费：◈ 35 金币',
+          rewardLabel: '钓竿等级 +1',
+          canDo: () => state.player.coins >= 35,
+          run: () => {
+            state.player.coins -= 35;
+            state.player.rodLv += 1;
+            pushToast('钓竿升级至 Lv.' + state.player.rodLv + '！', 'good');
+          }
+        },
+        {
+          id: 'upgrade_knife',
+          title: '升级小刀（Lv.' + state.player.knifeLv + ' → Lv.' + (state.player.knifeLv + 1) + '）',
+          desc: '提高挥刀对鲨鱼的伤害与击退力。',
+          costLabel: '花费：◈ 40 金币',
+          rewardLabel: '小刀等级 +1',
+          canDo: () => state.player.coins >= 40,
+          run: () => {
+            state.player.coins -= 40;
+            state.player.knifeLv += 1;
+            pushToast('小刀升级至 Lv.' + state.player.knifeLv + '！', 'good');
+          }
+        },
+        {
+          id: 'buy_ration',
+          title: '购买生存补给包',
+          desc: '恢复生命值、口渴度、饥饿度与精神值。',
+          costLabel: '花费：◈ 20 金币',
+          rewardLabel: 'HP +25 / 水 +25 / 食 +25',
+          canDo: () => state.player.coins >= 20,
+          run: () => {
+            state.player.coins -= 20;
+            const p = state.player;
+            p.hp = Math.min(100, p.hp + 25);
+            p.thirst = Math.min(100, p.thirst + 25);
+            p.hunger = Math.min(100, p.hunger + 25);
+            p.sanity = Math.min(100, p.sanity + 20);
+            pushToast('已使用补给包，生存状态回升！', 'good');
+          }
         }
-    };
+      ];
 
-    const RESOURCES_META = {
-        plank:      { name: 'Plank', zh: '漂流木板', icon: '🪵', consumable: false },
-        plastic:    { name: 'Plastic', zh: '廢棄塑膠', icon: '🧴', consumable: false },
-        palm:       { name: 'Palm Leaf', zh: '棕櫚葉', icon: '🌿', consumable: false },
-        scrap:      { name: 'Scrap Metal', zh: '金屬廢鐵', icon: '⚙️', consumable: false },
-        rope:       { name: 'Rope', zh: '編織繩索', icon: '🪢', consumable: false },
-        rawFish:    { name: 'Raw Fish', zh: '生海魚', icon: '🐟', consumable: false },
-        cookedFish: { name: 'Cooked Fish', zh: '香烤海魚', icon: '🍖', consumable: true, hunger: 38, hp: 12 },
-        saltWater:  { name: 'Salt Water', zh: '未過濾海水', icon: '🧪', consumable: false },
-        freshWater: { name: 'Fresh Water', zh: '純淨淡水', icon: '🥤', consumable: true, thirst: 45, hp: 5 }
-    };
-
-    const HOTBAR_SLOTS = [
-        { id: 'hook',       en: 'Plastic Hook',    zh: '塑膠鉤爪',   toolKey: 'hook' },
-        { id: 'hammer',     en: 'Building Hammer', zh: '木筏建造錘', toolKey: 'hammer' },
-        { id: 'spear',      en: 'Wooden Spear',    zh: '生存木矛',   toolKey: 'spear' },
-        { id: 'rod',        en: 'Fishing Rod',     zh: '簡易釣魚竿', toolKey: 'rod' },
-        { id: 'freshWater', en: 'Fresh Water',     zh: '純淨淡水',   invKey: 'freshWater' },
-        { id: 'cookedFish', en: 'Cooked Fish',     zh: '香烤海魚',   invKey: 'cookedFish' },
-        { id: 'purifier',   en: 'Simple Purifier', zh: '海水淨水器', placeable: 'PURIFIER' },
-        { id: 'grill',      en: 'Simple Grill',    zh: '木筏營火架', placeable: 'GRILL' }
-    ];
-
-    const CRAFT_RECIPES = [
+      const BUILD_MODULES = [
         {
-            id: 'r_rope',
-            cat: 'SURVIVAL',
-            name: 'Rope (編織繩索)',
-            desc: 'Twisted from 2 Palm Leaves. Essential for nets, tools & stations.',
-            cost: { palm: 2 },
-            out: { rope: 1 },
-            icon: '🪢'
+          id: 'expand_raft',
+          name: '扩建浮台甲板',
+          desc: '扩大木筏半径与海上立足空间。',
+          woodCost: 3,
+          scrapCost: 1,
+          run: () => {
+            state.player.raftLv += 1;
+            state.player.raftRadius = Math.min(130, state.player.raftRadius + 10);
+            pushToast('木筏扩建至 Lv.' + state.player.raftLv + '！', 'good');
+          }
         },
         {
-            id: 'r_foundation',
-            cat: 'RAFT',
-            name: 'Wooden Foundation (木筏地板)',
-            desc: 'Use Building Hammer [2] (Press R to switch mode) to place directly on water.',
-            cost: { plank: 2, plastic: 2 },
-            shortcutSlot: 1,
-            buildType: 'FOUNDATION',
-            icon: '🪵'
+          id: 'water_catcher',
+          name: '雨水收集器',
+          desc: '立即补充口渴度与精神值。',
+          woodCost: 4,
+          scrapCost: 2,
+          run: () => {
+            state.player.thirst = Math.min(100, state.player.thirst + 35);
+            state.player.sanity = Math.min(100, state.player.sanity + 15);
+            pushToast('建造雨水收集器，口渴度大幅恢复！', 'good');
+          }
         },
         {
-            id: 'r_net',
-            cat: 'RAFT',
-            name: 'Collection Net (自動攔網)',
-            desc: 'Automatically catches floating planks, plastic & barrels drifting through it!',
-            cost: { plank: 3, rope: 2 },
-            shortcutSlot: 1,
-            buildType: 'NET',
-            icon: '🕸️'
+          id: 'shark_cage',
+          name: '防鲨木栏',
+          desc: '强化木筏防护并恢复生命值。',
+          woodCost: 5,
+          scrapCost: 3,
+          run: () => {
+            state.player.hp = Math.min(100, state.player.hp + 30);
+            state.player.coins += 10;
+            pushToast('建造防鲨木栏，生命 +30 并获得 ◈ 10 金币！', 'good');
+          }
         },
         {
-            id: 'r_purifier',
-            cat: 'SURVIVAL',
-            name: 'Simple Purifier (海水淨水器)',
-            desc: 'Place on raft (Slot 7) to distill Salt Water into Fresh Water automatically.',
-            cost: { plank: 4, plastic: 4, rope: 1 },
-            shortcutSlot: 6,
-            icon: '💧'
-        },
-        {
-            id: 'r_grill',
-            cat: 'SURVIVAL',
-            name: 'Simple Grill (木筏營火烤架)',
-            desc: 'Place on raft (Slot 8) and press [E] to grill Raw Fish into Cooked Fish.',
-            cost: { plank: 4, rope: 1, scrap: 1 },
-            shortcutSlot: 7,
-            icon: '🔥'
-        },
-        {
-            id: 'r_repair_tools',
-            cat: 'TOOLS',
-            name: 'Repair & Reinforce All Tools (修復工具耐久)',
-            desc: 'Restores 100% durability to Hook, Hammer, Spear & Fishing Rod.',
-            cost: { plank: 2, plastic: 2, rope: 1 },
-            repairAll: true,
-            icon: '🛠️'
-        },
-        {
-            id: 'r_water_emergency',
-            cat: 'SURVIVAL',
-            name: 'Dew Collector Cup (露水集水杯)',
-            desc: 'Quickly distill 1 cup of Fresh Water using Palm Leaves & Plastic.',
-            cost: { plastic: 2, palm: 2 },
-            out: { freshWater: 1 },
-            icon: '🥤'
-        },
-        {
-            id: 'r_bandage',
-            cat: 'SURVIVAL',
-            name: 'Herbal Palm Salve (草藥急救包)',
-            desc: 'Heals +40 Health immediately.',
-            cost: { palm: 3, rope: 1 },
-            heal: 40,
-            icon: '🩹'
+          id: 'company_beacon',
+          name: 'ggtcn 航标塔',
+          desc: '在木筏上立起 ggtcn 航标，提升精神值并推进目标。',
+          woodCost: 2,
+          scrapCost: 2,
+          run: () => {
+            state.player.sanity = Math.min(100, state.player.sanity + 25);
+            advanceQuest();
+            pushToast('ggtcn 航标塔已立起！', 'good');
+          }
         }
-    ];
+      ];
 
-    function getSlotSVG(id) {
-        const svgs = {
-            hook: `<svg class="w-6 h-6 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v11a4 4 0 1 1-4-4"/><polyline points="16 7 12 3 8 7"/></svg>`,
-            hammer: `<svg class="w-6 h-6 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>`,
-            spear: `<svg class="w-6 h-6 text-slate-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="4" y1="20" x2="19" y2="5"/><polygon points="15 4 20 4 20 9"/></svg>`,
-            rod: `<svg class="w-6 h-6 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 20C7 10 14 4 20 4v12a2 2 0 0 1-4 0"/></svg>`,
-            freshWater: `<svg class="w-6 h-6 text-sky-400" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>`,
-            cookedFish: `<svg class="w-6 h-6 text-orange-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"/><path d="M18 12v.5"/><path d="M2 9.5l4.5 2.5L2 14.5v-5Z"/></svg>`,
-            purifier: `<svg class="w-6 h-6 text-cyan-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 3 4 15 20 15 12 3"/><rect x="5" y="15" width="14" height="5" rx="1"/></svg>`,
-            grill: `<svg class="w-6 h-6 text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2c1 4-2 6-2 9a4 4 0 0 0 8 0c0-3-3-5-6-9z"/><line x1="4" y1="19" x2="20" y2="19"/></svg>`
-        };
-        return svgs[id] || '';
-    }
+      // =========================================================================
+      // 2. DOM 引用与音效
+      // =========================================================================
+      const dom = {
+        canvas: document.getElementById('gameCanvas'),
+        uiLayer: document.getElementById('uiLayer'),
+        loadingScreen: document.getElementById('loadingScreen'),
+        loadStepText: document.getElementById('loadStepText'),
+        loadPctText: document.getElementById('loadPctText'),
+        loadBarFill: document.getElementById('loadBarFill'),
+        loadTipText: document.getElementById('loadTipText'),
 
-    // ==================== Three.js 3D 場景與 Gerstner 海洋著色器 ====================
-    const container = document.getElementById('webgl-container');
-    const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x7dd3fc, 0.011);
+        startScreen: document.getElementById('startScreen'),
+        pauseScreen: document.getElementById('pauseScreen'),
+        hudTop: document.getElementById('hudTop'),
+        hudBottom: document.getElementById('hudBottom'),
 
-    const camera = new THREE.PerspectiveCamera(68, window.innerWidth / window.innerHeight, 0.1, 400);
-    camera.rotation.order = 'YXZ';
-    scene.add(camera);
+        valHp: document.getElementById('valHp'),
+        valThirst: document.getElementById('valThirst'),
+        valHunger: document.getElementById('valHunger'),
+        valSanity: document.getElementById('valSanity'),
+        barHp: document.getElementById('barHp'),
+        barThirst: document.getElementById('barThirst'),
+        barHunger: document.getElementById('barHunger'),
+        barSanity: document.getElementById('barSanity'),
+        hudCoins: document.getElementById('hudCoins'),
+        hudRaftInfo: document.getElementById('hudRaftInfo'),
+        hudClock: document.getElementById('hudClock'),
+        hudQuestTitle: document.getElementById('hudQuestTitle'),
+        hudQuestProgress: document.getElementById('hudQuestProgress'),
+        toastStack: document.getElementById('toastStack'),
+        hotbarRow: document.getElementById('hotbarRow'),
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.08;
-    container.appendChild(renderer.domElement);
+        fpsValue: document.getElementById('fpsValue'),
+        lagStateTag: document.getElementById('lagStateTag'),
+        startQualitySelect: document.getElementById('startQualitySelect'),
+        startLagRange: document.getElementById('startLagRange'),
+        startLagLabel: document.getElementById('startLagLabel'),
+        optSoundToggle: document.getElementById('optSoundToggle'),
+        optServerWarnToggle: document.getElementById('optServerWarnToggle'),
+        startStatusLog: document.getElementById('startStatusLog'),
 
-    const hemiLight = new THREE.HemisphereLight(0xdbeafe, 0x075985, 0.85);
-    scene.add(hemiLight);
+        marketModal: document.getElementById('marketModal'),
+        marketCoinsVal: document.getElementById('marketCoinsVal'),
+        marketItemsList: document.getElementById('marketItemsList'),
+        buildModal: document.getElementById('buildModal'),
+        buildResSummary: document.getElementById('buildResSummary'),
+        buildModulesList: document.getElementById('buildModulesList'),
+        wikiModal: document.getElementById('wikiModal'),
 
-    const sunLight = new THREE.DirectionalLight(0xfffbeb, 1.35);
-    sunLight.position.set(45, 65, -35);
-    sunLight.castShadow = true;
-    sunLight.shadow.mapSize.width = 2048;
-    sunLight.shadow.mapSize.height = 2048;
-    sunLight.shadow.camera.near = 10;
-    sunLight.shadow.camera.far = 160;
-    const dShadow = 28;
-    sunLight.shadow.camera.left = -dShadow;
-    sunLight.shadow.camera.right = dShadow;
-    sunLight.shadow.camera.top = dShadow;
-    sunLight.shadow.camera.bottom = -dShadow;
-    scene.add(sunLight);
+        serverAlertModal: document.getElementById('serverAlertModal'),
+        serverAlertTitle: document.getElementById('serverAlertTitle'),
+        btnDismissServerAlert: document.getElementById('btnDismissServerAlert'),
 
-    const skyMat = new THREE.ShaderMaterial({
-        side: THREE.BackSide,
-        depthWrite: false,
-        uniforms: {
-            topColor: { value: new THREE.Color(0x0284c7) },
-            horizonColor: { value: new THREE.Color(0xbae6fd) },
-            sunDir: { value: new THREE.Vector3(0.4, 0.6, -0.5).normalize() }
-        },
-        vertexShader: `
-            varying vec3 vWorldPos;
-            void main() {
-                vec4 wp = modelMatrix * vec4(position, 1.0);
-                vWorldPos = wp.xyz;
-                gl_Position = projectionMatrix * viewMatrix * wp;
-            }
-        `,
-        fragmentShader: `
-            uniform vec3 topColor;
-            uniform vec3 horizonColor;
-            uniform vec3 sunDir;
-            varying vec3 vWorldPos;
-            void main() {
-                vec3 dir = normalize(vWorldPos);
-                float h = clamp(dir.y, 0.0, 1.0);
-                vec3 sky = mix(horizonColor, topColor, pow(h, 0.55));
-                float sunAmt = max(dot(dir, sunDir), 0.0);
-                sky += vec3(1.0, 0.92, 0.72) * pow(sunAmt, 48.0) * 0.85;
-                sky += vec3(1.0, 0.85, 0.6) * pow(sunAmt, 6.0) * 0.18;
-                gl_FragColor = vec4(sky, 1.0);
-            }
-        `
-    });
-    const skyDome = new THREE.Mesh(new THREE.SphereGeometry(240, 32, 24), skyMat);
-    scene.add(skyDome);
+        joystickZone: document.getElementById('joystickZone'),
+        joystickKnob: document.getElementById('joystickKnob')
+      };
 
-    const clouds = [];
-    const cloudMat = new THREE.MeshLambertMaterial({ color: 0xffffff, transparent: true, opacity: 0.86 });
-    for (let i = 0; i < 16; i++) {
-        const cg = new THREE.Group();
-        const puffs = 3 + Math.floor(Math.random() * 3);
-        for (let p = 0; p < puffs; p++) {
-            const m = new THREE.Mesh(new THREE.DodecahedronGeometry(3.2 + Math.random() * 2.5, 1), cloudMat);
-            m.position.set(p * 3.2, (Math.random() - 0.5) * 1.2, (Math.random() - 0.5) * 2.5);
-            m.scale.set(1.4, 0.55, 1.0);
-            cg.add(m);
-        }
-        cg.position.set((Math.random() - 0.5) * 220, 34 + Math.random() * 16, (Math.random() - 0.5) * 220);
-        scene.add(cg);
-        clouds.push(cg);
-    }
+      const ctx = dom.canvas.getContext('2d');
+      let audioCtx = null;
 
-    const seagulls = [];
-    for (let i = 0; i < 5; i++) {
-        const gull = new THREE.Group();
-        const wingGeo = new THREE.BoxGeometry(0.65, 0.04, 0.18);
-        const wingMat = new THREE.MeshBasicMaterial({ color: 0xf8fafc });
-        const leftW = new THREE.Mesh(wingGeo, wingMat);
-        leftW.position.x = -0.32;
-        const rightW = new THREE.Mesh(wingGeo, wingMat);
-        rightW.position.x = 0.32;
-        gull.add(leftW, rightW);
-        scene.add(gull);
-        seagulls.push({ group: gull, leftW, rightW, angle: i * 1.25, radius: 14 + i * 3.5, height: 9 + (i % 3) * 2.2 });
-    }
-
-    const oceanUniforms = {
-        uTime: { value: 0 },
-        uSunDir: { value: new THREE.Vector3(0.4, 0.6, -0.5).normalize() },
-        uSunColor: { value: new THREE.Color(0xfffbeb) },
-        uDeepColor: { value: new THREE.Color(0x033b5c) },
-        uShallowColor: { value: new THREE.Color(0x0ea5e9) },
-        uSkyColor: { value: new THREE.Color(0xbae6fd) }
-    };
-
-    const oceanShaderMat = new THREE.ShaderMaterial({
-        uniforms: oceanUniforms,
-        transparent: true,
-        vertexShader: `
-            uniform float uTime;
-            varying vec3 vWorldPos;
-            varying vec3 vNormal;
-            varying float vCrest;
-
-            vec3 gerstnerWave(vec2 pos, float steepness, float wavelength, vec2 dir, float speed, inout vec3 tangent, inout vec3 binormal) {
-                float k = 6.28318 / wavelength;
-                float c = sqrt(9.8 / k) * speed;
-                vec2 d = normalize(dir);
-                float f = k * (dot(d, pos) - c * uTime);
-                float a = steepness / k;
-
-                tangent += vec3(
-                    -d.x * d.x * (steepness * sin(f)),
-                    d.x * (steepness * cos(f)),
-                    -d.x * d.y * (steepness * sin(f))
-                );
-                binormal += vec3(
-                    -d.x * d.y * (steepness * sin(f)),
-                    d.y * (steepness * cos(f)),
-                    -d.y * d.y * (steepness * sin(f))
-                );
-                return vec3(d.x * (a * cos(f)), a * sin(f), d.y * (a * cos(f)));
-            }
-
-            void main() {
-                vec4 worldPosition = modelMatrix * vec4(position, 1.0);
-                vec3 p = worldPosition.xyz;
-                vec3 tangent = vec3(1.0, 0.0, 0.0);
-                vec3 binormal = vec3(0.0, 0.0, 1.0);
-                vec3 disp = vec3(0.0);
-
-                disp += gerstnerWave(p.xz, 0.14, 14.0, vec2(0.2, 1.0), 1.05, tangent, binormal);
-                disp += gerstnerWave(p.xz, 0.10, 8.5, vec2(-0.5, 0.85), 1.15, tangent, binormal);
-                disp += gerstnerWave(p.xz, 0.07, 4.2, vec2(0.7, 0.6), 1.3, tangent, binormal);
-
-                p += disp;
-                vWorldPos = p;
-                vNormal = normalize(cross(binormal, tangent));
-                vCrest = disp.y;
-
-                gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0);
-            }
-        `,
-        fragmentShader: `
-            uniform float uTime;
-            uniform vec3 uSunDir;
-            uniform vec3 uSunColor;
-            uniform vec3 uDeepColor;
-            uniform vec3 uShallowColor;
-            uniform vec3 uSkyColor;
-            varying vec3 vWorldPos;
-            varying vec3 vNormal;
-            varying float vCrest;
-
-            float waveDetail(vec2 p) {
-                float w1 = sin(p.x * 2.6 + uTime * 2.1) * cos(p.y * 2.4 + uTime * 1.7);
-                float w2 = sin((p.x - p.y) * 5.2 - uTime * 2.8) * 0.5;
-                return (w1 + w2) * 0.08;
-            }
-
-            void main() {
-                vec3 viewDir = normalize(cameraPosition - vWorldPos);
-                float eps = 0.08;
-                float d0 = waveDetail(vWorldPos.xz);
-                float dx = waveDetail(vWorldPos.xz + vec2(eps, 0.0)) - d0;
-                float dz = waveDetail(vWorldPos.xz + vec2(0.0, eps)) - d0;
-                vec3 N = normalize(vNormal + vec3(-dx * 2.2, 0.0, -dz * 2.2));
-
-                float fresnel = pow(1.0 - max(dot(viewDir, N), 0.0), 4.0);
-                fresnel = clamp(0.06 + fresnel * 0.88, 0.0, 1.0);
-
-                float sss = clamp((vCrest + 0.25) * 1.4, 0.0, 1.0);
-                vec3 waterBody = mix(uDeepColor, uShallowColor, sss * 0.72);
-
-                vec3 halfVec = normalize(uSunDir + viewDir);
-                float spec = pow(max(dot(N, halfVec), 0.0), 180.0) * 1.8;
-                float foam = smoothstep(0.24, 0.36, vCrest + d0 * 0.6);
-
-                vec3 col = mix(waterBody, uSkyColor, fresnel * 0.75);
-                col += uSunColor * spec;
-                col = mix(col, vec3(0.92, 0.98, 1.0), foam * 0.55);
-
-                float dist = length(vWorldPos.xz);
-                float fogFactor = smoothstep(75.0, 195.0, dist);
-                col = mix(col, uSkyColor, fogFactor);
-
-                gl_FragColor = vec4(col, 0.95);
-            }
-        `
-    });
-
-    const oceanGeo = new THREE.PlaneGeometry(380, 380, 128, 128);
-    oceanGeo.rotateX(-Math.PI / 2);
-    const oceanMesh = new THREE.Mesh(oceanGeo, oceanShaderMat);
-    scene.add(oceanMesh);
-
-    // ==================== 木筏系統 ====================
-    const TILE = 2.4;
-    const raftGroup = new THREE.Group();
-    scene.add(raftGroup);
-
-    const raftMap = new Map();
-
-    function buildFoundationMesh(gx, gz) {
-        const g = new THREE.Group();
-        const plankMat = new THREE.MeshStandardMaterial({
-            map: woodPBRTex,
-            roughness: 0.82,
-            metalness: 0.05
-        });
-        const ropeMat = new THREE.MeshStandardMaterial({ color: 0xc29b61, roughness: 0.95 });
-
-        for (let i = -2; i <= 2; i++) {
-            const plank = new THREE.Mesh(
-                new THREE.BoxGeometry(TILE - 0.06, 0.16, TILE / 5 - 0.04),
-                plankMat
-            );
-            plank.position.set(0, 0.02, i * (TILE / 5));
-            plank.castShadow = true;
-            plank.receiveShadow = true;
-            g.add(plank);
-        }
-        [-0.82, 0.82].forEach(xOff => {
-            const beam = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.14, TILE - 0.08), plankMat);
-            beam.position.set(xOff, -0.1, 0);
-            g.add(beam);
-        });
-        [[-0.85, -0.85], [0.85, -0.85], [-0.85, 0.85], [0.85, 0.85]].forEach(([rx, rz]) => {
-            const knot = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.035, 6, 10), ropeMat);
-            knot.rotation.x = Math.PI / 2;
-            knot.position.set(rx, 0.1, rz);
-            g.add(knot);
-        });
-
-        g.position.set(gx * TILE, 0.06, gz * TILE);
-        return g;
-    }
-
-    function buildNetMesh(gx, gz) {
-        const g = new THREE.Group();
-        const frameMat = new THREE.MeshStandardMaterial({ map: woodPBRTex, roughness: 0.85 });
-        const netMat = new THREE.MeshStandardMaterial({
-            map: netPBRTex,
-            transparent: true,
-            alphaTest: 0.2,
-            side: THREE.DoubleSide
-        });
-
-        const barH = new THREE.BoxGeometry(TILE, 0.16, 0.16);
-        const barV = new THREE.BoxGeometry(0.16, 0.16, TILE);
-        const n1 = new THREE.Mesh(barH, frameMat); n1.position.z = -TILE / 2 + 0.08;
-        const n2 = new THREE.Mesh(barH, frameMat); n2.position.z = TILE / 2 - 0.08;
-        const n3 = new THREE.Mesh(barV, frameMat); n3.position.x = -TILE / 2 + 0.08;
-        const n4 = new THREE.Mesh(barV, frameMat); n4.position.x = TILE / 2 - 0.08;
-
-        const meshPlane = new THREE.Mesh(new THREE.PlaneGeometry(TILE - 0.25, TILE - 0.25), netMat);
-        meshPlane.rotation.x = -Math.PI / 2;
-        meshPlane.position.y = -0.02;
-
-        g.add(n1, n2, n3, n4, meshPlane);
-        g.position.set(gx * TILE, 0.05, gz * TILE);
-        return g;
-    }
-
-    function placeRaftTile(gx, gz, type = 'FOUNDATION') {
-        const key = `${gx},${gz}`;
-        if (raftMap.has(key)) return false;
-        const mesh = type === 'NET' ? buildNetMesh(gx, gz) : buildFoundationMesh(gx, gz);
-        raftGroup.add(mesh);
-        raftMap.set(key, { type, gx, gz, mesh });
-        return true;
-    }
-
-    function destroyRaftTile(key) {
-        if (!raftMap.has(key) || raftMap.size <= 1) return;
-        const item = raftMap.get(key);
-        raftGroup.remove(item.mesh);
-        raftMap.delete(key);
-        showToast(LANG === 'ZH' ? '🦈 鯊魚咬毀了一塊木筏！' : '🦈 Shark destroyed a raft tile!', 'rose');
-    }
-
-    function resetRaftToDefault() {
-        raftMap.forEach(v => raftGroup.remove(v.mesh));
-        raftMap.clear();
-        STATE.purifiers.forEach(p => raftGroup.remove(p.mesh));
-        STATE.purifiers = [];
-        STATE.grills.forEach(g => raftGroup.remove(g.mesh));
-        STATE.grills = [];
-
-        placeRaftTile(0, 0, 'FOUNDATION');
-        placeRaftTile(1, 0, 'FOUNDATION');
-        placeRaftTile(0, 1, 'FOUNDATION');
-        placeRaftTile(1, 1, 'FOUNDATION');
-    }
-
-    const ghostGeo = new THREE.BoxGeometry(TILE - 0.04, 0.24, TILE - 0.04);
-    const ghostMat = new THREE.MeshBasicMaterial({ color: 0x22c55e, transparent: true, opacity: 0.42 });
-    const ghostMesh = new THREE.Mesh(ghostGeo, ghostMat);
-    const ghostEdges = new THREE.LineSegments(
-        new THREE.EdgesGeometry(ghostGeo),
-        new THREE.LineBasicMaterial({ color: 0x86efac })
-    );
-    ghostMesh.add(ghostEdges);
-    ghostMesh.visible = false;
-    raftGroup.add(ghostMesh);
-    let targetBuildSpot = null;
-
-    function createPurifierStation(gx, gz) {
-        const g = new THREE.Group();
-        const base = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.56, 0.22, 12), new THREE.MeshStandardMaterial({ map: woodPBRTex }));
-        const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.32, 0.16, 12), new THREE.MeshStandardMaterial({ color: 0x0369a1 }));
-        bowl.position.y = 0.16;
-        const canopy = new THREE.Mesh(
-            new THREE.ConeGeometry(0.46, 0.72, 12, 1, true),
-            new THREE.MeshPhongMaterial({ color: 0xe0f2fe, transparent: true, opacity: 0.48, side: THREE.DoubleSide })
-        );
-        canopy.position.y = 0.56;
-        g.add(base, bowl, canopy);
-        g.position.set(gx * TILE, 0.16, gz * TILE);
-        raftGroup.add(g);
-        STATE.purifiers.push({ mesh: g, gx, gz, state: 'BOILING', timer: 0 });
-    }
-
-    function createGrillStation(gx, gz) {
-        const g = new THREE.Group();
-        const pit = new THREE.Mesh(new THREE.CylinderGeometry(0.52, 0.6, 0.2, 10), new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.9 }));
-        const flame = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.5, 8), new THREE.MeshBasicMaterial({ color: 0xf97316 }));
-        flame.position.y = 0.34;
-        const light = new THREE.PointLight(0xf97316, 1.5, 9);
-        light.position.y = 0.75;
-        g.add(pit, flame, light);
-        g.position.set(gx * TILE, 0.16, gz * TILE);
-        raftGroup.add(g);
-        STATE.grills.push({ mesh: g, flame, gx, gz, state: 'EMPTY', timer: 0 });
-    }
-
-    // ==================== 第一人稱手持工具與 3D 懸鏈線繩索 ====================
-    const viewModelGroup = new THREE.Group();
-    camera.add(viewModelGroup);
-
-    const vmHook = new THREE.Group();
-    const vmHandle = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.03, 0.38, 8), new THREE.MeshStandardMaterial({ color: 0x0284c7 }));
-    vmHandle.rotation.x = Math.PI / 3;
-    const vmProng = new THREE.Mesh(new THREE.TorusGeometry(0.095, 0.02, 8, 12, Math.PI * 1.35), new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.85, roughness: 0.25 }));
-    vmProng.position.set(0, 0.14, -0.2);
-    vmHook.add(vmHandle, vmProng);
-    vmHook.position.set(0.36, -0.28, -0.5);
-
-    const vmHammer = new THREE.Group();
-    const vmShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.026, 0.42, 8), new THREE.MeshStandardMaterial({ map: woodPBRTex }));
-    const vmHead = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 0.24), new THREE.MeshStandardMaterial({ color: 0x64748b, metalness: 0.7 }));
-    vmHead.position.y = 0.19;
-    vmHammer.add(vmShaft, vmHead);
-    vmHammer.position.set(0.36, -0.28, -0.5);
-    vmHammer.rotation.x = -0.22;
-
-    const vmSpear = new THREE.Group();
-    const vmPole = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.022, 1.15, 8), new THREE.MeshStandardMaterial({ map: woodPBRTex }));
-    vmPole.rotation.x = Math.PI / 2.25;
-    const vmTip = new THREE.Mesh(new THREE.ConeGeometry(0.042, 0.22, 6), new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.85 }));
-    vmTip.rotation.x = -Math.PI / 2 + (Math.PI / 2 - Math.PI / 2.25);
-    vmTip.position.set(0, 0.12, -0.6);
-    vmSpear.add(vmPole, vmTip);
-    vmSpear.position.set(0.37, -0.28, -0.48);
-
-    const vmRod = new THREE.Group();
-    const vmRodStick = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.022, 0.85, 8), new THREE.MeshStandardMaterial({ color: 0x92400e, roughness: 0.8 }));
-    vmRodStick.rotation.x = Math.PI / 2.8;
-    vmRodStick.position.set(0, 0.1, -0.34);
-    vmRod.add(vmRodStick);
-    vmRod.position.set(0.36, -0.28, -0.49);
-
-    const vmBottle = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.065, 0.2, 10), new THREE.MeshStandardMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.85, roughness: 0.2 }));
-    vmBottle.position.set(0.35, -0.28, -0.5);
-
-    const vmFood = new THREE.Mesh(new THREE.SphereGeometry(0.085, 10, 8), new THREE.MeshStandardMaterial({ color: 0xea580c, roughness: 0.65 }));
-    vmFood.scale.set(1.25, 0.72, 0.85);
-    vmFood.position.set(0.35, -0.28, -0.5);
-
-    const vmStation = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.14, 0.15), new THREE.MeshStandardMaterial({ color: 0x06b6d4, roughness: 0.5 }));
-    vmStation.position.set(0.35, -0.28, -0.5);
-
-    viewModelGroup.add(vmHook, vmHammer, vmSpear, vmRod, vmBottle, vmFood, vmStation);
-
-    const AIM_SEGMENTS = 24;
-    const aimPoints = Array.from({ length: AIM_SEGMENTS }, () => new THREE.Vector3());
-    const aimGeo = new THREE.BufferGeometry().setFromPoints(aimPoints);
-    const aimLine = new THREE.Line(
-        aimGeo,
-        new THREE.LineBasicMaterial({ color: 0x67e8f9, transparent: true, opacity: 0.55 })
-    );
-    aimLine.visible = false;
-    scene.add(aimLine);
-
-    const worldHookMesh = new THREE.Mesh(
-        new THREE.TorusGeometry(0.15, 0.03, 8, 12, Math.PI * 1.4),
-        new THREE.MeshStandardMaterial({ color: 0xf8fafc, metalness: 0.85 })
-    );
-    worldHookMesh.visible = false;
-    scene.add(worldHookMesh);
-
-    const ROPE_SEGMENTS = 18;
-    const ropePoints = Array.from({ length: ROPE_SEGMENTS }, () => new THREE.Vector3());
-    const ropeGeo = new THREE.BufferGeometry().setFromPoints(ropePoints);
-    const ropeLine = new THREE.Line(ropeGeo, new THREE.LineBasicMaterial({ color: 0xe7c697 }));
-    ropeLine.visible = false;
-    scene.add(ropeLine);
-
-    const splashParticles = [];
-    function spawnSplashBurst(pos) {
-        const pGeo = new THREE.SphereGeometry(0.08, 6, 6);
-        const pMat = new THREE.MeshBasicMaterial({ color: 0xe0f2fe });
-        for (let i = 0; i < 12; i++) {
-            const p = new THREE.Mesh(pGeo, pMat);
-            p.position.copy(pos);
-            scene.add(p);
-            splashParticles.push({
-                mesh: p,
-                vel: new THREE.Vector3((Math.random() - 0.5) * 4, 2.5 + Math.random() * 3.5, (Math.random() - 0.5) * 4),
-                life: 0.55
-            });
-        }
-    }
-
-    // ==================== 漂流物資與漂流木桶 ====================
-    const debrisList = [];
-    function createDebrisMesh(type) {
-        if (type === 'plank') {
-            return new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.09, 0.34), new THREE.MeshStandardMaterial({ map: woodPBRTex }));
-        } else if (type === 'plastic') {
-            const m = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.52, 10), new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.35 }));
-            m.rotation.z = Math.PI / 2;
-            return m;
-        } else if (type === 'palm') {
-            const m = new THREE.Mesh(new THREE.ConeGeometry(0.46, 0.95, 5), new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.75 }));
-            m.rotation.x = Math.PI / 2;
-            return m;
-        } else {
-            const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.88, 12), new THREE.MeshStandardMaterial({ map: woodPBRTex }));
-            barrel.rotation.z = Math.PI / 2.2;
-            return barrel;
-        }
-    }
-
-    function spawnDebris(zPos = -56) {
-        const r = Math.random() * 100;
-        const type = r < 38 ? 'plank' : r < 70 ? 'plastic' : r < 90 ? 'palm' : 'barrel';
-        const mesh = createDebrisMesh(type);
-        mesh.position.set((Math.random() - 0.5) * 52, 0.04, zPos);
-        mesh.rotation.y = Math.random() * Math.PI * 2;
-        scene.add(mesh);
-        debrisList.push({ mesh, type, speed: 1.55 + Math.random() * 0.75, phase: Math.random() * 6.28 });
-    }
-    for (let i = 0; i < 28; i++) spawnDebris((Math.random() - 0.5) * 90);
-
-    // ==================== 3D 大白鯊模型 ====================
-    const sharkGroup = new THREE.Group();
-    const sTopMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.4 });
-    const sBotMat = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.55 });
-    const sBody = new THREE.Mesh(new THREE.ConeGeometry(0.58, 3.0, 12), sTopMat);
-    sBody.rotation.x = Math.PI / 2;
-    const sBelly = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.25, 1.8), sBotMat);
-    sBelly.position.y = -0.22;
-    const sTail = new THREE.Mesh(new THREE.ConeGeometry(0.48, 1.15, 6), sTopMat);
-    sTail.rotation.x = -Math.PI / 2;
-    sTail.position.z = -1.75;
-    const sFin = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.9, 4), sTopMat);
-    sFin.position.set(0, 0.58, 0.12);
-    sFin.rotation.x = -0.22;
-    sharkGroup.add(sBody, sBelly, sTail, sFin);
-    sharkGroup.position.set(13.5, -0.14, 0);
-    scene.add(sharkGroup);
-
-    // ==================== 玩家移動、游泳浮力與視角控制 ====================
-    const EYE_HEIGHT = 1.72;
-    const PITCH_LIMIT = THREE.MathUtils.degToRad(85);
-    const player = {
-        pos: new THREE.Vector3(1.2, EYE_HEIGHT, 1.2),
-        vel: new THREE.Vector3(),
-        yaw: 0,
-        pitch: -0.08,
-        grounded: true
-    };
-    const keys = {};
-    let isDraggingLook = false;
-    let lastDragX = 0;
-    let lastDragY = 0;
-    let swingAnim = 0;
-
-    function clampPitch() {
-        player.pitch = Math.max(-PITCH_LIMIT, Math.min(PITCH_LIMIT, player.pitch));
-    }
-
-    function applyCameraLook() {
-        clampPitch();
-        camera.rotation.order = 'YXZ';
-        camera.rotation.y = player.yaw;
-        camera.rotation.x = player.pitch;
-        camera.rotation.z = 0;
-    }
-
-    function requestSafePointerLock() {
-        if (!renderer.domElement.requestPointerLock) return;
+      function playBeep(freq, duration, type = 'triangle', gainVal = 0.05) {
+        if (!state.soundEnabled) return;
         try {
-            const p = renderer.domElement.requestPointerLock();
-            if (p && typeof p.catch === 'function') p.catch(() => {});
-        } catch (_) {}
-    }
-
-    window.addEventListener('keydown', (e) => {
-        keys[e.code] = true;
-        if (STATE.mode === 'PLAYING') {
-            if (e.code >= 'Digit1' && e.code <= 'Digit8') {
-                selectSlot(parseInt(e.code.replace('Digit', '')) - 1);
-            }
-            if (e.code === 'Tab' || e.code === 'KeyB') {
-                e.preventDefault();
-                openCraftModal();
-            }
-            if (e.code === 'KeyR' && STATE.activeSlot === 1) {
-                STATE.buildMode = STATE.buildMode === 'FOUNDATION' ? 'NET' : 'FOUNDATION';
-                showToast(`🔨 Build Mode: ${STATE.buildMode === 'FOUNDATION' ? 'Wooden Foundation' : 'Collection Net'}`, 'cyan');
-                updateContextPrompt();
-            }
-            if (e.code === 'KeyE') {
-                handleInteractKey();
-            }
-        } else if (STATE.mode === 'CRAFTING') {
-            if (e.code === 'Tab' || e.code === 'KeyB' || e.code === 'Escape') {
-                e.preventDefault();
-                closeCraftModal();
-            }
+          if (!audioCtx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (AudioContextClass) audioCtx = new AudioContextClass();
+          }
+          if (!audioCtx) return;
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(() => {});
+          }
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + duration);
+        } catch (_err) {
+          // 忽略受限音频上下文错误
         }
-    });
-    window.addEventListener('keyup', (e) => { keys[e.code] = false; });
+      }
 
-    window.addEventListener('wheel', (e) => {
-        if (STATE.mode !== 'PLAYING') return;
-        const dir = e.deltaY > 0 ? 1 : -1;
-        selectSlot((STATE.activeSlot + dir + 8) % 8);
-    });
+      // =========================================================================
+      // 3. 画面尺寸、任务、提示与“警告:无法连接至FRX官方伺服器”弹窗
+      // =========================================================================
+      function resizeCanvas() {
+        const dprCap = state.quality === 'rtx' ? 1.5 : 1.25;
+        const dpr = Math.min(window.devicePixelRatio || 1, dprCap);
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        dom.canvas.width = Math.max(1, Math.floor(w * dpr));
+        dom.canvas.height = Math.max(1, Math.floor(h * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
 
-    document.addEventListener('pointerlockchange', () => {
-        STATE.pointerLocked = (document.pointerLockElement === renderer.domElement);
-        const badge = document.getElementById('look-mode-badge');
-        if (badge) {
-            badge.textContent = STATE.pointerLocked
-                ? 'Pointer Lock Active • ESC to Release'
-                : 'Drag / Arrows to Look • Click for Pointer Lock';
-        }
-        updateContextPrompt();
-    });
-
-    document.addEventListener('pointerlockerror', () => {
-        STATE.pointerLocked = false;
-        updateContextPrompt();
-    });
-
-    document.addEventListener('mousemove', (e) => {
-        if (STATE.mode !== 'PLAYING') return;
-        if (STATE.pointerLocked) {
-            player.yaw -= e.movementX * STATE.sens;
-            player.pitch -= e.movementY * STATE.sens;
-            applyCameraLook();
-        } else if (isDraggingLook) {
-            const dx = e.clientX - lastDragX;
-            const dy = e.clientY - lastDragY;
-            lastDragX = e.clientX;
-            lastDragY = e.clientY;
-            player.yaw -= dx * STATE.sens * 1.35;
-            player.pitch -= dy * STATE.sens * 1.35;
-            applyCameraLook();
-        }
-    });
-
-    renderer.domElement.addEventListener('mousedown', (e) => {
-        if (STATE.mode !== 'PLAYING' || e.button !== 0) return;
-        audio.init();
-
-        isDraggingLook = true;
-        lastDragX = e.clientX;
-        lastDragY = e.clientY;
-        if (!STATE.pointerLocked) {
-            requestSafePointerLock();
-        }
-
-        swingAnim = 1.0;
-        const slot = STATE.activeSlot;
-
-        if (slot === 0) {
-            if (STATE.hook.state === 'IDLE') {
-                if (STATE.durability.hook <= 0) {
-                    showToast('❌ Plastic Hook broken! Repair it in Crafting [Tab]', 'rose');
-                    return;
-                }
-                STATE.hook.state = 'CHARGING';
-                STATE.hook.charge = 0.22;
-                document.getElementById('hook-charge-svg').classList.remove('hidden');
-            } else if (STATE.hook.state === 'FLYING') {
-                STATE.hook.state = 'RETURNING';
-            }
-        } else if (slot === 1) {
-            if (!targetBuildSpot) return;
-            if (STATE.buildMode === 'FOUNDATION') {
-                if (STATE.inv.plank >= 2 && STATE.inv.plastic >= 2) {
-                    STATE.inv.plank -= 2;
-                    STATE.inv.plastic -= 2;
-                    placeRaftTile(targetBuildSpot.gx, targetBuildSpot.gz, 'FOUNDATION');
-                    audio.playHammer();
-                    showToast('🪵 Built Wooden Foundation', 'emerald');
-                    updateHUD();
-                } else {
-                    showToast('❌ Need 2 Plank + 2 Plastic', 'rose');
-                }
-            } else {
-                if (STATE.inv.plank >= 3 && STATE.inv.rope >= 2) {
-                    STATE.inv.plank -= 3;
-                    STATE.inv.rope -= 2;
-                    placeRaftTile(targetBuildSpot.gx, targetBuildSpot.gz, 'NET');
-                    audio.playHammer();
-                    showToast('🕸️ Built Collection Net', 'emerald');
-                    updateHUD();
-                } else {
-                    showToast('❌ Need 3 Plank + 2 Rope', 'rose');
-                }
-            }
-        } else if (slot === 2) {
-            if (player.pos.distanceTo(sharkGroup.position) < 6.8) {
-                audio.playHammer();
-                STATE.durability.spear = Math.max(0, STATE.durability.spear - 5);
-                STATE.shark.hp--;
-                showToast('🔱 Hit Shark!', 'amber');
-                if (STATE.shark.hp <= 0 || STATE.shark.state === 'ATTACKING') {
-                    STATE.shark.state = 'FLEEING';
-                    STATE.shark.cooldown = 24;
-                    STATE.shark.hp = 3;
-                    document.getElementById('shark-alert').classList.add('hidden');
-                    document.getElementById('danger-vignette').classList.add('hidden');
-                    showToast('🦈 Shark retreated from the raft!', 'cyan');
-                }
-                renderHotbar();
-            }
-        } else if (slot === 3) {
-            audio.playSplash();
-            STATE.durability.rod = Math.max(0, STATE.durability.rod - 4);
-            if (Math.random() < 0.68) {
-                STATE.inv.rawFish++;
-                audio.playPickup();
-                showToast('🎣 Caught Raw Fish +1', 'cyan');
-            } else {
-                showToast('🌊 Nothing bit this time...', 'slate');
-            }
-            renderHotbar();
-        } else if (slot === 4) {
-            consumeItem('freshWater');
-        } else if (slot === 5) {
-            consumeItem('cookedFish');
-        } else if (slot === 6) {
-            const gx = Math.round(player.pos.x / TILE);
-            const gz = Math.round(player.pos.z / TILE);
-            if (raftMap.has(`${gx},${gz}`) && STATE.inv.plank >= 4 && STATE.inv.plastic >= 4 && STATE.inv.rope >= 1) {
-                STATE.inv.plank -= 4; STATE.inv.plastic -= 4; STATE.inv.rope -= 1;
-                createPurifierStation(gx, gz);
-                audio.playHammer();
-                showToast('💧 Placed Simple Purifier on Raft!', 'cyan');
-                updateHUD();
-            } else {
-                showToast('❌ Stand on a raft tile & have 4 Plank, 4 Plastic, 1 Rope', 'rose');
-            }
-        } else if (slot === 7) {
-            const gx = Math.round(player.pos.x / TILE);
-            const gz = Math.round(player.pos.z / TILE);
-            if (raftMap.has(`${gx},${gz}`) && STATE.inv.plank >= 4 && STATE.inv.rope >= 1 && STATE.inv.scrap >= 1) {
-                STATE.inv.plank -= 4; STATE.inv.rope -= 1; STATE.inv.scrap -= 1;
-                createGrillStation(gx, gz);
-                audio.playHammer();
-                showToast('🔥 Placed Simple Grill on Raft!', 'amber');
-                updateHUD();
-            } else {
-                showToast('❌ Stand on a raft tile & have 4 Plank, 1 Rope, 1 Scrap', 'rose');
-            }
-        }
-    });
-
-    window.addEventListener('mouseup', (e) => {
-        if (e.button === 0) {
-            isDraggingLook = false;
-        }
-        if (STATE.mode !== 'PLAYING' || e.button !== 0) return;
-        if (STATE.activeSlot === 0 && STATE.hook.state === 'CHARGING') {
-            document.getElementById('hook-charge-svg').classList.add('hidden');
-            const dir = new THREE.Vector3();
-            camera.getWorldDirection(dir);
-            const spd = 15 + STATE.hook.charge * 24;
-            STATE.hook.state = 'FLYING';
-            STATE.hook.pos.copy(camera.position).addScaledVector(dir, 0.7).add(new THREE.Vector3(0, -0.18, 0));
-            STATE.hook.vel.copy(dir).multiplyScalar(spd);
-            STATE.hook.vel.y += 4.6;
-            worldHookMesh.visible = true;
-            ropeLine.visible = true;
-            aimLine.visible = false;
-            STATE.durability.hook = Math.max(0, STATE.durability.hook - 2);
-            audio.playHookThrow();
-            renderHotbar();
-        }
-    });
-
-    function consumeItem(key) {
-        const meta = RESOURCES_META[key];
-        if (!meta || !meta.consumable || STATE.inv[key] <= 0) {
-            showToast(`❌ Out of ${meta ? meta.name : 'item'}!`, 'rose');
-            return;
-        }
-        STATE.inv[key]--;
-        if (meta.hunger) STATE.hunger = Math.min(100, STATE.hunger + meta.hunger);
-        if (meta.thirst) STATE.thirst = Math.min(100, STATE.thirst + meta.thirst);
-        if (meta.hp) STATE.hp = Math.min(100, STATE.hp + meta.hp);
-        audio.playDrink();
-        showToast(`${meta.icon} Used ${meta.name}`, 'cyan');
-        updateHUD();
-        renderHotbar();
-    }
-
-    function collectDebris(dObj) {
-        audio.playPickup();
-        if (dObj.type === 'barrel') {
-            STATE.inv.plank += 2;
-            STATE.inv.plastic += 2;
-            STATE.inv.scrap += 1;
-            STATE.inv.palm += 1;
-            showToast('🛢️ Looted Barrel: +2 Plank, +2 Plastic, +1 Scrap, +1 Palm', 'amber');
-        } else {
-            STATE.inv[dObj.type]++;
-            const m = RESOURCES_META[dObj.type];
-            showToast(`${m.icon} +1 ${m.name}`, 'cyan');
-        }
-        scene.remove(dObj.mesh);
-        const i = debrisList.indexOf(dObj);
-        if (i > -1) debrisList.splice(i, 1);
-        updateHUD();
-        renderHotbar();
-    }
-
-    function handleInteractKey() {
-        for (const p of STATE.purifiers) {
-            if (p.mesh.position.distanceTo(player.pos) < 3.2 && p.state === 'READY') {
-                p.state = 'BOILING';
-                p.timer = 0;
-                STATE.inv.freshWater++;
-                audio.playDrink();
-                showToast('💧 Collected +1 Fresh Water from Purifier!', 'cyan');
-                updateHUD();
-                renderHotbar();
-                return;
-            }
-        }
-        for (const g of STATE.grills) {
-            if (g.mesh.position.distanceTo(player.pos) < 3.2) {
-                if (g.state === 'READY') {
-                    g.state = 'EMPTY';
-                    g.timer = 0;
-                    STATE.inv.cookedFish++;
-                    audio.playPickup();
-                    showToast('🍖 Collected +1 Cooked Fish from Grill!', 'amber');
-                    updateHUD();
-                    renderHotbar();
-                    return;
-                } else if (g.state === 'EMPTY' && STATE.inv.rawFish > 0) {
-                    STATE.inv.rawFish--;
-                    g.state = 'COOKING';
-                    g.timer = 0;
-                    audio.playHammer();
-                    showToast('🐟 Placed Raw Fish on Grill...', 'amber');
-                    updateHUD();
-                    return;
-                }
-            }
-        }
-        for (let i = debrisList.length - 1; i >= 0; i--) {
-            if (debrisList[i].mesh.position.distanceTo(player.pos) < 3.8) {
-                collectDebris(debrisList[i]);
-                return;
-            }
-        }
-    }
-
-    // ==================== 建造全息網格檢測 ====================
-    const raycaster = new THREE.Raycaster();
-    const waterPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
-    function updateBuildHologram() {
-        if (STATE.activeSlot !== 1 || STATE.mode !== 'PLAYING') {
-            ghostMesh.visible = false;
-            targetBuildSpot = null;
-            return;
-        }
-        raycaster.setFromCamera(new THREE.Vector2(0, 0), camera);
-        const hit = new THREE.Vector3();
-        if (raycaster.ray.intersectPlane(waterPlane, hit)) {
-            const gx = Math.round(hit.x / TILE);
-            const gz = Math.round(hit.z / TILE);
-            const key = `${gx},${gz}`;
-            const adjacent =
-                raftMap.has(`${gx + 1},${gz}`) ||
-                raftMap.has(`${gx - 1},${gz}`) ||
-                raftMap.has(`${gx},${gz + 1}`) ||
-                raftMap.has(`${gx},${gz - 1}`);
-
-            if (!raftMap.has(key) && adjacent && hit.distanceTo(player.pos) < 8.5) {
-                ghostMesh.position.set(gx * TILE, 0.08, gz * TILE);
-                const canBuild = STATE.buildMode === 'FOUNDATION'
-                    ? (STATE.inv.plank >= 2 && STATE.inv.plastic >= 2)
-                    : (STATE.inv.plank >= 3 && STATE.inv.rope >= 2);
-                ghostMat.color.setHex(canBuild ? 0x22c55e : 0xef4444);
-                ghostEdges.material.color.setHex(canBuild ? 0x86efac : 0xfca5a5);
-                ghostMesh.visible = true;
-                targetBuildSpot = { gx, gz };
-                return;
-            }
-        }
-        ghostMesh.visible = false;
-        targetBuildSpot = null;
-    }
-
-    // ==================== HUD 與 8 格快捷欄渲染 ====================
-    function renderHotbar() {
-        const box = document.getElementById('hotbar-container');
-        box.innerHTML = '';
-        HOTBAR_SLOTS.forEach((slot, idx) => {
-            const active = idx === STATE.activeSlot;
-            const div = document.createElement('div');
-            div.className = `hotbar-slot ${active ? 'active' : ''} relative w-12 h-12 sm:w-14 sm:h-14 rounded-xl flex flex-col items-center justify-center cursor-pointer shrink-0`;
-
-            let badge = '';
-            if (slot.invKey) {
-                badge = `<span class="absolute bottom-1 right-1.5 font-tech text-xs font-bold text-white">${STATE.inv[slot.invKey]}</span>`;
-            }
-            let durBar = '';
-            if (slot.toolKey) {
-                const pct = STATE.durability[slot.toolKey];
-                const col = pct > 35 ? 'bg-cyan-400' : 'bg-rose-500';
-                durBar = `<div class="absolute bottom-1 left-1.5 right-1.5 h-1 bg-slate-950 rounded-full overflow-hidden"><div class="h-full ${col}" style="width:${pct}%"></div></div>`;
-            }
-
-            div.innerHTML = `
-                <span class="absolute top-0.5 left-1.5 text-[10px] font-extrabold text-slate-400">${idx + 1}</span>
-                ${getSlotSVG(slot.id)}
-                ${badge}
-                ${durBar}
-            `;
-            div.addEventListener('click', () => selectSlot(idx));
-            box.appendChild(div);
-        });
-        const cur = HOTBAR_SLOTS[STATE.activeSlot];
-        document.getElementById('active-item-label').textContent = LANG === 'ZH' ? `${cur.zh} (${cur.en})` : cur.en;
-    }
-
-    function selectSlot(idx) {
-        STATE.activeSlot = idx;
-        renderHotbar();
-        vmHook.visible = (idx === 0);
-        vmHammer.visible = (idx === 1);
-        vmSpear.visible = (idx === 2);
-        vmRod.visible = (idx === 3);
-        vmBottle.visible = (idx === 4);
-        vmFood.visible = (idx === 5);
-        vmStation.visible = (idx === 6 || idx === 7);
-        updateContextPrompt();
-    }
-
-    function updateContextPrompt() {
-        const el = document.getElementById('context-prompt');
-        if (!STATE.pointerLocked && STATE.mode === 'PLAYING') {
-            el.innerHTML = `<span class="keycap">LMB / Drag</span> <span>${LANG === 'ZH' ? '點擊鎖定視角或拖曳/方向鍵轉向' : 'Click to lock look or Drag / Arrows to turn'}</span>`;
-            return;
-        }
-        for (const p of STATE.purifiers) {
-            if (p.mesh.position.distanceTo(player.pos) < 3.2) {
-                if (p.state === 'READY') {
-                    el.innerHTML = `<span class="keycap">E</span> <span>Collect Fresh Water (淨水器已完成)</span>`;
-                } else {
-                    el.innerHTML = `<span>💧 Distilling Salt Water... ${Math.floor((p.timer / 16) * 100)}%</span>`;
-                }
-                return;
-            }
-        }
-        for (const g of STATE.grills) {
-            if (g.mesh.position.distanceTo(player.pos) < 3.2) {
-                if (g.state === 'READY') {
-                    el.innerHTML = `<span class="keycap">E</span> <span>Collect Cooked Fish (烤魚已完成)</span>`;
-                } else if (g.state === 'COOKING') {
-                    el.innerHTML = `<span>🔥 Grilling Fish... ${Math.floor((g.timer / 10) * 100)}%</span>`;
-                } else {
-                    el.innerHTML = `<span class="keycap">E</span> <span>Place Raw Fish on Grill (放入生魚)</span>`;
-                }
-                return;
-            }
-        }
-
-        const s = STATE.activeSlot;
-        if (s === 0) el.innerHTML = `<span class="keycap">LMB Hold</span> <span>Charge & Throw Hook</span> <span class="keycap">E</span> <span>Pick Up</span>`;
-        else if (s === 1) el.innerHTML = `<span class="keycap">LMB</span> <span>Place ${STATE.buildMode}</span> <span class="keycap">R</span> <span>Switch Mode</span>`;
-        else if (s === 2) el.innerHTML = `<span class="keycap">LMB</span> <span>Strike Shark</span> <span class="keycap">Tab</span> <span>Craft</span>`;
-        else if (s === 3) el.innerHTML = `<span class="keycap">LMB</span> <span>Cast Fishing Rod</span>`;
-        else if (s === 4 || s === 5) el.innerHTML = `<span class="keycap">LMB</span> <span>Consume Item</span>`;
-        else if (s === 6) el.innerHTML = `<span class="keycap">LMB</span> <span>Place Purifier (4 Plank, 4 Plastic, 1 Rope)</span>`;
-        else if (s === 7) el.innerHTML = `<span class="keycap">LMB</span> <span>Place Grill (4 Plank, 1 Rope, 1 Scrap)</span>`;
-    }
-
-    function updateHUD() {
-        document.getElementById('val-hp').textContent = `${Math.ceil(STATE.hp)} / 100`;
-        document.getElementById('bar-hp').style.width = `${STATE.hp}%`;
-
-        document.getElementById('val-hunger').textContent = `${Math.ceil(STATE.hunger)} / 100`;
-        document.getElementById('bar-hunger').style.width = `${STATE.hunger}%`;
-
-        document.getElementById('val-thirst').textContent = `${Math.ceil(STATE.thirst)} / 100`;
-        document.getElementById('bar-thirst').style.width = `${STATE.thirst}%`;
-
-        document.getElementById('hud-day').textContent = LANG === 'ZH' ? `第 ${STATE.day} 天` : `DAY ${STATE.day}`;
-        const h = Math.floor(STATE.time).toString().padStart(2, '0');
-        const m = Math.floor((STATE.time % 1) * 60).toString().padStart(2, '0');
-        document.getElementById('hud-clock').textContent = `${h}:${m}`;
-
-        const dashOffset = 94.2 * (1 - STATE.time / 24);
-        document.getElementById('day-ring-progress').style.strokeDashoffset = dashOffset;
-        const isNight = STATE.time < 5.5 || STATE.time >= 19.5;
-        document.getElementById('hud-sky-emoji').textContent = isNight ? '🌙' : (STATE.time >= 17 ? '🌅' : '☀️');
-        document.getElementById('hud-weather-text').textContent = isNight ? 'NIGHT' : 'CLEAR';
-    }
-
-    function showToast(text, color = 'cyan') {
-        const feed = document.getElementById('toast-feed');
+      function pushToast(message, tone = 'info') {
         const el = document.createElement('div');
-        el.className = `os-glass px-3.5 py-1.5 rounded-xl border-${color}-400/50 text-xs font-bold text-white shadow-lg transition-all duration-300`;
-        el.textContent = text;
-        feed.appendChild(el);
+        const toneClass =
+          tone === 'warn'
+            ? 'bg-rose-950/95 border-rose-400/70 text-rose-100'
+            : tone === 'good'
+            ? 'bg-emerald-950/90 border-emerald-400/60 text-emerald-100'
+            : 'bg-slate-900/90 border-amber-400/50 text-slate-100';
+        el.className = `px-3 py-2 rounded-xl border text-xs font-semibold shadow-lg transition-opacity duration-300 ${toneClass}`;
+        el.textContent = message;
+        dom.toastStack.appendChild(el);
         setTimeout(() => {
-            el.style.opacity = '0';
-            el.style.transform = 'translateX(16px)';
-            setTimeout(() => el.remove(), 300);
+          el.style.opacity = '0';
+          setTimeout(() => el.remove(), 320);
         }, 2800);
-    }
+      }
 
-    // ==================== 合成與背包介面 ====================
-    let activeCraftCat = 'ALL';
-    function openCraftModal() {
-        STATE.mode = 'CRAFTING';
-        isDraggingLook = false;
-        if (document.pointerLockElement) document.exitPointerLock();
-        renderCraftModal();
-        document.getElementById('craft-modal').classList.remove('hidden');
-    }
-    function closeCraftModal() {
-        STATE.mode = 'PLAYING';
-        document.getElementById('craft-modal').classList.add('hidden');
-        requestSafePointerLock();
-    }
+      function advanceQuest() {
+        state.quest.step += 1;
+        if (state.quest.step >= state.quest.target) {
+          state.quest.step = 0;
+          state.player.coins += 30;
+          pushToast('完成阶段目标！额外获得 ◈ 30 金币（ggtcn）', 'good');
+        }
+      }
 
-    function renderCraftModal() {
-        let netCount = 0;
-        raftMap.forEach(v => { if (v.type === 'NET') netCount++; });
-        document.getElementById('stat-raft-tiles').textContent = `${raftMap.size} Tiles`;
-        document.getElementById('stat-raft-nets').textContent = `${netCount} Nets`;
+      function triggerFrxServerWarning() {
+        if (!state.serverWarnEnabled) return;
+        if (state.serverAlertOpen) return;
+        if (state.timeSec < state.alertCooldownUntilSec) return;
 
-        const invGrid = document.getElementById('inventory-grid');
-        invGrid.innerHTML = '';
-        Object.entries(RESOURCES_META).forEach(([k, meta]) => {
-            const cnt = STATE.inv[k] || 0;
-            const card = document.createElement('div');
-            card.className = `p-2.5 rounded-xl bg-slate-950/75 border ${meta.consumable && cnt > 0 ? 'border-cyan-500/45 hover:border-cyan-300 cursor-pointer' : 'border-slate-800'} flex flex-col items-center text-center transition`;
-            card.innerHTML = `
-                <span class="text-2xl mb-1">${meta.icon}</span>
-                <div class="text-[11px] font-bold text-slate-300 truncate w-full">${LANG === 'ZH' ? meta.zh : meta.name}</div>
-                <div class="font-tech text-base font-bold text-cyan-300">${cnt}</div>
-            `;
-            if (meta.consumable && cnt > 0) {
-                card.addEventListener('click', () => {
-                    consumeItem(k);
-                    renderCraftModal();
-                });
-            }
-            invGrid.appendChild(card);
-        });
+        state.serverAlertOpen = true;
+        state.alertCooldownUntilSec = state.timeSec + 6;
+        dom.serverAlertTitle.textContent = '警告:无法连接至FRX官方伺服器';
+        dom.serverAlertModal.classList.remove('hidden');
+        playBeep(190, 0.22, 'sawtooth', 0.07);
 
-        const recList = document.getElementById('recipe-list');
-        recList.innerHTML = '';
-        CRAFT_RECIPES.filter(r => activeCraftCat === 'ALL' || r.cat === activeCraftCat).forEach(rec => {
-            let afford = true;
-            const costHTML = Object.entries(rec.cost).map(([k, req]) => {
-                const have = STATE.inv[k] || 0;
-                if (have < req) afford = false;
-                const ok = have >= req;
-                return `<span class="px-2 py-0.5 rounded text-[11px] font-bold ${ok ? 'bg-emerald-950/90 text-emerald-300 border border-emerald-500/30' : 'bg-rose-950/90 text-rose-300 border border-rose-500/30'}">${RESOURCES_META[k].icon} ${have}/${req}</span>`;
-            }).join(' ');
-
-            const row = document.createElement('div');
-            row.className = 'p-3 rounded-xl bg-slate-950/70 border border-slate-800 flex items-center justify-between gap-3';
-            row.innerHTML = `
-                <div class="flex items-start gap-3">
-                    <span class="text-2xl mt-0.5">${rec.icon}</span>
-                    <div>
-                        <div class="text-xs sm:text-sm font-extrabold text-white">${rec.name}</div>
-                        <div class="text-[11px] text-slate-400 mt-0.5">${rec.desc}</div>
-                        <div class="flex flex-wrap gap-1.5 mt-1.5">${costHTML}</div>
-                    </div>
-                </div>
-                <button class="craft-exec shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold cursor-pointer transition ${
-                    (afford || rec.shortcutSlot !== undefined) ? 'os-btn-primary text-white' : 'bg-slate-800 text-slate-500 cursor-not-allowed'
-                }">
-                    ${rec.shortcutSlot !== undefined ? 'EQUIP' : 'CRAFT'}
-                </button>
-            `;
-            row.querySelector('.craft-exec').addEventListener('click', () => {
-                if (rec.shortcutSlot !== undefined) {
-                    if (rec.buildType) STATE.buildMode = rec.buildType;
-                    closeCraftModal();
-                    selectSlot(rec.shortcutSlot);
-                    return;
-                }
-                if (!afford) return;
-                Object.entries(rec.cost).forEach(([k, req]) => { STATE.inv[k] -= req; });
-                if (rec.out) Object.entries(rec.out).forEach(([k, v]) => { STATE.inv[k] += v; });
-                if (rec.repairAll) {
-                    STATE.durability = { hook: 100, hammer: 100, spear: 100, rod: 100 };
-                    showToast('🛠️ All Tools Repaired to 100%!', 'emerald');
-                }
-                if (rec.heal) {
-                    STATE.hp = Math.min(100, STATE.hp + rec.heal);
-                    showToast(`🩹 Healed +${rec.heal} HP!`, 'emerald');
-                }
-                audio.playHammer();
-                updateHUD();
-                renderHotbar();
-                renderCraftModal();
-            });
-            recList.appendChild(row);
-        });
-    }
-
-    // ==================== 存檔與讀檔系統 (localStorage) ====================
-    const SAVE_KEY = 'ggtcn_ocean_survival_save_v1';
-    function saveGame() {
-        const tiles = [];
-        raftMap.forEach(v => tiles.push({ gx: v.gx, gz: v.gz, type: v.type }));
-        const data = {
-            day: STATE.day,
-            time: STATE.time,
-            hp: STATE.hp,
-            hunger: STATE.hunger,
-            thirst: STATE.thirst,
-            inv: STATE.inv,
-            durability: STATE.durability,
-            tiles,
-            purifiers: STATE.purifiers.map(p => ({ gx: p.gx, gz: p.gz })),
-            grills: STATE.grills.map(g => ({ gx: g.gx, gz: g.gz }))
-        };
         try {
-            localStorage.setItem(SAVE_KEY, JSON.stringify(data));
-            showToast('💾 Voyage Saved to Local Storage!', 'emerald');
-        } catch (_) {
-            showToast('⚠️ Unable to save locally', 'rose');
+          window.alert('警告:无法连接至FRX官方伺服器');
+        } catch (_err) {
+          // 若环境封锁 alert，保留自订弹窗显示
         }
-    }
+      }
 
-    function loadSavedGame() {
-        try {
-            const raw = localStorage.getItem(SAVE_KEY);
-            if (!raw) return false;
-            const data = JSON.parse(raw);
-            STATE.day = data.day || 1;
-            STATE.time = data.time || 8.5;
-            STATE.hp = data.hp || 100;
-            STATE.hunger = data.hunger || 90;
-            STATE.thirst = data.thirst || 85;
-            STATE.inv = Object.assign(STATE.inv, data.inv);
-            STATE.durability = Object.assign(STATE.durability, data.durability);
+      function dismissFrxServerWarning() {
+        state.serverAlertOpen = false;
+        dom.serverAlertModal.classList.add('hidden');
+        state.nextServerWarnAtSec = state.timeSec + 11.5;
+        pushToast('已关闭提示，当前仍无法连接至 FRX 官方伺服器', 'warn');
+      }
 
-            raftMap.forEach(v => raftGroup.remove(v.mesh));
-            raftMap.clear();
-            STATE.purifiers.forEach(p => raftGroup.remove(p.mesh));
-            STATE.purifiers = [];
-            STATE.grills.forEach(g => raftGroup.remove(g.mesh));
-            STATE.grills = [];
+      function setScreen(nextScreen) {
+        state.screen = nextScreen;
+        dom.loadingScreen.classList.toggle('hidden', nextScreen !== 'loading');
+        dom.startScreen.classList.toggle('hidden', nextScreen !== 'start');
+        dom.pauseScreen.classList.toggle('hidden', nextScreen !== 'paused');
 
-            (data.tiles || []).forEach(t => placeRaftTile(t.gx, t.gz, t.type));
-            (data.purifiers || []).forEach(p => createPurifierStation(p.gx, p.gz));
-            (data.grills || []).forEach(g => createGrillStation(g.gx, g.gz));
-            return true;
-        } catch (_) {
-            return false;
-        }
-    }
+        const inGame = nextScreen === 'playing' || nextScreen === 'paused';
+        dom.hudTop.classList.toggle('hidden', !inGame);
+        dom.hudBottom.classList.toggle('hidden', !inGame);
 
-    // ==================== 主物理與渲染迴圈 ====================
-    let lastClock = performance.now();
-    let totalTime = 0;
+        const isTouchDevice = window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768;
+        dom.joystickZone.classList.toggle('hidden', !(nextScreen === 'playing' && isTouchDevice));
+      }
 
-    function tick(dt) {
-        totalTime += dt;
-        oceanUniforms.uTime.value = totalTime;
+      function openModal(modalId) {
+        closeAllModals();
+        const modal = document.getElementById(modalId);
+        if (!modal) return;
+        state.activeModalId = modalId;
+        modal.classList.remove('hidden');
+        if (modalId === 'marketModal') renderMarket();
+        if (modalId === 'buildModal') renderBuild();
+      }
 
-        // 雲朵與海鷗動畫
-        clouds.forEach(c => {
-            c.position.x += dt * 0.65;
-            if (c.position.x > 115) c.position.x = -115;
+      function closeAllModals() {
+        state.activeModalId = null;
+        ['marketModal', 'buildModal', 'wikiModal'].forEach((id) => {
+          document.getElementById(id).classList.add('hidden');
         });
-        seagulls.forEach((g, idx) => {
-            g.angle += dt * 0.35;
-            g.group.position.set(
-                Math.cos(g.angle) * g.radius,
-                g.height + Math.sin(totalTime * 2 + idx) * 0.5,
-                Math.sin(g.angle) * g.radius
-            );
-            g.group.rotation.y = -g.angle;
-            const flap = Math.sin(totalTime * 9 + idx) * 0.45;
-            g.leftW.rotation.z = flap;
-            g.rightW.rotation.z = -flap;
+      }
+
+      // =========================================================================
+      // 4. 世界生成、漂流物、鲨鱼与动作
+      // =========================================================================
+      function seedWorldEntities() {
+        state.debris = [];
+        state.sharks = [];
+        for (let i = 0; i < 8; i++) {
+          spawnDebris();
+        }
+        for (let j = 0; j < 2; j++) {
+          spawnShark();
+        }
+      }
+
+      function spawnDebris() {
+        const angle = Math.random() * Math.PI * 2;
+        const dist = state.player.raftRadius + 24 + Math.random() * 170;
+        const kinds = ['wood', 'scrap', 'fish'];
+        const kind = kinds[Math.floor(Math.random() * kinds.length)];
+        state.debris.push({
+          x: state.player.x + Math.cos(angle) * dist,
+          z: state.player.z + Math.sin(angle) * dist,
+          kind,
+          bobPhase: Math.random() * Math.PI * 2
         });
+      }
 
-        // 水花粒子更新
-        for (let i = splashParticles.length - 1; i >= 0; i--) {
-            const sp = splashParticles[i];
-            sp.vel.y -= 12 * dt;
-            sp.mesh.position.addScaledVector(sp.vel, dt);
-            sp.life -= dt;
-            if (sp.life <= 0) {
-                scene.remove(sp.mesh);
-                splashParticles.splice(i, 1);
+      function spawnShark() {
+        const angle = Math.random() * Math.PI * 2;
+        const dist = state.player.raftRadius + 75 + Math.random() * 140;
+        state.sharks.push({
+          x: state.player.x + Math.cos(angle) * dist,
+          z: state.player.z + Math.sin(angle) * dist,
+          hp: 40 + state.player.raftLv * 5,
+          maxHp: 40 + state.player.raftLv * 5,
+          angle,
+          biteTimer: 1.5
+        });
+      }
+
+      function addParticles(x, z, color, count = 8) {
+        for (let i = 0; i < count; i++) {
+          const a = Math.random() * Math.PI * 2;
+          const spd = 18 + Math.random() * 48;
+          state.particles.push({
+            x,
+            z,
+            vx: Math.cos(a) * spd,
+            vz: Math.sin(a) * spd,
+            life: 0.45 + Math.random() * 0.3,
+            maxLife: 0.75,
+            color
+          });
+        }
+      }
+
+      function performAttack() {
+        const p = state.player;
+        if (p.attackCooldown > 0) return;
+        p.attackCooldown = 0.35;
+        p.swingAnim = 1.0;
+        playBeep(310, 0.09, 'square', 0.05);
+
+        const reach = p.raftRadius + 38;
+        const dmg = 18 + p.knifeLv * 9;
+        let hitAny = false;
+
+        for (let i = state.sharks.length - 1; i >= 0; i--) {
+          const s = state.sharks[i];
+          const dx = s.x - p.x;
+          const dz = s.z - p.z;
+          const dist = Math.hypot(dx, dz);
+          if (dist <= reach) {
+            s.hp -= dmg;
+            s.x += (dx / (dist || 1)) * 22;
+            s.z += (dz / (dist || 1)) * 22;
+            addParticles(s.x, s.z, '#fb7185', 10);
+            hitAny = true;
+
+            if (s.hp <= 0) {
+              state.sharks.splice(i, 1);
+              p.coins += 15;
+              p.inv.fish = (p.inv.fish || 0) + 1;
+              advanceQuest();
+              pushToast('击退鲨鱼！获得 ◈ 15 金币与 1 条渔获', 'good');
+              spawnShark();
             }
+          }
         }
 
-        // 木筏隨浪浮動
-        raftGroup.position.y = Math.sin(totalTime * 1.7) * 0.055;
-        raftGroup.rotation.z = Math.sin(totalTime * 1.2) * 0.012;
-        raftGroup.rotation.x = Math.cos(totalTime * 1.4) * 0.012;
+        if (!hitAny) {
+          addParticles(p.x + Math.cos(p.angle) * 24, p.z + Math.sin(p.angle) * 24, '#e2e8f0', 4);
+        }
+      }
 
-        // 漂流物移動與「自動攔網」捕捉檢測
-        for (let i = debrisList.length - 1; i >= 0; i--) {
-            const d = debrisList[i];
-            d.mesh.position.z += d.speed * dt;
-            d.mesh.position.y = Math.sin(totalTime * 2.4 + d.phase) * 0.07;
-            d.mesh.rotation.y += 0.28 * dt;
+      function performCollectDebris() {
+        const p = state.player;
+        const collectRadius = p.raftRadius + 46;
+        let picked = 0;
 
-            const gx = Math.round(d.mesh.position.x / TILE);
-            const gz = Math.round(d.mesh.position.z / TILE);
-            const tile = raftMap.get(`${gx},${gz}`);
-            if (tile && tile.type === 'NET' && Math.abs(d.mesh.position.x - gx * TILE) < 1.15 && Math.abs(d.mesh.position.z - gz * TILE) < 1.15) {
-                collectDebris(d);
-                spawnDebris(-58);
-                continue;
-            }
-
-            if (d.mesh.position.z > 55) {
-                scene.remove(d.mesh);
-                debrisList.splice(i, 1);
-                spawnDebris(-58);
-            }
+        for (let i = state.debris.length - 1; i >= 0; i--) {
+          const d = state.debris[i];
+          const dist = Math.hypot(d.x - p.x, d.z - p.z);
+          if (dist <= collectRadius) {
+            p.inv[d.kind] = (p.inv[d.kind] || 0) + 1;
+            addParticles(d.x, d.z, '#fbbf24', 7);
+            state.debris.splice(i, 1);
+            picked += 1;
+            spawnDebris();
+          }
         }
 
-        // 主選單平穩環繞木筏與地平線呼吸運鏡
-        if (STATE.mode === 'MENU') {
-            const a = totalTime * 0.14;
-            const radius = 10.5;
-            const cx = 1.2 + Math.cos(a) * radius;
-            const cz = 1.2 + Math.sin(a) * radius;
-            const cy = 4.8 + Math.sin(totalTime * 0.85) * 0.18;
-            camera.rotation.order = 'YXZ';
-            camera.position.set(cx, cy, cz);
-            camera.lookAt(1.2, 0.35, 1.2);
-
-            STATE.shark.angle += dt * 0.42;
-            sharkGroup.position.set(Math.cos(STATE.shark.angle) * 13.5, -0.14, Math.sin(STATE.shark.angle) * 13.5);
-            sharkGroup.rotation.y = -STATE.shark.angle;
-            sTail.rotation.y = Math.sin(totalTime * 11) * 0.38;
-            aimLine.visible = false;
-            return;
-        }
-
-        if (STATE.mode !== 'PLAYING') {
-            aimLine.visible = false;
-            return;
-        }
-
-        // 1. 日夜循環與大氣光影
-        STATE.time += dt * 0.16;
-        if (STATE.time >= 24) {
-            STATE.time -= 24;
-            STATE.day++;
-            showToast(`🌅 Survived to DAY ${STATE.day}!`, 'amber');
-        }
-        const sunTheta = ((STATE.time - 6) / 24) * Math.PI * 2;
-        const sunDir = new THREE.Vector3(Math.cos(sunTheta) * 0.65, Math.sin(sunTheta), -0.45).normalize();
-        sunLight.position.copy(sunDir).multiplyScalar(85);
-        skyMat.uniforms.sunDir.value.copy(sunDir);
-        oceanUniforms.uSunDir.value.copy(sunDir);
-
-        const dayAmt = Math.max(0.08, Math.sin(sunTheta));
-        sunLight.intensity = dayAmt * 1.4;
-        hemiLight.intensity = 0.25 + dayAmt * 0.65;
-        const topC = new THREE.Color().setHSL(0.56, 0.82, 0.06 + dayAmt * 0.42);
-        const horC = new THREE.Color().setHSL(0.54, 0.75, 0.10 + dayAmt * 0.68);
-        skyMat.uniforms.topColor.value.copy(topC);
-        skyMat.uniforms.horizonColor.value.copy(horC);
-        oceanUniforms.uSkyColor.value.copy(horC);
-        scene.fog.color.copy(horC);
-
-        // 2. 生理消耗與設施進度
-        STATE.hunger = Math.max(0, STATE.hunger - dt * 0.5);
-        STATE.thirst = Math.max(0, STATE.thirst - dt * 0.72);
-        if (STATE.hunger <= 0 || STATE.thirst <= 0) {
-            STATE.hp = Math.max(0, STATE.hp - dt * 2.4);
-        }
-        if (STATE.inWater) {
-            STATE.oxygen = Math.max(0, STATE.oxygen - dt * 5.2);
-            if (STATE.oxygen <= 0) {
-                STATE.hp = Math.max(0, STATE.hp - dt * 4.5);
-            }
-        }
-        if (STATE.hp <= 0) {
-            const cause = STATE.oxygen <= 0
-                ? 'You ran out of oxygen in the deep sea.'
-                : STATE.thirst <= 0
-                    ? 'Dehydration claimed your strength on the open ocean.'
-                    : 'Starvation exhausted your survival energy.';
-            triggerGameOver(cause);
-            return;
-        }
-
-        for (const p of STATE.purifiers) {
-            if (p.state === 'BOILING') {
-                p.timer += dt;
-                if (p.timer >= 16) {
-                    p.state = 'READY';
-                    p.timer = 16;
-                    showToast('💧 Purifier ready! Press [E] to collect Fresh Water.', 'cyan');
-                }
-            }
-        }
-        for (const g of STATE.grills) {
-            if (g.state === 'COOKING') {
-                g.timer += dt;
-                g.flame.scale.setScalar(0.9 + Math.sin(totalTime * 18) * 0.2);
-                if (g.timer >= 10) {
-                    g.state = 'READY';
-                    g.timer = 10;
-                    showToast('🍖 Grilled Fish ready! Press [E] to collect.', 'amber');
-                }
-            }
-        }
-
-        // 3. 玩家第一人稱移動 + 方向鍵轉向 + 落水游泳物理
-        const turnSpeed = 2.15 * (0.5 + (STATE.sens / 0.0022) * 0.5);
-        if (keys['ArrowLeft']) player.yaw += turnSpeed * dt;
-        if (keys['ArrowRight']) player.yaw -= turnSpeed * dt;
-        if (keys['ArrowUp']) player.pitch += turnSpeed * 0.75 * dt;
-        if (keys['ArrowDown']) player.pitch -= turnSpeed * 0.75 * dt;
-        applyCameraLook();
-
-        const fwd = new THREE.Vector3(-Math.sin(player.yaw), 0, -Math.cos(player.yaw));
-        const rgt = new THREE.Vector3(Math.cos(player.yaw), 0, -Math.sin(player.yaw));
-        const move = new THREE.Vector3();
-        if (keys['KeyW']) move.add(fwd);
-        if (keys['KeyS']) move.sub(fwd);
-        if (keys['KeyD']) move.add(rgt);
-        if (keys['KeyA']) move.sub(rgt);
-        if (move.lengthSq() > 0) move.normalize();
-
-        const sprint = keys['ShiftLeft'] ? 1.42 : 1.0;
-        const gxNow = Math.round(player.pos.x / TILE);
-        const gzNow = Math.round(player.pos.z / TILE);
-        const onRaft = raftMap.has(`${gxNow},${gzNow}`);
-
-        const moveSpeed = (onRaft ? 4.8 : 3.2) * sprint;
-        player.pos.x += move.x * moveSpeed * dt;
-        player.pos.z += move.z * moveSpeed * dt;
-
-        if (onRaft) {
-            STATE.inWater = false;
-            STATE.oxygen = Math.min(100, STATE.oxygen + dt * 25);
-            document.getElementById('underwater-tint').classList.add('hidden');
-            document.getElementById('oxygen-row').classList.add('hidden');
-
-            if (keys['Space'] && player.grounded) {
-                player.vel.y = 5.4;
-                player.grounded = false;
-            }
-            player.vel.y -= 14.5 * dt;
-            player.pos.y += player.vel.y * dt;
-            if (player.pos.y <= EYE_HEIGHT) {
-                player.pos.y = EYE_HEIGHT;
-                player.vel.y = 0;
-                player.grounded = true;
-            }
+        if (picked > 0) {
+          playBeep(520, 0.11, 'sine', 0.05);
+          advanceQuest();
+          pushToast(`打捞起 ${picked} 件海面漂流物！`, 'good');
         } else {
-            if (!STATE.inWater) {
-                STATE.inWater = true;
-                audio.playSplash();
-                spawnSplashBurst(new THREE.Vector3(player.pos.x, 0, player.pos.z));
-                showToast('🌊 In Ocean! Swim back to raft & press [Space] to climb!', 'cyan');
-            }
-            document.getElementById('underwater-tint').classList.remove('hidden');
-            document.getElementById('oxygen-row').classList.remove('hidden');
-            document.getElementById('val-oxygen').textContent = `${Math.ceil(STATE.oxygen)}%`;
-            document.getElementById('bar-oxygen').style.width = `${STATE.oxygen}%`;
+          pushToast('附近没有可打捞的漂流物，靠近后再按 E', 'info');
+        }
+      }
 
-            const targetSwimY = keys['Space'] ? 1.55 : 0.78 + Math.sin(totalTime * 3.5) * 0.06;
-            player.pos.y += (targetSwimY - player.pos.y) * 6 * dt;
-            player.grounded = true;
+      function performFishingToggle() {
+        const p = state.player;
+        const f = state.fishing;
+        playBeep(440, 0.08, 'triangle', 0.04);
+
+        if (!f.active) {
+          f.active = 'waiting';
+          f.timer = Math.max(1.2, 3.2 - p.rodLv * 0.25);
+          f.bobberX = p.x + Math.cos(p.angle) * (p.raftRadius + 34);
+          f.bobberZ = p.z + Math.sin(p.angle) * (p.raftRadius + 34);
+          pushToast('已抛竿，等待鱼讯（咬钩后再按 F 收线）...', 'info');
+          return;
         }
 
-        camera.position.copy(player.pos);
-        if (onRaft) camera.position.y += raftGroup.position.y;
-
-        // 手持視角模型微幅擺動（不偏移準心）
-        if (swingAnim > 0) {
-            swingAnim = Math.max(0, swingAnim - dt * 4.2);
-            viewModelGroup.rotation.x = -Math.sin(swingAnim * Math.PI) * 0.45;
-            viewModelGroup.position.y = -Math.sin(swingAnim * Math.PI) * 0.04;
+        if (f.active === 'bite') {
+          f.active = false;
+          p.inv.fish = (p.inv.fish || 0) + 1;
+          addParticles(f.bobberX, f.bobberZ, '#38bdf8', 10);
+          advanceQuest();
+          pushToast('钓起一条新鲜渔获！（可到海上市场出售）', 'good');
         } else {
-            viewModelGroup.rotation.x = 0;
-            viewModelGroup.position.y = Math.sin(totalTime * 4.2) * 0.006;
+          f.active = false;
+          pushToast('收回钓线', 'info');
+        }
+      }
+
+      // =========================================================================
+      // 5. 卡顿 / 掉帧模拟
+      // =========================================================================
+      function simulateHeavyLag(dtSec) {
+        if (state.lagIntensity <= 0) return;
+
+        if (state.timeSec >= state.nextFreezeAtSec) {
+          const factor = state.lagIntensity / 100;
+          const freezeMs = 45 + Math.random() * 145 * factor;
+          state.freezeRemainingMs = freezeMs;
+          const interval = Math.max(0.75, 2.8 - factor * 1.85) + Math.random() * 0.7;
+          state.nextFreezeAtSec = state.timeSec + interval;
+
+          dom.canvas.classList.remove('lag-jitter');
+          void dom.canvas.offsetWidth;
+          dom.canvas.classList.add('lag-jitter');
         }
 
-        // 4. 鉤爪瞄準軌跡預覽、飛行與懸鏈線繩索更新
-        const hk = STATE.hook;
-        if (STATE.activeSlot === 0 && hk.state === 'IDLE') {
-            const aimDir = new THREE.Vector3();
-            camera.getWorldDirection(aimDir);
-            const startPos = camera.position.clone().addScaledVector(aimDir, 0.75).add(new THREE.Vector3(0, -0.15, 0));
-            const previewVel = aimDir.clone().multiplyScalar(27).add(new THREE.Vector3(0, 4.5, 0));
-            const pts = [];
-            for (let i = 0; i < AIM_SEGMENTS; i++) {
-                const t = i * 0.055;
-                pts.push(new THREE.Vector3(
-                    startPos.x + previewVel.x * t,
-                    Math.max(0.02, startPos.y + previewVel.y * t - 0.5 * 15.5 * t * t),
-                    startPos.z + previewVel.z * t
-                ));
-            }
-            aimGeo.setFromPoints(pts);
-            aimLine.visible = true;
-        } else {
-            aimLine.visible = false;
+        const factor = state.lagIntensity / 100;
+        let busyMs = factor * (state.quality === 'rtx' ? 68 : 42);
+        if (state.freezeRemainingMs > 0) {
+          busyMs += Math.min(180, state.freezeRemainingMs);
+          state.freezeRemainingMs = 0;
         }
 
-        if (hk.state === 'CHARGING') {
-            hk.charge = Math.min(1, hk.charge + dt * 1.15);
-            const arcOffset = 138.2 * (1 - hk.charge);
-            document.getElementById('hook-charge-arc').style.strokeDashoffset = arcOffset;
-        } else if (hk.state === 'FLYING') {
-            hk.vel.y -= 15.5 * dt;
-            hk.pos.addScaledVector(hk.vel, dt);
-            worldHookMesh.position.copy(hk.pos);
-
-            for (const d of debrisList) {
-                if (d.mesh.position.distanceTo(hk.pos) < 1.45) {
-                    hk.caught = d;
-                    hk.state = 'RETURNING';
-                    audio.playPickup();
-                    break;
-                }
+        if (busyMs > 2) {
+          const spinStart = performance.now();
+          let acc = 0;
+          while (performance.now() - spinStart < busyMs) {
+            for (let i = 0; i < 600; i++) {
+              acc += Math.sin(i * 0.13 + state.timeSec) * Math.cos(i * 0.07);
             }
-            if (hk.pos.y <= 0.02) {
-                audio.playSplash();
-                spawnSplashBurst(hk.pos);
-                hk.state = 'RETURNING';
-            }
-        } else if (hk.state === 'RETURNING') {
-            const back = new THREE.Vector3().subVectors(player.pos, hk.pos);
-            if (back.length() < 1.35) {
-                if (hk.caught) {
-                    collectDebris(hk.caught);
-                    hk.caught = null;
-                }
-                hk.state = 'IDLE';
-                worldHookMesh.visible = false;
-                ropeLine.visible = false;
-            } else {
-                back.normalize();
-                hk.pos.addScaledVector(back, 19 * dt);
-                worldHookMesh.position.copy(hk.pos);
-                if (hk.caught) hk.caught.mesh.position.copy(hk.pos);
-            }
+          }
+          if (acc === 999999) pushToast('', 'info');
         }
 
-        if (ropeLine.visible) {
-            const startP = new THREE.Vector3(0.35, -0.28, -0.5).applyMatrix4(camera.matrixWorld);
-            const endP = hk.pos;
-            const pts = [];
-            for (let i = 0; i < ROPE_SEGMENTS; i++) {
-                const t = i / (ROPE_SEGMENTS - 1);
-                const pt = new THREE.Vector3().lerpVectors(startP, endP, t);
-                pt.y -= Math.sin(t * Math.PI) * 0.45;
-                pts.push(pt);
-            }
-            ropeGeo.setFromPoints(pts);
+        if (dtSec > 0.25) {
+          state.timeSec += 0.05;
+        }
+      }
+
+      // =========================================================================
+      // 6. 游戏主循环（更新 + 渲染）
+      // =========================================================================
+      function updateGame(dt) {
+        state.timeSec += dt;
+        state.dayTime = (state.dayTime + dt / 180) % 1;
+        if (state.dayTime < dt / 180) {
+          state.day += 1;
         }
 
-        // 5. 大白鯊 AI 巡邏與啃咬攻擊
-        const sk = STATE.shark;
-        sTail.rotation.y = Math.sin(totalTime * 11) * 0.38;
-        if (sk.state === 'ORBIT') {
-            sk.angle += dt * 0.44;
-            sharkGroup.position.set(Math.cos(sk.angle) * sk.radius, -0.14, Math.sin(sk.angle) * sk.radius);
-            sharkGroup.rotation.y = -sk.angle;
-            sk.cooldown -= dt;
-            if (sk.cooldown <= 0 && raftMap.size > 1) {
-                const keysArr = Array.from(raftMap.keys());
-                sk.targetKey = keysArr[Math.floor(Math.random() * keysArr.length)];
-                sk.state = 'ATTACKING';
-                sk.biteTimer = 8.5;
-                audio.playSharkBite();
-                document.getElementById('shark-alert').classList.remove('hidden');
-                document.getElementById('danger-vignette').classList.remove('hidden');
-            }
-        } else if (sk.state === 'ATTACKING') {
-            const target = raftMap.get(sk.targetKey);
-            if (!target) {
-                sk.state = 'ORBIT';
-                sk.cooldown = 20;
-                document.getElementById('shark-alert').classList.add('hidden');
-                document.getElementById('danger-vignette').classList.add('hidden');
-            } else {
-                const tp = new THREE.Vector3(target.gx * TILE, -0.14, target.gz * TILE);
-                const dir = new THREE.Vector3().subVectors(tp, sharkGroup.position);
-                if (dir.length() > 1.35) {
-                    dir.normalize();
-                    sharkGroup.position.addScaledVector(dir, 5.8 * dt);
-                    sharkGroup.lookAt(tp);
-                } else {
-                    sharkGroup.position.y = -0.14 + Math.sin(totalTime * 28) * 0.09;
-                    sk.biteTimer -= dt;
-                    if (sk.biteTimer <= 0) {
-                        destroyRaftTile(sk.targetKey);
-                        sk.state = 'FLEEING';
-                        sk.cooldown = 24;
-                        document.getElementById('shark-alert').classList.add('hidden');
-                        document.getElementById('danger-vignette').classList.add('hidden');
-                    }
-                }
-            }
-        } else if (sk.state === 'FLEEING') {
-            const away = sharkGroup.position.clone().normalize();
-            sharkGroup.position.addScaledVector(away, 8.5 * dt);
-            sharkGroup.lookAt(sharkGroup.position.clone().add(away));
-            if (sharkGroup.position.length() >= sk.radius) {
-                sk.angle = Math.atan2(sharkGroup.position.z, sharkGroup.position.x);
-                sk.state = 'ORBIT';
-            }
+        if (state.screen === 'playing' && !state.serverAlertOpen && state.serverWarnEnabled) {
+          if (state.timeSec >= state.nextServerWarnAtSec) {
+            triggerFrxServerWarning();
+          }
         }
 
-        updateBuildHologram();
-        updateContextPrompt();
-        updateHUD();
-    }
-
-    function triggerGameOver(cause) {
-        STATE.mode = 'GAMEOVER';
-        isDraggingLook = false;
-        aimLine.visible = false;
-        if (document.pointerLockElement) document.exitPointerLock();
-        document.getElementById('death-cause').textContent = cause;
-        document.getElementById('end-days').textContent = `DAY ${STATE.day}`;
-        document.getElementById('end-tiles').textContent = `${raftMap.size} TILES`;
-        document.getElementById('gameover-modal').classList.remove('hidden');
-    }
-
-    function startNewVoyage(useSave = false) {
-        audio.init();
-        if (!useSave || !loadSavedGame()) {
-            STATE.day = 1;
-            STATE.time = 8.5;
-            STATE.hp = 100;
-            STATE.hunger = 90;
-            STATE.thirst = 85;
-            STATE.oxygen = 100;
-            STATE.inv = { plank: 8, plastic: 6, palm: 4, scrap: 2, rope: 2, rawFish: 1, cookedFish: 2, saltWater: 1, freshWater: 2 };
-            STATE.durability = { hook: 100, hammer: 100, spear: 100, rod: 100 };
-            resetRaftToDefault();
+        if (state.screen !== 'playing' || state.serverAlertOpen || state.activeModalId) {
+          return;
         }
-        STATE.mode = 'PLAYING';
-        player.pos.set(1.2, EYE_HEIGHT, 1.2);
-        player.vel.set(0, 0, 0);
-        player.yaw = 0;
-        player.pitch = -0.08;
-        applyCameraLook();
-        selectSlot(0);
-        updateHUD();
 
-        document.getElementById('main-menu').classList.add('hidden');
-        document.getElementById('gameover-modal').classList.add('hidden');
-        document.getElementById('settings-modal').classList.add('hidden');
-        document.getElementById('game-hud').classList.remove('hidden');
-        requestSafePointerLock();
-    }
+        const p = state.player;
+        if (p.attackCooldown > 0) p.attackCooldown = Math.max(0, p.attackCooldown - dt);
+        if (p.swingAnim > 0) p.swingAnim = Math.max(0, p.swingAnim - dt * 4.2);
 
-    // ==================== GUI 按鈕事件綁定 ====================
-    document.getElementById('btn-play').addEventListener('click', () => startNewVoyage(false));
-    document.getElementById('btn-continue').addEventListener('click', () => startNewVoyage(true));
-    document.getElementById('btn-respawn').addEventListener('click', () => startNewVoyage(false));
+        let ix = state.joyVec.x;
+        let iz = state.joyVec.y;
+        if (state.keys['KeyA'] || state.keys['ArrowLeft']) ix -= 1;
+        if (state.keys['KeyD'] || state.keys['ArrowRight']) ix += 1;
+        if (state.keys['KeyW'] || state.keys['ArrowUp']) iz -= 1;
+        if (state.keys['KeyS'] || state.keys['ArrowDown']) iz += 1;
 
-    document.getElementById('btn-lang-toggle').addEventListener('click', () => {
-        LANG = LANG === 'EN' ? 'ZH' : 'EN';
-        applyLanguage();
-    });
-
-    document.getElementById('btn-how').addEventListener('click', () => {
-        document.getElementById('info-modal-title').textContent = 'HOW TO PLAY — OCEAN SURVIVAL';
-        document.getElementById('info-modal-body').innerHTML = `
-            <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
-                <div class="font-bold text-cyan-300 mb-1">1. Movement & Look</div>
-                <p>• <span class="keycap">W A S D</span> Move or swim • <span class="keycap">Shift</span> Sprint • <span class="keycap">Space</span> Jump / Climb • Click canvas for Pointer Lock or use <span class="keycap">Drag</span> / <span class="keycap">Arrow Keys</span> to look.</p>
-            </div>
-            <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
-                <div class="font-bold text-cyan-300 mb-1">2. Gather Debris with Plastic Hook [1]</div>
-                <p>• Hold <span class="keycap">LMB</span> to charge your grappling hook and release to reel in floating Planks, Plastic, Palm Leaves, and Barrels.</p>
-            </div>
-            <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
-                <div class="font-bold text-cyan-300 mb-1">3. Expand Raft & Build Collection Nets [2]</div>
-                <p>• Equip Building Hammer <span class="keycap">2</span>, press <span class="keycap">R</span> to toggle between Wooden Foundation and automatic Collection Nets.</p>
-            </div>
-            <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
-                <div class="font-bold text-rose-400 mb-1">4. Defend Against the Shark [3]</div>
-                <p>• When the Shark attacks a foundation tile, switch to Wooden Spear <span class="keycap">3</span> and strike it before it destroys your raft!</p>
-            </div>
-        `;
-        document.getElementById('info-modal').classList.remove('hidden');
-    });
-
-    document.getElementById('btn-credits').addEventListener('click', () => {
-        document.getElementById('info-modal-title').textContent = 'CREDITS & STUDIO INFO';
-        document.getElementById('info-modal-body').innerHTML = `
-            <div class="p-4 rounded-xl bg-slate-900/80 border border-cyan-500/30 text-center">
-                <div class="font-tech text-2xl font-bold text-white tracking-widest mb-1">OCEAN SURVIVAL</div>
-                <div class="text-xs text-cyan-300 font-bold tracking-widest mb-3">OWNED & DEVELOPED BY GGTCN</div>
-                <p class="text-xs text-slate-300 leading-relaxed">
-                    3D WebGL Gerstner Ocean Engine, PBR Procedural Textures, and Survival Mechanics crafted exclusively by <strong>ggtcn</strong>.
-                </p>
-                <div class="mt-4 pt-3 border-t border-slate-800 text-[11px] text-slate-400">
-                    © ggtcn — All Rights Reserved
-                </div>
-            </div>
-        `;
-        document.getElementById('info-modal').classList.remove('hidden');
-    });
-
-    document.getElementById('btn-close-info').addEventListener('click', () => document.getElementById('info-modal').classList.add('hidden'));
-    document.getElementById('btn-info-done').addEventListener('click', () => document.getElementById('info-modal').classList.add('hidden'));
-
-    function openSettingsModal(isPause) {
-        isDraggingLook = false;
-        document.getElementById('settings-header').textContent = isPause ? 'PAUSED & SETTINGS' : 'SETTINGS';
-        document.getElementById('pause-menu-buttons').classList.toggle('hidden', !isPause);
-        document.getElementById('settings-modal').classList.remove('hidden');
-    }
-
-    document.getElementById('btn-settings').addEventListener('click', () => openSettingsModal(false));
-    document.getElementById('btn-hud-pause').addEventListener('click', () => {
-        STATE.mode = 'PAUSED';
-        if (document.pointerLockElement) document.exitPointerLock();
-        openSettingsModal(true);
-    });
-    document.getElementById('btn-close-settings').addEventListener('click', () => {
-        document.getElementById('settings-modal').classList.add('hidden');
-        if (STATE.mode === 'PAUSED') {
-            STATE.mode = 'PLAYING';
-            requestSafePointerLock();
-        }
-    });
-    document.getElementById('btn-resume').addEventListener('click', () => {
-        document.getElementById('settings-modal').classList.add('hidden');
-        STATE.mode = 'PLAYING';
-        requestSafePointerLock();
-    });
-    document.getElementById('btn-quit-menu').addEventListener('click', () => {
-        saveGame();
-        STATE.mode = 'MENU';
-        aimLine.visible = false;
-        document.getElementById('settings-modal').classList.add('hidden');
-        document.getElementById('game-hud').classList.add('hidden');
-        document.getElementById('shark-alert').classList.add('hidden');
-        document.getElementById('danger-vignette').classList.add('hidden');
-        document.getElementById('main-menu').classList.remove('hidden');
-        if (localStorage.getItem(SAVE_KEY)) document.getElementById('btn-continue').classList.remove('hidden');
-    });
-
-    document.getElementById('rng-vol').addEventListener('input', (e) => {
-        document.getElementById('lbl-vol').textContent = `${e.target.value}%`;
-        audio.setVolume(parseInt(e.target.value));
-    });
-    document.getElementById('rng-sens').addEventListener('input', (e) => {
-        document.getElementById('lbl-sens').textContent = `${e.target.value}%`;
-        STATE.sens = 0.0005 + (parseInt(e.target.value) / 100) * 0.0038;
-    });
-    document.getElementById('btn-gfx-ultra').addEventListener('click', () => {
-        STATE.gfx = 'ULTRA';
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-        document.getElementById('btn-gfx-ultra').className = 'py-2 rounded-xl border border-cyan-400 bg-cyan-500/25 text-cyan-200 font-bold cursor-pointer';
-        document.getElementById('btn-gfx-fast').className = 'py-2 rounded-xl border border-slate-700 bg-slate-900 text-slate-400 font-bold cursor-pointer';
-    });
-    document.getElementById('btn-gfx-fast').addEventListener('click', () => {
-        STATE.gfx = 'FAST';
-        renderer.setPixelRatio(1);
-        document.getElementById('btn-gfx-fast').className = 'py-2 rounded-xl border border-cyan-400 bg-cyan-500/25 text-cyan-200 font-bold cursor-pointer';
-        document.getElementById('btn-gfx-ultra').className = 'py-2 rounded-xl border border-slate-700 bg-slate-900 text-slate-400 font-bold cursor-pointer';
-    });
-
-    document.getElementById('btn-hud-craft').addEventListener('click', openCraftModal);
-    document.getElementById('btn-close-craft').addEventListener('click', closeCraftModal);
-    document.getElementById('btn-hud-save').addEventListener('click', saveGame);
-
-    document.querySelectorAll('.craft-tab').forEach(btn => {
-        btn.addEventListener('click', () => {
-            document.querySelectorAll('.craft-tab').forEach(b => {
-                b.className = 'craft-tab px-3 py-1.5 rounded-lg text-xs font-extrabold bg-slate-900/70 border border-slate-700 text-slate-400 cursor-pointer';
+        const len = Math.hypot(ix, iz);
+        if (len > 0.01) {
+          ix /= len;
+          iz /= len;
+          const speed = 78 + p.raftLv * 3;
+          p.vx = ix * speed;
+          p.vz = iz * speed;
+          p.angle = Math.atan2(iz, ix);
+          if (Math.random() < 0.35) {
+            state.ripples.push({
+              x: p.x,
+              z: p.z,
+              r: 6,
+              maxR: 28,
+              alpha: 0.55
             });
-            btn.className = 'craft-tab active px-3 py-1.5 rounded-lg text-xs font-extrabold bg-cyan-500/25 border border-cyan-400 text-cyan-200 cursor-pointer';
-            activeCraftCat = btn.dataset.cat;
-            renderCraftModal();
+          }
+        } else {
+          p.vx *= 0.84;
+          p.vz *= 0.84;
+        }
+
+        p.x += p.vx * dt;
+        p.z += p.vz * dt;
+
+        p.thirst = Math.max(5, p.thirst - dt * 0.45);
+        p.hunger = Math.max(5, p.hunger - dt * 0.35);
+        p.sanity = Math.max(10, p.sanity - dt * 0.3);
+
+        if (state.fishing.active === 'waiting') {
+          state.fishing.timer -= dt;
+          if (state.fishing.timer <= 0) {
+            state.fishing.active = 'bite';
+            playBeep(740, 0.14, 'sine', 0.06);
+            pushToast('🎣 鱼咬钩了！快按 F 键收线！', 'warn');
+          }
+        }
+
+        for (let i = 0; i < state.sharks.length; i++) {
+          const s = state.sharks[i];
+          const dx = p.x - s.x;
+          const dz = p.z - s.z;
+          const dist = Math.hypot(dx, dz) || 1;
+          s.angle = Math.atan2(dz, dx);
+
+          const desiredDist = p.raftRadius + 22;
+          if (dist > desiredDist) {
+            s.x += (dx / dist) * 44 * dt;
+            s.z += (dz / dist) * 44 * dt;
+          } else {
+            s.biteTimer -= dt;
+            if (s.biteTimer <= 0) {
+              s.biteTimer = 3.2;
+              p.hp = Math.max(15, p.hp - 4);
+              p.sanity = Math.max(10, p.sanity - 3);
+              addParticles(p.x + (dx / dist) * p.raftRadius, p.z + (dz / dist) * p.raftRadius, '#f87171', 6);
+              pushToast('鲨鱼靠近木筏！（按空格键挥刀反击）', 'warn');
+            }
+          }
+        }
+
+        for (let i = state.ripples.length - 1; i >= 0; i--) {
+          const rp = state.ripples[i];
+          rp.r += 26 * dt;
+          rp.alpha -= 0.7 * dt;
+          if (rp.alpha <= 0 || rp.r >= rp.maxR) state.ripples.splice(i, 1);
+        }
+
+        for (let i = state.particles.length - 1; i >= 0; i--) {
+          const pt = state.particles[i];
+          pt.x += pt.vx * dt;
+          pt.z += pt.vz * dt;
+          pt.life -= dt;
+          if (pt.life <= 0) state.particles.splice(i, 1);
+        }
+      }
+
+      function renderGame() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const p = state.player;
+
+        const grad = ctx.createLinearGradient(0, 0, 0, h);
+        grad.addColorStop(0, '#07273b');
+        grad.addColorStop(0.55, '#041522');
+        grad.addColorStop(1, '#020911');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        const camX = w * 0.5 - p.x;
+        const camY = h * 0.54 - p.z;
+
+        ctx.save();
+        ctx.strokeStyle = 'rgba(125, 211, 252, 0.11)';
+        ctx.lineWidth = 1.5;
+        const gridStep = 64;
+        const offsetX = ((camX % gridStep) + gridStep) % gridStep;
+        const offsetY = ((camY % gridStep) + gridStep) % gridStep;
+
+        for (let gx = offsetX; gx < w; gx += gridStep) {
+          ctx.beginPath();
+          ctx.moveTo(gx, 0);
+          ctx.lineTo(gx, h);
+          ctx.stroke();
+        }
+        for (let gy = offsetY; gy < h; gy += gridStep) {
+          const waveShift = Math.sin(state.timeSec * 2.2 + gy * 0.04) * 6;
+          ctx.beginPath();
+          ctx.moveTo(0, gy + waveShift);
+          ctx.lineTo(w, gy - waveShift);
+          ctx.stroke();
+        }
+
+        state.ripples.forEach((rp) => {
+          ctx.strokeStyle = `rgba(186, 230, 253, ${Math.max(0, rp.alpha)})`;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.ellipse(camX + rp.x, camY + rp.z, rp.r, rp.r * 0.65, 0, 0, Math.PI * 2);
+          ctx.stroke();
         });
-    });
 
-    window.addEventListener('resize', () => {
-        camera.aspect = window.innerWidth / window.innerHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight);
-    });
+        state.debris.forEach((d) => {
+          const sx = camX + d.x;
+          const sy = camY + d.z + Math.sin(state.timeSec * 3 + d.bobPhase) * 3;
+          ctx.save();
+          ctx.translate(sx, sy);
+          ctx.fillStyle = d.kind === 'wood' ? '#b45309' : d.kind === 'scrap' ? '#94a3b8' : '#38bdf8';
+          ctx.strokeStyle = '#fef3c7';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.roundRect(-9, -6, 18, 12, 3);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        });
 
-    // ==================== 啟動動畫與載入程序 ====================
-    function loop(now) {
-        requestAnimationFrame(loop);
-        const dt = Math.min(0.05, (now - lastClock) / 1000);
-        lastClock = now;
-        tick(dt);
-        renderer.render(scene, camera);
-    }
+        const r = p.raftRadius;
+        const raftSx = camX + p.x;
+        const raftSy = camY + p.z;
+        ctx.save();
+        ctx.translate(raftSx, raftSy);
 
-    window.onload = function () {
-        resetRaftToDefault();
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
+        ctx.beginPath();
+        ctx.ellipse(0, 8, r * 1.04, r * 0.76, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#78350f';
+        ctx.strokeStyle = '#d97706';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, r, r * 0.72, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(254, 243, 199, 0.22)';
+        ctx.lineWidth = 1.5;
+        for (let plank = -r + 14; plank <= r - 14; plank += 14) {
+          ctx.beginPath();
+          ctx.moveTo(plank, -r * 0.62);
+          ctx.lineTo(plank, r * 0.62);
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = 'rgba(245, 158, 11, 0.9)';
+        ctx.font = 'bold 11px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(`GGTCN · Lv.${p.raftLv}`, 0, r * 0.45);
+
+        ctx.rotate(p.angle);
+        ctx.fillStyle = '#fbbf24';
+        ctx.beginPath();
+        ctx.arc(0, 0, 10, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (p.swingAnim > 0) {
+          ctx.strokeStyle = '#fde047';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.arc(0, 0, 26, -0.8 * p.swingAnim, 0.8 * p.swingAnim);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        if (state.fishing.active) {
+          const bx = camX + state.fishing.bobberX;
+          const by = camY + state.fishing.bobberZ + Math.sin(state.timeSec * 8) * 3;
+          ctx.strokeStyle = 'rgba(241, 245, 249, 0.7)';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(raftSx, raftSy);
+          ctx.lineTo(bx, by);
+          ctx.stroke();
+
+          ctx.fillStyle = state.fishing.active === 'bite' ? '#ef4444' : '#f97316';
+          ctx.beginPath();
+          ctx.arc(bx, by, state.fishing.active === 'bite' ? 7 : 5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        state.sharks.forEach((s) => {
+          const sx = camX + s.x;
+          const sy = camY + s.z;
+          ctx.save();
+          ctx.translate(sx, sy);
+          ctx.rotate(s.angle);
+          ctx.fillStyle = '#64748b';
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(18, 0);
+          ctx.lineTo(-14, -9);
+          ctx.lineTo(-9, 0);
+          ctx.lineTo(-14, 9);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+
+          const hpRatio = Math.max(0, s.hp / s.maxHp);
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.8)';
+          ctx.fillRect(sx - 18, sy - 18, 36, 4);
+          ctx.fillStyle = '#f43f5e';
+          ctx.fillRect(sx - 18, sy - 18, 36 * hpRatio, 4);
+        });
+
+        state.particles.forEach((pt) => {
+          const alpha = Math.max(0, pt.life / pt.maxLife);
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = pt.color;
+          ctx.beginPath();
+          ctx.arc(camX + pt.x, camY + pt.z, 3.5, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+        ctx.font = 'bold 13px Inter, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText('Ocean Survival: Deep Horizon · 所属公司：ggtcn', w - 16, h - 14);
+
+        ctx.restore();
+      }
+
+      function syncHud() {
+        const p = state.player;
+        dom.valHp.textContent = Math.round(p.hp);
+        dom.valThirst.textContent = Math.round(p.thirst);
+        dom.valHunger.textContent = Math.round(p.hunger);
+        dom.valSanity.textContent = Math.round(p.sanity);
+
+        dom.barHp.style.width = `${Math.max(0, Math.min(100, p.hp))}%`;
+        dom.barThirst.style.width = `${Math.max(0, Math.min(100, p.thirst))}%`;
+        dom.barHunger.style.width = `${Math.max(0, Math.min(100, p.hunger))}%`;
+        dom.barSanity.style.width = `${Math.max(0, Math.min(100, p.sanity))}%`;
+
+        dom.hudCoins.textContent = p.coins;
+        dom.hudRaftInfo.textContent = `木筏 Lv.${p.raftLv} · 竿 Lv.${p.rodLv} · 刀 Lv.${p.knifeLv}`;
+
+        const totalMins = Math.floor(state.dayTime * 24 * 60);
+        const hh = String(Math.floor(totalMins / 60)).padStart(2, '0');
+        const mm = String(totalMins % 60).padStart(2, '0');
+        dom.hudClock.textContent = `DAY ${state.day} · ${hh}:${mm}`;
+
+        dom.hudQuestTitle.textContent = state.quest.title;
+        dom.hudQuestProgress.textContent = `进度：${state.quest.step} / ${state.quest.target} · 所属公司：ggtcn`;
+
+        const shownFps = Math.max(1, Math.round(state.fpsSmooth));
+        dom.fpsValue.textContent = `${shownFps} FPS`;
+        dom.lagStateTag.textContent =
+          state.lagIntensity >= 60
+            ? '(严重卡顿中)'
+            : state.lagIntensity >= 25
+            ? '(微卡顿中)'
+            : '(已关闭卡顿)';
+
         renderHotbar();
-        try {
-            if (localStorage.getItem(SAVE_KEY)) {
-                document.getElementById('btn-continue').classList.remove('hidden');
-            }
-        } catch (_) {}
-        requestAnimationFrame(loop);
+      }
 
-        const bar = document.getElementById('load-progress');
-        const st = document.getElementById('load-status');
-        setTimeout(() => { bar.style.width = '45%'; st.textContent = 'Generating Procedural Wood & Ocean PBR Textures...'; }, 220);
-        setTimeout(() => { bar.style.width = '88%'; st.textContent = 'Starting ggtcn Survival Engine...'; }, 580);
-        setTimeout(() => {
-            bar.style.width = '100%';
-            const scr = document.getElementById('loading-screen');
-            scr.style.opacity = '0';
-            setTimeout(() => {
-                scr.classList.add('hidden');
-                document.getElementById('main-menu').classList.remove('hidden');
-            }, 500);
-        }, 950);
-    };
-    </script>
+      function renderHotbar() {
+        dom.hotbarRow.innerHTML = '';
+        HOTBAR_SLOTS.forEach((slot, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const selected = state.selectedSlot === idx;
+          btn.className = `px-2.5 py-1.5 rounded-xl border text-left flex items-center gap-2 transition cursor-pointer shrink-0 ${
+            selected
+              ? 'bg-amber-500/25 border-amber-400 text-white'
+              : 'bg-slate-900/75 border-slate-700/80 text-slate-300 hover:border-slate-500'
+          }`;
+
+          let countBadge = '';
+          if (slot.id === 'wood' || slot.id === 'scrap' || slot.id === 'fish') {
+            countBadge = `<span class="text-xs font-mono text-amber-300">×${state.player.inv[slot.id] || 0}</span>`;
+          } else if (slot.id === 'rod') {
+            countBadge = `<span class="text-[11px] text-sky-300">Lv.${state.player.rodLv}</span>`;
+          } else if (slot.id === 'knife') {
+            countBadge = `<span class="text-[11px] text-rose-300">Lv.${state.player.knifeLv}</span>`;
+          }
+
+          btn.innerHTML = `
+            <span class="text-base">${slot.icon}</span>
+            <div class="leading-tight">
+              <div class="text-xs font-bold">${idx + 1}. ${slot.name}</div>
+              <div class="text-[10px] text-slate-400">${slot.desc}</div>
+            </div>
+            ${countBadge}
+          `;
+
+          btn.addEventListener('click', () => {
+            state.selectedSlot = idx;
+            if (slot.id === 'knife') performAttack();
+            else if (slot.id === 'rod') performFishingToggle();
+            else if (slot.id === 'hook') performCollectDebris();
+            else pushToast(`${slot.name}：木材 ${state.player.inv.wood || 0} / 废铁 ${state.player.inv.scrap || 0} / 渔获 ${state.player.inv.fish || 0}`, 'info');
+            renderHotbar();
+          });
+
+          dom.hotbarRow.appendChild(btn);
+        });
+      }
+
+      function renderMarket() {
+        dom.marketCoinsVal.textContent = state.player.coins;
+        dom.marketItemsList.innerHTML = '';
+
+        MARKET_OFFERS.forEach((offer) => {
+          const ok = offer.canDo();
+          const row = document.createElement('div');
+          row.className = 'p-3.5 rounded-xl bg-slate-900/75 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+          row.innerHTML = `
+            <div class="space-y-0.5">
+              <div class="font-bold text-sm text-white">${offer.title}</div>
+              <div class="text-xs text-slate-400">${offer.desc}</div>
+              <div class="text-xs text-amber-300 font-medium">${offer.costLabel} · ${offer.rewardLabel}</div>
+            </div>
+            <button type="button" ${ok ? '' : 'disabled'} class="btn-action text-xs px-4 py-2 shrink-0 ${
+              ok ? 'btn-primary-amber' : 'btn-ghost opacity-40 cursor-not-allowed'
+            }">执行</button>
+          `;
+          const btn = row.querySelector('button');
+          btn.addEventListener('click', () => {
+            if (!offer.canDo()) return;
+            offer.run();
+            renderMarket();
+            syncHud();
+          });
+          dom.marketItemsList.appendChild(row);
+        });
+      }
+
+      function renderBuild() {
+        const w = state.player.inv.wood || 0;
+        const s = state.player.inv.scrap || 0;
+        dom.buildResSummary.textContent = `木材: ${w} | 废铁: ${s}`;
+        dom.buildModulesList.innerHTML = '';
+
+        BUILD_MODULES.forEach((mod) => {
+          const ok = w >= mod.woodCost && s >= mod.scrapCost;
+          const card = document.createElement('div');
+          card.className = 'p-3.5 rounded-xl bg-slate-900/75 border border-slate-800 flex flex-col justify-between gap-3';
+          card.innerHTML = `
+            <div class="space-y-1">
+              <div class="font-bold text-sm text-white">${mod.name}</div>
+              <div class="text-xs text-slate-400 leading-relaxed">${mod.desc}</div>
+              <div class="text-xs text-amber-300 font-mono">需求：木材 ${mod.woodCost} · 废铁 ${mod.scrapCost}</div>
+            </div>
+            <button type="button" ${ok ? '' : 'disabled'} class="btn-action text-xs py-2 w-full ${
+              ok ? 'btn-primary-amber' : 'btn-ghost opacity-40 cursor-not-allowed'
+            }">建造</button>
+          `;
+          const btn = card.querySelector('button');
+          btn.addEventListener('click', () => {
+            if ((state.player.inv.wood || 0) < mod.woodCost || (state.player.inv.scrap || 0) < mod.scrapCost) return;
+            state.player.inv.wood -= mod.woodCost;
+            state.player.inv.scrap -= mod.scrapCost;
+            mod.run();
+            renderBuild();
+            syncHud();
+          });
+          dom.buildModulesList.appendChild(card);
+        });
+      }
+
+      // =========================================================================
+      // 7. 加载进度与事件绑定
+      // =========================================================================
+      function runBootLoader() {
+        const steps = [
+          { pct: 20, step: '正在初始化海洋生存核心（ggtcn）...', tip: '提示：游玩过程中可能会出现卡顿并弹出伺服器警告。' },
+          { pct: 50, step: '正在生成深海海况与帧率调度...', tip: '提示：按 WASD 划动木筏，E 打捞漂流物，F 钓鱼，空格键挥刀打鲨鱼。' },
+          { pct: 80, step: '正在检查 FRX 伺服器连接状态...', tip: '提示：所属公司为 ggtcn，遇到弹窗提示请点击确定继续。' },
+          { pct: 100, step: '加载完成！', tip: '准备进入 Ocean Survival: Deep Horizon - 中文版。' }
+        ];
+
+        let idx = 0;
+        const timer = setInterval(() => {
+          const item = steps[idx];
+          if (!item) {
+            clearInterval(timer);
+            setScreen('start');
+            return;
+          }
+          dom.loadPctText.textContent = item.pct + '%';
+          dom.loadBarFill.style.width = item.pct + '%';
+          dom.loadStepText.textContent = item.step;
+          dom.loadTipText.textContent = item.tip;
+          idx += 1;
+        }, 200);
+      }
+
+      function updateLagSliderUi() {
+        const val = Number(dom.startLagRange.value) || 0;
+        state.lagIntensity = val;
+        if (val >= 70) {
+          dom.startLagLabel.textContent = `严重卡顿 (${val}%)`;
+          dom.startLagLabel.className = 'text-rose-400';
+        } else if (val >= 25) {
+          dom.startLagLabel.textContent = `轻微卡顿 (${val}%)`;
+          dom.startLagLabel.className = 'text-amber-300';
+        } else {
+          dom.startLagLabel.textContent = `流畅模式 (${val}%)`;
+          dom.startLagLabel.className = 'text-emerald-300';
+        }
+      }
+
+      function bindEvents() {
+        window.addEventListener('resize', resizeCanvas);
+
+        dom.startQualitySelect.addEventListener('change', (e) => {
+          state.quality = e.target.value;
+          resizeCanvas();
+          pushToast('已切换画质：' + e.target.options[e.target.selectedIndex].text, 'info');
+        });
+
+        dom.startLagRange.addEventListener('input', updateLagSliderUi);
+
+        dom.optSoundToggle.addEventListener('change', (e) => {
+          state.soundEnabled = e.target.checked;
+        });
+
+        dom.optServerWarnToggle.addEventListener('change', (e) => {
+          state.serverWarnEnabled = e.target.checked;
+          if (state.serverWarnEnabled) {
+            state.nextServerWarnAtSec = state.timeSec + 6.5;
+          }
+        });
+
+        document.getElementById('btnStartGame').addEventListener('click', () => {
+          if (!state.startedOnce) {
+            seedWorldEntities();
+            state.startedOnce = true;
+          }
+          setScreen('playing');
+          state.nextServerWarnAtSec = state.timeSec + 7.5;
+          dom.startStatusLog.textContent = '已进入海域 · ggtcn';
+          pushToast('欢迎来到 Ocean Survival: Deep Horizon（所属公司：ggtcn）', 'info');
+        });
+
+        document.getElementById('btnTestServerPopup').addEventListener('click', () => {
+          state.alertCooldownUntilSec = 0;
+          triggerFrxServerWarning();
+        });
+
+        document.getElementById('btnQuickLagPulse').addEventListener('click', () => {
+          state.lagIntensity = Math.max(state.lagIntensity, 85);
+          dom.startLagRange.value = String(state.lagIntensity);
+          updateLagSliderUi();
+          state.freezeRemainingMs = 150;
+          state.nextFreezeAtSec = state.timeSec;
+          pushToast('已触发卡顿波动！', 'warn');
+        });
+
+        document.getElementById('btnPauseHud').addEventListener('click', () => {
+          if (state.screen === 'playing') setScreen('paused');
+        });
+
+        document.getElementById('btnResumeGame').addEventListener('click', () => {
+          setScreen('playing');
+        });
+
+        document.getElementById('btnBackToStart').addEventListener('click', () => {
+          closeAllModals();
+          setScreen('start');
+        });
+
+        document.getElementById('btnPauseTriggerWarn').addEventListener('click', () => {
+          state.alertCooldownUntilSec = 0;
+          triggerFrxServerWarning();
+        });
+
+        ['btnOpenMarketStart', 'btnOpenMarketHud', 'btnPauseMarket'].forEach((id) => {
+          document.getElementById(id).addEventListener('click', () => openModal('marketModal'));
+        });
+        ['btnOpenBuildStart', 'btnOpenBuildHud', 'btnPauseBuild'].forEach((id) => {
+          document.getElementById(id).addEventListener('click', () => openModal('buildModal'));
+        });
+        ['btnOpenWikiStart', 'btnOpenWikiHud', 'btnPauseWiki'].forEach((id) => {
+          document.getElementById(id).addEventListener('click', () => openModal('wikiModal'));
+        });
+
+        document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const targetId = btn.getAttribute('data-close-modal');
+            const modal = document.getElementById(targetId);
+            if (modal) modal.classList.add('hidden');
+            state.activeModalId = null;
+          });
+        });
+
+        dom.btnDismissServerAlert.addEventListener('click', dismissFrxServerWarning);
+
+        window.addEventListener('keydown', (e) => {
+          state.keys[e.code] = true;
+
+          if (e.code === 'Escape') {
+            if (!dom.serverAlertModal.classList.contains('hidden')) {
+              dismissFrxServerWarning();
+              return;
+            }
+            if (state.activeModalId) {
+              closeAllModals();
+              return;
+            }
+            if (state.screen === 'playing') setScreen('paused');
+            else if (state.screen === 'paused') setScreen('playing');
+            return;
+          }
+
+          if (state.screen !== 'playing' || state.serverAlertOpen || state.activeModalId) return;
+
+          if (e.code === 'Space') {
+            e.preventDefault();
+            performAttack();
+          } else if (e.code === 'KeyE') {
+            performCollectDebris();
+          } else if (e.code === 'KeyF') {
+            performFishingToggle();
+          } else if (e.code === 'KeyT') {
+            openModal('marketModal');
+          } else if (e.code === 'KeyB') {
+            openModal('buildModal');
+          } else if (e.code === 'KeyK') {
+            openModal('wikiModal');
+          } else if (e.code.startsWith('Digit')) {
+            const num = parseInt(e.code.replace('Digit', ''), 10);
+            if (num >= 1 && num <= HOTBAR_SLOTS.length) {
+              state.selectedSlot = num - 1;
+              renderHotbar();
+            }
+          }
+        });
+
+        window.addEventListener('keyup', (e) => {
+          state.keys[e.code] = false;
+        });
+
+        dom.canvas.addEventListener('pointerdown', () => {
+          if (state.screen === 'playing' && !state.serverAlertOpen && !state.activeModalId) {
+            performAttack();
+          }
+        });
+
+        let joyActive = false;
+        dom.joystickZone.addEventListener('pointerdown', (e) => {
+          joyActive = true;
+          dom.joystickZone.setPointerCapture(e.pointerId);
+          updateJoystick(e);
+        });
+        dom.joystickZone.addEventListener('pointermove', (e) => {
+          if (!joyActive) return;
+          updateJoystick(e);
+        });
+        const resetJoystick = () => {
+          joyActive = false;
+          state.joyVec.x = 0;
+          state.joyVec.y = 0;
+          dom.joystickKnob.style.transform = 'translate(0px, 0px)';
+        };
+        dom.joystickZone.addEventListener('pointerup', resetJoystick);
+        dom.joystickZone.addEventListener('pointercancel', resetJoystick);
+
+        function updateJoystick(e) {
+          const rect = dom.joystickZone.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+          const maxR = rect.width * 0.36;
+          let dx = e.clientX - cx;
+          let dy = e.clientY - cy;
+          const dist = Math.hypot(dx, dy);
+          if (dist > maxR) {
+            dx = (dx / dist) * maxR;
+            dy = (dy / dist) * maxR;
+          }
+          dom.joystickKnob.style.transform = `translate(${dx}px, ${dy}px)`;
+          state.joyVec.x = dx / maxR;
+          state.joyVec.y = dy / maxR;
+        }
+      }
+
+      // =========================================================================
+      // FRX官方著作禁止盜版
+      // =========================================================================
+      function frameLoop(now) {
+        const rawDt = Math.max(0.001, Math.min(0.1, (now - state.lastFrameNow) / 1000));
+        state.lastFrameNow = now;
+
+        const workStart = performance.now();
+        updateGame(rawDt);
+        renderGame();
+        simulateHeavyLag(rawDt);
+
+        const totalFrameMs = Math.max(16, performance.now() - workStart);
+        const instFps = 1000 / totalFrameMs;
+        state.fpsSmooth = state.fpsSmooth * 0.78 + instFps * 0.22;
+
+        if (state.screen === 'playing' || state.screen === 'paused') {
+          syncHud();
+        }
+
+        requestAnimationFrame(frameLoop);
+      }
+
+      resizeCanvas();
+      updateLagSliderUi();
+      bindEvents();
+      runBootLoader();
+      requestAnimationFrame(frameLoop);
+    })();
+  </script>
 </body>
 </html>
