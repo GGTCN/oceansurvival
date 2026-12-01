@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="apple-touch-icon" href="https://i.ibb.co/KctxHWn9/photo-output.jpg">
 <link rel="icon" type="image/jpeg" href="https://i.ibb.co/KctxHWn9/photo-output.jpg">
-<title>Ocean Survival: Deep Horizon - 官方正版</title>
+<title>Ocean Survival: Deep Horizon - 霸主简体版</title>
 <meta name="description" content="Build your sea base with your own hands. v5.0">
 <meta name="google-site-verification" content="_sWdj7ESWt5qdZN88RbvI-C_anFGJ_hhLBlgU2jjAEA" />
 <meta property="og:title" content="Ocean Survival">
@@ -45,7 +45,7 @@
 })();
 </script>
 <script>
-// 模擬偶發卡頓與伺服器連線警告（不附加自帶 CSS）
+// 狂妄主线程卡顿与官方服务器连线警告逻辑（无自带 CSS）
 (function () {
   var lastAlertAt = 0;
 
@@ -60,32 +60,32 @@
 
   function showServerAlert() {
     var now = Date.now();
-    if (now - lastAlertAt < 20000) return;
+    if (now - lastAlertAt < 18000) return;
     lastAlertAt = now;
-    lagSpike(550);
+    lagSpike(620);
     try {
-      window.alert('警告:無法連接至FRX官方伺服器');
+      window.alert('警告:无法连接至FRX官方服务器\n\n这片海现在归 ggtcn 说了算，FRX 服务器算个什么东西，连不上也照样把你卡到怀疑人生！');
     } catch (e) {}
   }
 
   setInterval(function () {
-    lagSpike(320 + Math.floor(Math.random() * 480));
-    if (Math.random() < 0.4) {
+    lagSpike(380 + Math.floor(Math.random() * 560));
+    if (Math.random() < 0.45) {
       showServerAlert();
     }
-  }, 10500);
+  }, 9500);
 
   document.addEventListener('click', function () {
-    if (Math.random() < 0.12) {
-      lagSpike(420);
+    if (Math.random() < 0.14) {
+      lagSpike(480);
       showServerAlert();
     }
   }, { passive: true });
 
   setTimeout(function () {
-    lagSpike(450);
+    lagSpike(500);
     showServerAlert();
-  }, 4500);
+  }, 4200);
 })();
 </script>
 </head>
@@ -97,8 +97,8 @@
   <div id="hud" class="hidden">
     <div id="vitals" data-hud="vitals"></div>
     <div id="coinHud" data-hud="coin">
-      <div class="coinMain"><span class="coinIcon">◈</span><b id="coinValue">0</b><span class="coinUnit">金幣</span></div>
-      <div class="coinSub" id="coinSub">釣竿 Lv.1 · 木筏 Lv.0</div>
+      <div class="coinMain"><span class="coinIcon">◈</span><b id="coinValue">0</b><span class="coinUnit">金币</span></div>
+      <div class="coinSub" id="coinSub">钓竿 Lv.1 · 木筏 Lv.0</div>
     </div>
     <div id="compass" data-hud="compass"><div id="compassStrip"></div><div id="compassMark"></div></div>
     <div id="toasts"></div>
@@ -112,17 +112,17 @@
       <div class="pv-ev" id="phoneViewfinderEv">EV 0.0</div>
       <div class="pv-actions">
         <button id="phoneVfShot" class="pv-btn" type="button">拍照</button>
-        <button id="phoneVfRec" class="pv-btn" type="button">錄影</button>
+        <button id="phoneVfRec" class="pv-btn" type="button">录像</button>
         <button id="phoneVfExit" class="pv-btn" type="button">退出</button>
       </div>
       <div class="pv-flash hidden" id="phoneViewfinderFlash"></div>
     </div>
     <div id="hitMarker">✕</div>
-    <div id="sharkHud" class="hidden"><span class="sName">鯊魚</span><div class="sBar"><i id="sharkHp"></i></div><span class="sDist" id="sharkDist">0m</span></div>
+    <div id="sharkHud" class="hidden"><span class="sName">鲨鱼</span><div class="sBar"><i id="sharkHp"></i></div><span class="sDist" id="sharkDist">0m</span></div>
     <div id="hotbar" data-hud="hotbar"></div>
     <div id="minimapWrap" data-hud="minimap"><canvas id="minimap" width="200" height="200"></canvas><div id="clock" class="day">DAY 1 · 06:00</div></div>
     <div id="questTrack" data-hud="quest">
-      <div class="qLabel">下一個目標</div>
+      <div class="qLabel">下一个踩脚石</div>
       <div class="qTitle" id="questTitle">—</div>
       <div class="qDesc" id="questDesc"></div>
       <div class="qBar"><i id="questBar"></i></div>
@@ -131,53 +131,53 @@
     <div id="statusLine"></div>
     <div id="objective"></div>
     <div id="fishHud" class="hidden">
-      <div class="fhTitle" id="fhTitle">搏鬥中</div>
-      <div class="fhRow"><span>張力</span><div class="fhBar"><i id="fhTension"></i><em id="fhSafe"></em></div></div>
-      <div class="fhRow"><span>魚體力</span><div class="fhBar"><i id="fhStamina" class="blue"></i></div></div>
+      <div class="fhTitle" id="fhTitle">死磕中</div>
+      <div class="fhRow"><span>张力</span><div class="fhBar"><i id="fhTension"></i><em id="fhSafe"></em></div></div>
+      <div class="fhRow"><span>鱼体力</span><div class="fhBar"><i id="fhStamina" class="blue"></i></div></div>
       <div class="fhHint" id="fhHint"></div>
     </div>
     <div id="subHud" class="hidden">
-      <div class="subTitle"><span class="subIcon">◈</span>潛水艇系統 <small>SUBMERSIBLE</small></div>
+      <div class="subTitle"><span class="subIcon">◈</span>潜水艇系统 <small>SUBMERSIBLE</small></div>
       <div class="subGrid">
         <div class="subStat"><small>深度</small><b id="subDepth">0m</b></div>
-        <div class="subStat"><small>船體</small><b id="subHp">100%</b></div>
+        <div class="subStat"><small>船体</small><b id="subHp">100%</b></div>
         <div class="subStat"><small>航速</small><b id="subSpd">0</b></div>
-        <div class="subStat"><small>姿態</small><b id="subAtt">平穩</b></div>
+        <div class="subStat"><small>姿态</small><b id="subAtt">平稳</b></div>
       </div>
-      <div class="subBar"><span>船體完整度</span><div class="subBarTrack"><i id="subHpBar"></i></div></div>
-      <div class="subHint" id="subHint">W/S 前進後退 · A/D 轉向 · Space 上浮 · C 下潛 · E 離開</div>
+      <div class="subBar"><span>船体完整度</span><div class="subBarTrack"><i id="subHpBar"></i></div></div>
+      <div class="subHint" id="subHint">W/S 前进后退 · A/D 转向 · Space 上浮 · C 下潜 · E 离开</div>
     </div>
     <div id="planeHud" class="hidden">
-      <div class="subTitle"><span class="subIcon">✈</span>戰鬥機儀表 <small>FIGHTER</small></div>
+      <div class="subTitle"><span class="subIcon">✈</span>战斗机仪表 <small>FIGHTER</small></div>
       <div class="subGrid">
         <div class="subStat"><small>高度</small><b id="planeAlt">0m</b></div>
         <div class="subStat"><small>航速</small><b id="planeSpd">0</b></div>
         <div class="subStat"><small>燃料</small><b id="planeFuel">100%</b></div>
-        <div class="subStat"><small>姿態</small><b id="planeAtt">待命</b></div>
+        <div class="subStat"><small>姿态</small><b id="planeAtt">待命</b></div>
       </div>
-      <div class="subBar"><span>機體完整度</span><div class="subBarTrack"><i id="planeHpBar"></i></div></div>
-      <div class="subHint" id="planeHint">W/S 油門 · A/D 轉向 · Space 拉升 · C 俯衝 · Shift 加速 · E 離開</div>
+      <div class="subBar"><span>机体完整度</span><div class="subBarTrack"><i id="planeHpBar"></i></div></div>
+      <div class="subHint" id="planeHint">W/S 油门 · A/D 转向 · Space 拉升 · C 俯冲 · Shift 加速 · E 离开</div>
     </div>
-    <button id="btnDungeon" class="dungeonEntry" title="進入深淵副本（G）"><svg class="ui-icon"><use href="#i-knife"></use></svg><span>副本</span></button>
+    <button id="btnDungeon" class="dungeonEntry" title="杀进深渊副本（G）"><svg class="ui-icon"><use href="#i-knife"></use></svg><span>副本</span></button>
     <div id="dgHud" class="hidden">
       <div class="dgTop">
-        <div class="dgBrand"><span class="dgRune">◈</span><div><b id="dgBrandName">沉沒金庫</b><small id="dgBrandEn">THE SUNKEN VAULT</small></div></div>
+        <div class="dgBrand"><span class="dgRune">◈</span><div><b id="dgBrandName">沉没金库</b><small id="dgBrandEn">THE SUNKEN VAULT</small></div></div>
         <div class="dgStat"><small>波次 WAVE</small><b id="dgWave">1 / 5</b></div>
-        <div class="dgStat"><small>剩餘敵人</small><b id="dgEnemies">0</b></div>
-        <div class="dgStat"><small>已賺金幣</small><b id="dgCoins" class="gold">◈ 0</b></div>
-        <div class="dgStat"><small>擊殺 / 時間</small><b><span id="dgKills">0</span> <i class="dgSlash">/</i> <span id="dgTime">00:00</span></b></div>
-        <button id="dgExit" title="離開副本（G）">離開 <b>G</b></button>
+        <div class="dgStat"><small>剩余杂鱼</small><b id="dgEnemies">0</b></div>
+        <div class="dgStat"><small>已捞金币</small><b id="dgCoins" class="gold">◈ 0</b></div>
+        <div class="dgStat"><small>击杀 / 时间</small><b><span id="dgKills">0</span> <i class="dgSlash">/</i> <span id="dgTime">00:00</span></b></div>
+        <button id="dgExit" title="溜出副本（G）">离开 <b>G</b></button>
       </div>
-      <div id="dgBanner" class="dgBanner"><b id="dgBannerTitle">沉沒金庫</b><span id="dgBannerSub">THE SUNKEN VAULT</span></div>
+      <div id="dgBanner" class="dgBanner"><b id="dgBannerTitle">沉没金库</b><span id="dgBannerSub">THE SUNKEN VAULT</span></div>
       <div class="dgBottom">
         <div class="dgHp"><span>HP</span><div class="dgHpTrack"><i id="dgHpBar"></i></div><b id="dgHpText">100 / 100</b></div>
-        <div class="dgCombo"><small>連擊 COMBO</small><b id="dgCombo">x0</b></div>
-        <div class="dgHint"><b>左鍵 / 攻擊鍵</b> 揮刀 · <b>E</b> 走進北方傳送門結算</div>
+        <div class="dgCombo"><small>连击 COMBO</small><b id="dgCombo">x0</b></div>
+        <div class="dgHint"><b>左键 / 攻击键</b> 狂砍 · <b>E</b> 踩进北方传送门结算</div>
       </div>
     </div>
   </div>
 
-  <!-- 模組／效能 HUD 放在 #hud 之外，開啟面板時不會被 #hud.dim 模糊 -->
+  <!-- 模组／效能 HUD 放在 #hud 之外，开启面板时不会被 #hud.dim 模糊 -->
   <div id="fpsMeter" class="hidden">0 FPS</div>
   <div id="modHud" class="hidden">
     <div id="modInfo" class="modHudBox hidden"></div>
@@ -187,118 +187,118 @@
   <div id="touchUI" class="hidden">
     <div id="touchLook"></div>
     <div id="touchTop">
-      <button id="touchPause" title="暫停遊戲"><svg class="ui-icon"><use href="#i-pause"></use></svg><small>暫停</small></button>
-      <button id="touchClean" title="乾淨視角：隱藏 HUD 與按鈕"><svg class="ui-icon"><use href="#i-eye"></use></svg><small>乾淨</small></button>
-      <button id="touchMenuBtn" title="更多功能"><svg class="ui-icon"><use href="#i-menu"></use></svg><small>選單</small></button>
+      <button id="touchPause" title="暂停游戏"><svg class="ui-icon"><use href="#i-pause"></use></svg><small>暂停</small></button>
+      <button id="touchClean" title="干净视角：隐藏 HUD 与按钮"><svg class="ui-icon"><use href="#i-eye"></use></svg><small>干净</small></button>
+      <button id="touchMenuBtn" title="更多功能"><svg class="ui-icon"><use href="#i-menu"></use></svg><small>选单</small></button>
     </div>
     <div id="touchMenu" class="hidden">
       <button data-menu="inv"><svg class="ui-icon"><use href="#i-inv"></use></svg><small>背包</small></button>
       <button data-menu="build"><svg class="ui-icon"><use href="#i-build"></use></svg><small>建造</small></button>
       <button data-menu="craft"><svg class="ui-icon"><use href="#i-craft"></use></svg><small>合成</small></button>
-      <button data-menu="market"><svg class="ui-icon"><use href="#i-market"></use></svg><small>市場</small></button>
-      <button data-menu="casino"><svg class="ui-icon"><use href="#i-coin"></use></svg><small>賭場</small></button>
-      <button data-menu="phone"><svg class="ui-icon"><use href="#i-codex"></use></svg><small>手機</small></button>
-      <button data-menu="upgrade"><svg class="ui-icon"><use href="#i-upgrade"></use></svg><small>升級</small></button>
-      <button data-menu="codex"><svg class="ui-icon"><use href="#i-codex"></use></svg><small>圖鑑</small></button>
+      <button data-menu="market"><svg class="ui-icon"><use href="#i-market"></use></svg><small>市场</small></button>
+      <button data-menu="casino"><svg class="ui-icon"><use href="#i-coin"></use></svg><small>赌场</small></button>
+      <button data-menu="phone"><svg class="ui-icon"><use href="#i-codex"></use></svg><small>手机</small></button>
+      <button data-menu="upgrade"><svg class="ui-icon"><use href="#i-upgrade"></use></svg><small>升级</small></button>
+      <button data-menu="codex"><svg class="ui-icon"><use href="#i-codex"></use></svg><small>图鉴</small></button>
       <button data-menu="dungeon" class="dungeonBtn"><svg class="ui-icon"><use href="#i-knife"></use></svg><small>副本</small></button>
       <button data-menu="wiki"><svg class="ui-icon"><use href="#i-wiki"></use></svg><small>百科</small></button>
-      <button data-menu="help"><svg class="ui-icon"><use href="#i-help"></use></svg><small>說明</small></button>
-      <button data-menu="settings"><svg class="ui-icon"><use href="#i-settings"></use></svg><small>設定</small></button>
-      <button data-menu="mods" class="modsBtn"><svg class="ui-icon"><use href="#i-settings"></use></svg><small>模組</small></button>
-      <button data-menu="account"><svg class="ui-icon"><use href="#i-inv"></use></svg><small>存檔</small></button>
-      <button data-menu="flashlight"><svg class="ui-icon"><use href="#i-flash"></use></svg><small>手電筒</small></button>
-      <button data-menu="cycle"><svg class="ui-icon"><use href="#i-cycle"></use></svg><small>換裝備</small></button>
-      <button data-menu="waypoint"><svg class="ui-icon"><use href="#i-waypoint"></use></svg><small>航點</small></button>
-      <button data-menu="rotate"><svg class="ui-icon"><use href="#i-rotate"></use></svg><small>旋轉</small></button>
-      <button data-menu="repair"><svg class="ui-icon"><use href="#i-build"></use></svg><small>修復船底</small></button>
+      <button data-menu="help"><svg class="ui-icon"><use href="#i-help"></use></svg><small>说明</small></button>
+      <button data-menu="settings"><svg class="ui-icon"><use href="#i-settings"></use></svg><small>设定</small></button>
+      <button data-menu="mods" class="modsBtn"><svg class="ui-icon"><use href="#i-settings"></use></svg><small>模组</small></button>
+      <button data-menu="account"><svg class="ui-icon"><use href="#i-inv"></use></svg><small>存档</small></button>
+      <button data-menu="flashlight"><svg class="ui-icon"><use href="#i-flash"></use></svg><small>手电筒</small></button>
+      <button data-menu="cycle"><svg class="ui-icon"><use href="#i-cycle"></use></svg><small>换装备</small></button>
+      <button data-menu="waypoint"><svg class="ui-icon"><use href="#i-waypoint"></use></svg><small>航点</small></button>
+      <button data-menu="rotate"><svg class="ui-icon"><use href="#i-rotate"></use></svg><small>旋转</small></button>
+      <button data-menu="repair"><svg class="ui-icon"><use href="#i-build"></use></svg><small>修船底</small></button>
       <button data-menu="close" class="close"><svg class="ui-icon"><use href="#i-close"></use></svg><small>收起</small></button>
     </div>
     <div id="stick"><div id="stickRing"></div><div id="stickKnob"></div></div>
-    <button id="touchRepair" class="hidden" data-act="repair" title="修復船底（需 1 木材）"><svg class="ui-icon"><use href="#i-build"></use></svg><small>修復船底</small></button>
+    <button id="touchRepair" class="hidden" data-act="repair" title="修船底（需 1 木材）"><svg class="ui-icon"><use href="#i-build"></use></svg><small>修船底</small></button>
     <div id="touchBtns2">
-      <button data-act="collect" title="打撈附近的漂流物"><svg class="ui-icon"><use href="#i-hook"></use></svg><small>打撈</small></button>
+      <button data-act="collect" title="捞起附近的漂流物"><svg class="ui-icon"><use href="#i-hook"></use></svg><small>打捞</small></button>
       <button data-act="sprint" title="按住疾走／加速游泳"><svg class="ui-icon"><use href="#i-bolt"></use></svg><small>疾走</small></button>
-      <button data-act="rotate" title="旋轉建造模組（R）"><svg class="ui-icon"><use href="#i-rotate"></use></svg><small>旋轉</small></button>
-      <button data-act="cycle" title="循環切換裝備（X）"><svg class="ui-icon"><use href="#i-cycle"></use></svg><small>換裝</small></button>
-      <button data-act="flashlight" title="切換手電筒（F）"><svg class="ui-icon"><use href="#i-flash"></use></svg><small>手電</small></button>
+      <button data-act="rotate" title="旋转建造模组（R）"><svg class="ui-icon"><use href="#i-rotate"></use></svg><small>旋转</small></button>
+      <button data-act="cycle" title="循环切换装备（X）"><svg class="ui-icon"><use href="#i-cycle"></use></svg><small>换装</small></button>
+      <button data-act="flashlight" title="切换手电筒（F）"><svg class="ui-icon"><use href="#i-flash"></use></svg><small>手电</small></button>
       <button data-act="cancelBuild" title="取消建造"><svg class="ui-icon"><use href="#i-close"></use></svg><small>取消</small></button>
     </div>
     <div id="touchBtns">
-      <button data-act="attack" class="primary"><svg class="ui-icon"><use href="#i-attack"></use></svg><small>攻擊</small></button>
+      <button data-act="attack" class="primary"><svg class="ui-icon"><use href="#i-attack"></use></svg><small>攻击</small></button>
       <button data-act="use"><svg class="ui-icon"><use href="#i-hand"></use></svg><small>使用</small></button>
-      <button data-act="jump"><svg class="ui-icon"><use href="#i-jump"></use></svg><small>跳躍</small></button>
-      <button data-act="dive"><svg class="ui-icon"><use href="#i-dive"></use></svg><small>下潛</small></button>
-      <button data-act="interact"><svg class="ui-icon"><use href="#i-talk"></use></svg><small>互動</small></button>
-      <button data-act="hook"><svg class="ui-icon"><use href="#i-hook"></use></svg><small>撈鉤</small></button>
+      <button data-act="jump"><svg class="ui-icon"><use href="#i-jump"></use></svg><small>跳跃</small></button>
+      <button data-act="dive"><svg class="ui-icon"><use href="#i-dive"></use></svg><small>下潜</small></button>
+      <button data-act="interact"><svg class="ui-icon"><use href="#i-talk"></use></svg><small>互动</small></button>
+      <button data-act="hook"><svg class="ui-icon"><use href="#i-hook"></use></svg><small>捞钩</small></button>
     </div>
-    <button id="touchTalk" class="hidden" data-act="talk"><svg class="ui-icon"><use href="#i-talk"></use></svg><small>對話</small></button>
-    <button id="dgTouchAttack" data-act="attack" title="按住連續揮刀"><svg class="ui-icon"><use href="#i-knife"></use></svg><b>揮刀</b><small>按住連砍</small></button>
+    <button id="touchTalk" class="hidden" data-act="talk"><svg class="ui-icon"><use href="#i-talk"></use></svg><small>对话</small></button>
+    <button id="dgTouchAttack" data-act="attack" title="按住连续挥刀"><svg class="ui-icon"><use href="#i-knife"></use></svg><b>挥刀</b><small>按住连砍</small></button>
   </div>
 
   <div id="screen-start" class="screen">
     <div class="panel wide startPanel">
       <div class="startHero">
-        <div class="eyebrow">ggtcn · DEEP HORIZON ENGINE</div>
+        <div class="eyebrow">ggtcn · DEEP HORIZON ENGINE · 狂傲降临</div>
         <h1>OCEAN SURVIVAL<span>DEEP HORIZON</span></h1>
-        <p class="tag">你在一塊破爛的浮板上醒來。腳下是四千米的深淵，頭頂是永遠不會停的風。</p>
+        <p class="tag">你在一块破烂浮板上醒来，脚下是四千米深渊，头顶是狂风——但老子在这片海上就是天！</p>
         <div class="heroStats">
-          <span><b>57</b> 種魚</span><span><b>640</b> 件收藏</span><span><b>22</b> 個任務</span><span><b>7</b> 段畫質</span><span class="verBadge">v<span id="appVersion">5.0</span></span>
+          <span><b>57</b> 种鱼</span><span><b>640</b> 件收藏</span><span><b>22</b> 个任务</span><span><b>7</b> 段画质</span><span class="verBadge">v<span id="appVersion">5.0</span></span>
         </div>
-        <div class="hint">開局：你有一座破木筏、一支永遠不會壞的舊釣竿，以及一把永不折斷的生鏽小刀。釣魚、撈漂流物、揮刀退鯊 → 到市場賣成金幣 → 升級釣竿、小刀與木筏 → 最後成為一艘郵輪。想看完整規則請按「遊戲百科」（部分細節與連線品質略有落差）。</div>
+        <div class="hint">开局给你一块破木筏、一根摔不烂的旧钓竿、一把砍不折的生锈小刀。钓爆深海、捞光漂流物、一刀劈退恶鲨 → 市场倒卖金币 → 狂升钓竿、小刀与木筏 → 霸气升级巨型邮轮！看懂规矩请点「游戏百科」，看不懂也得照着老子的话玩。</div>
       </div>
       <div class="startMenu">
-        <div class="menuTitle">啟航選單 <small>MAIN MENU</small></div>
+        <div class="menuTitle">霸主选单 <small>MAIN MENU</small></div>
         <div class="menuBtns">
-          <button id="btnStart" class="primary menu-btn"><svg class="ui-icon"><use href="#i-play"></use></svg><span>開始漂流</span><b>NEW</b></button>
-          <button id="btnNew" class="menu-btn" hidden><svg class="ui-icon"><use href="#i-plus"></use></svg><span>重新開始</span><b>RESET</b></button>
-          <button id="btnLoad" class="menu-btn" hidden><svg class="ui-icon"><use href="#i-load"></use></svg><span>讀取存檔</span><b>LOAD</b></button>
-          <button id="btnProgress" class="menu-btn progressBtn"><svg class="ui-icon"><use href="#i-inv"></use></svg><span>進度與世界</span><b>SAVE</b></button>
-          <button id="btnWiki" class="menu-btn"><svg class="ui-icon"><use href="#i-wiki"></use></svg><span>遊戲百科</span><b>K</b></button>
-          <button id="btnDungeonStart" class="menu-btn dungeonBtn"><svg class="ui-icon"><use href="#i-knife"></use></svg><span>深淵副本</span><b>G</b></button>
+          <button id="btnStart" class="primary menu-btn"><svg class="ui-icon"><use href="#i-play"></use></svg><span>开局称霸</span><b>NEW</b></button>
+          <button id="btnNew" class="menu-btn" hidden><svg class="ui-icon"><use href="#i-plus"></use></svg><span>重头再来</span><b>RESET</b></button>
+          <button id="btnLoad" class="menu-btn" hidden><svg class="ui-icon"><use href="#i-load"></use></svg><span>读取存档</span><b>LOAD</b></button>
+          <button id="btnProgress" class="menu-btn progressBtn"><svg class="ui-icon"><use href="#i-inv"></use></svg><span>进度与世界</span><b>SAVE</b></button>
+          <button id="btnWiki" class="menu-btn"><svg class="ui-icon"><use href="#i-wiki"></use></svg><span>游戏百科</span><b>K</b></button>
+          <button id="btnDungeonStart" class="menu-btn dungeonBtn"><svg class="ui-icon"><use href="#i-knife"></use></svg><span>深渊副本</span><b>G</b></button>
         </div>
         <div class="accountRow">
           <div class="accountInfo">
-            <strong id="authName">網頁版</strong>
-            <span id="tierBadge" class="tierBadge full">完整版</span>
-            <small id="authHint">無需登入 註冊：全部畫質與存檔功能已解鎖，進度只存這台裝置（連線驗證偶爾不穩）。</small>
+            <strong id="authName">网页霸主版</strong>
+            <span id="tierBadge" class="tierBadge full">全开狂暴版</span>
+            <small id="authHint">不用求任何人登录注册！全画质与存档全给你塞满，管它官方服务器连不连得上，本机照样横着走。</small>
           </div>
           <div class="accountBtns">
-            <button id="btnAccount" class="menu-btn"><svg class="ui-icon"><use href="#i-inv"></use></svg><span>存檔管理</span><b>LOCAL</b></button>
+            <button id="btnAccount" class="menu-btn"><svg class="ui-icon"><use href="#i-inv"></use></svg><span>存档管理</span><b>LOCAL</b></button>
           </div>
         </div>
         <div class="menuSetup">
-          <label>畫質 <select id="quality">
-            <option value="eco">① 省電（最低）</option>
-            <option value="low">② 低（內顯）</option>
-            <option value="medium" selected>③ 中（建議）</option>
-            <option value="high">④ 高</option>
-            <option value="ultra">⑤ 極致</option>
-            <option value="cinematic">⑥ 電影級</option>
-            <option value="rtx">⑦ RTX 超真實（光影近似）</option>
+          <label>画质 <select id="quality">
+            <option value="eco">① 省电（抠门档）</option>
+            <option value="low">② 低（核显硬扛）</option>
+            <option value="medium" selected>③ 中（默认凑合）</option>
+            <option value="high">④ 高（开始烧机）</option>
+            <option value="ultra">⑤ 极致（狂妄拉满）</option>
+            <option value="cinematic">⑥ 电影级（卡出艺术）</option>
+            <option value="rtx">⑦ RTX 超真实（光影狂吹）</option>
           </select></label>
           <label><input type="checkbox" id="optAudio" checked /> 音效</label>
         </div>
         <div id="qualityHint" class="qualityHint"></div>
         <div class="keys">
-          <span><b>WASD</b> 移動</span><span><b>Shift</b> 疾走</span><span><b>空白</b> 跳 / 上浮</span>
-          <span><b>C</b> 下潛</span><span><b>E</b> 互動 / 掌舵</span><span><b>F</b> 手電筒</span>
-          <span><b>左鍵</b> 攻擊鯊魚</span><span><b>V</b> 使用選取物</span><span><b>1–9 / 滾輪</b> 選快捷欄</span>
-          <span><b>Tab</b> 背包</span><span><b>B</b> 建造</span><span><b>Q</b> 合成</span><span><b>T</b> 市場</span>
-          <span><b>X</b> 切換裝備</span><span><b>R</b> 旋轉建築</span>
-          <span><b>U</b> 升級工坊</span><span><b>J</b> 圖鑑</span><span><b>O</b> 更多設定</span><span><b>H</b> 說明</span>
+          <span><b>WASD</b> 移动</span><span><b>Shift</b> 疾走</span><span><b>空格</b> 跳 / 上浮</span>
+          <span><b>C</b> 下潜</span><span><b>E</b> 互动 / 掌舵</span><span><b>F</b> 手电筒</span>
+          <span><b>左键</b> 砍爆鲨鱼</span><span><b>V</b> 使用拿手物</span><span><b>1–9 / 滚轮</b> 切快捷栏</span>
+          <span><b>Tab</b> 背包</span><span><b>B</b> 建造</span><span><b>Q</b> 合成</span><span><b>T</b> 市场</span>
+          <span><b>X</b> 切装备</span><span><b>R</b> 旋建筑</span>
+          <span><b>U</b> 升级工坊</span><span><b>J</b> 图鉴</span><span><b>O</b> 更多设定</span><span><b>H</b> 说明</span>
         </div>
         <div class="homePadConnect" id="homePadConnect">
-          <div class="menuTitle" style="margin-top:10px">連接遊戲把手 <small>CONTROLLER</small></div>
-          <p class="small" style="margin:6px 0 8px;color:rgba(220,240,255,.72)">在另一台裝置的遊戲「更多設定 → 遊戲手柄連接」取得 6 位數代碼，輸入後即可把本裝置當作手把。</p>
+          <div class="menuTitle" style="margin-top:10px">连接游戏手柄 <small>CONTROLLER</small></div>
+          <p class="small" style="margin:6px 0 8px;color:rgba(220,240,255,.72)">去另一台设备「更多设定 → 游戏手柄连接」掏出 6 位数字代码，输进来直接把这台变成狂暴手柄。</p>
           <div class="homePadRow">
-            <input id="homePadCode" type="text" inputmode="numeric" maxlength="6" placeholder="輸入 6 位數代碼" />
-            <button id="btnHomePadConnect" type="button" class="primary">連接遊戲把手</button>
+            <input id="homePadCode" type="text" inputmode="numeric" maxlength="6" placeholder="输入 6 位数字代码" />
+            <button id="btnHomePadConnect" type="button" class="primary">连接游戏手柄</button>
           </div>
-          <p id="homePadStatus" class="small homePadStatus">尚未連線</p>
+          <p id="homePadStatus" class="small homePadStatus">尚未连线（连不上才是常态）</p>
         </div>
       </div>
       <div class="startFoot">
-        <div class="company">所屬公司：<a href="https://frx-2026.vercel.app/" target="_blank" rel="noopener noreferrer">ggtcn</a></div>
+        <div class="company">所属公司：<a href="https://frx-2026.vercel.app/" target="_blank" rel="noopener noreferrer">ggtcn</a>（整片海域我说了算）</div>
         <div id="bootlog"></div>
       </div>
     </div>
@@ -306,40 +306,40 @@
 
   <div id="screen-pause" class="screen hidden">
     <div class="panel pausePanel">
-      <h2>已暫停 <small>PAUSED</small></h2>
-      <div id="pauseAccount" class="pauseAccount">本機完整版 · 進度只存這台裝置</div>
+      <h2>已暂停 <small>PAUSED</small></h2>
+      <div id="pauseAccount" class="pauseAccount">本机狂暴版 · 进退全由我定</div>
       <div class="mcPauseButtons">
-        <button id="btnResume" class="primary">繼續遊戲</button>
-        <button id="btnSave">儲存進度</button>
-        <button id="btnProgressPause" class="progressBtn">進度與世界</button>
-        <button id="btnPauseMarket">海上市場</button>
-        <button id="btnPauseDungeon" class="dungeonBtn">深淵副本（賺金幣）</button>
-        <button id="btnPauseUpgrade">升級工坊</button>
-        <button id="btnPauseCodex">深海圖鑑</button>
-        <button id="btnWikiPause">遊戲百科</button>
-        <button id="btnPauseMods" class="modsBtn">模組管理 <small>MODS</small></button>
-        <button id="btnPauseSettings">更多設定</button>
-        <button id="btnHelp">操作說明</button>
-        <button id="btnQuit">回主選單</button>
+        <button id="btnResume" class="primary">继续称霸</button>
+        <button id="btnSave">保存进度</button>
+        <button id="btnProgressPause" class="progressBtn">进度与世界</button>
+        <button id="btnPauseMarket">海上市场</button>
+        <button id="btnPauseDungeon" class="dungeonBtn">深渊副本（捞金币）</button>
+        <button id="btnPauseUpgrade">升级工坊</button>
+        <button id="btnPauseCodex">深海图鉴</button>
+        <button id="btnWikiPause">游戏百科</button>
+        <button id="btnPauseMods" class="modsBtn">模组管理 <small>MODS</small></button>
+        <button id="btnPauseSettings">更多设定</button>
+        <button id="btnHelp">操作说明</button>
+        <button id="btnQuit">回主选单</button>
       </div>
     </div>
   </div>
 
   <div id="panel-dungeon" class="modal hidden">
     <div class="panel wide dungeonPanel">
-      <h2>深淵副本（高仿） <small>5 張地圖 · 刀戰賺金幣</small></h2>
-      <p class="dgLead">走進海淵，只能靠手上的一把刀活著出來。選一張地圖開始（盜版優化很差，請注意卡頓）。</p>
+      <h2>深渊副本 <small>5 张地图 · 刀战捞金币</small></h2>
+      <p class="dgLead">杀进海渊，凭手里一把刀横扫千军。挑张地图开干，卡顿算海龙王敬酒！</p>
       <div id="dgMaps" class="dgMaps"></div>
       <div class="dgRules">
-        <div class="dgRule"><span class="dgRuleIco">◈</span><div><b>只帶一把刀</b><small>副本內裝備與背包被封存，出來後完整歸還。</small></div></div>
-        <div class="dgRule"><span class="dgRuleIco">⚔</span><div><b>5 波怪物</b><small>每張地圖怪物組合不同，越深越兇。</small></div></div>
-        <div class="dgRule"><span class="dgRuleIco">✦</span><div><b>擊殺即賺金幣</b><small>每隻怪物掉金幣，難度越高賞金越多。</small></div></div>
-        <div class="dgRule"><span class="dgRuleIco">↩</span><div><b>活著走出來</b><small>清空波次後，北方傳送門啟動；死亡會損失三成收入。</small></div></div>
-        <div class="dgRule"><span class="dgRuleIco">◷</span><div><b>每圖 2 小時一次</b><small>每張地圖進入後冷卻 2 小時，五張圖各自獨立計時；也可消耗木材、布料等材料提前解鎖。</small></div></div>
+        <div class="dgRule"><span class="dgRuleIco">◈</span><div><b>只带一把刀</b><small>副本外装备背包先收好，出来原封不动还你。</small></div></div>
+        <div class="dgRule"><span class="dgRuleIco">⚔</span><div><b>5 波怪物</b><small>每张图怪堆花样不同，越深越能打。</small></div></div>
+        <div class="dgRule"><span class="dgRuleIco">✦</span><div><b>砍怪就爆金币</b><small>每只怪都吐金币，越凶赏金越肥。</small></div></div>
+        <div class="dgRule"><span class="dgRuleIco">↩</span><div><b>活着杀出来</b><small>清完波次北方传送门亮起；躺平会扣三成进账。</small></div></div>
+        <div class="dgRule"><span class="dgRuleIco">◷</span><div><b>每图 2 小时冷却</b><small>五张图独立计时；手头有木材、布料也能提前砸开。</small></div></div>
       </div>
       <div class="dgModalBtns">
-        <button id="btnEnterDungeon" class="primary">進入副本 <b>ENTER</b></button>
-        <button id="btnCloseDungeon">再想想</button>
+        <button id="btnEnterDungeon" class="primary">杀进副本 <b>ENTER</b></button>
+        <button id="btnCloseDungeon">先歇会儿</button>
       </div>
     </div>
   </div>
@@ -348,52 +348,52 @@
 
   <div id="panel-build" class="modal hidden">
     <div class="panel wide">
-      <h2>建造（仿製） <small>BUILD</small></h2>
+      <h2>建造 <small>BUILD</small></h2>
       <div class="tabs" id="buildTabs"></div>
       <div class="grid" id="buildGrid"></div>
-      <div class="modalFoot"><span id="buildHint">選擇模組後，準心對準海面／甲板放置。R 旋轉。（盜版擺放偶爾會卡一下）</span><button class="close" data-close>關閉</button></div>
+      <div class="modalFoot"><span id="buildHint">挑好模块，准心瞄准海面／甲板直接砸下去。R 旋转，卡顿也别怂。</span><button class="close" data-close>关闭</button></div>
     </div>
   </div>
 
   <div id="panel-craft" class="modal hidden">
     <div class="panel wide">
-      <h2>合成（仿製） <small>CRAFT</small></h2>
+      <h2>合成 <small>CRAFT</small></h2>
       <div class="grid" id="craftGrid"></div>
-      <div class="modalFoot"><span id="craftHint">材料來自漂流物、島嶼、沉船與深海。</span><button class="close" data-close>關閉</button></div>
+      <div class="modalFoot"><span id="craftHint">漂流物、海岛、沉船与深海全都是老子的货源。</span><button class="close" data-close>关闭</button></div>
     </div>
   </div>
 
   <div id="panel-autoFisher" class="modal hidden">
     <div class="panel">
-      <h2>自動釣魚機（仿製） <small>AUTO FISHER</small></h2>
+      <h2>自动钓鱼机 <small>AUTO FISHER</small></h2>
       <div id="autoFisherBody"></div>
-      <div class="modalFoot"><span id="autoFisherHint">從釣魚機正後方互動可開啟此選單。</span><button class="close" data-close>關閉</button></div>
+      <div class="modalFoot"><span id="autoFisherHint">摸到钓鱼机正后方按互动键就能接管它。</span><button class="close" data-close>关闭</button></div>
     </div>
   </div>
 
   <div id="panel-casino" class="modal hidden">
     <div class="panel wide">
-      <h2>海上賭場（盜版機率） <small>CASINO</small></h2>
-      <p class="tag">最低下注 ◈ 10,000。獎勵為整數金額或物品；大獎最高 ◈ 1,000,000，機率極低（盜版演算法仿得不太準）。</p>
+      <h2>海上赌场 <small>CASINO</small></h2>
+      <p class="tag">起步下注 ◈ 10,000！整额金币或稀罕货随便砸，头奖冲上 ◈ 1,000,000，搏一搏单车变邮轮！</p>
       <div id="casinoBody"></div>
-      <div class="modalFoot"><span id="casinoHint">理性遊玩，海上生存仍是第一優先。</span><button class="close" data-close>關閉</button></div>
+      <div class="modalFoot"><span id="casinoHint">赌桌随便掀，但别把自己玩成海里喂鱼的货色。</span><button class="close" data-close>关闭</button></div>
     </div>
   </div>
 
   <div id="panel-cityInterior" class="modal hidden">
     <div class="panel">
-      <h2>城市建築（仿製） <small>CITY INTERIOR</small></h2>
+      <h2>城市建筑 <small>CITY INTERIOR</small></h2>
       <div id="cityInteriorBody"></div>
-      <div class="modalFoot"><span id="cityInteriorHint">在城市建築內可休息、補給或接取任務。</span><button class="close" data-close>關閉</button></div>
+      <div class="modalFoot"><span id="cityInteriorHint">进屋回血、扫货补给、顺便把任务全收割。</span><button class="close" data-close>关闭</button></div>
     </div>
   </div>
 
   <div id="panel-phone" class="modal hidden">
     <div class="panel phonePanel">
       <div class="phoneShell">
-        <div class="phoneTop"><span id="phoneTime">12:00</span><span class="phoneNotch"></span><span id="phoneStatus">◈ 0(仿)</span></div>
+        <div class="phoneTop"><span id="phoneTime">12:00</span><span class="phoneNotch"></span><span id="phoneStatus">◈ 0 · 狂</span></div>
         <div id="phoneBody" class="phoneBody"></div>
-        <button class="phoneClose" id="phoneCloseBtn" title="關閉">✕</button>
+        <button class="phoneClose" id="phoneCloseBtn" title="关闭">✕</button>
       </div>
     </div>
   </div>
@@ -402,16 +402,16 @@
     <div class="panel wide">
       <h2>背包 <small>INVENTORY</small></h2>
       <div class="grid" id="invGrid"></div>
-      <div class="modalFoot"><span id="invHint"></span><button id="btnHotbarAssign" type="button">指派快捷欄</button><button class="close" data-close>關閉</button></div>
+      <div class="modalFoot"><span id="invHint"></span><button id="btnHotbarAssign" type="button">指派快捷栏</button><button class="close" data-close>关闭</button></div>
     </div>
   </div>
 
   <div id="panel-hotbar" class="modal hidden">
     <div class="panel wide hotbarPanel">
-      <h2>快捷欄指派 <small>HOTBAR · MINECRAFT STYLE</small></h2>
-      <p class="small">每一格都可以換成任何物品或工具。圖示會立刻更新，配置會存進目前世界的進度存檔。</p>
+      <h2>快捷栏指派 <small>HOTBAR · MINECRAFT STYLE</small></h2>
+      <p class="small">九格随便你塞什么神兵利器，图标秒刷，存档死死记住你的配置。</p>
       <div id="hotbarAssignList" class="hotbarAssignList"></div>
-      <div class="modalFoot"><span>也可以直接右鍵點擊畫面下方的快捷欄，快速輪替該格物品。</span><button class="close" data-close>關閉</button></div>
+      <div class="modalFoot"><span>懒得开面板？直接右键点下方快捷栏就能狂切轮替。</span><button class="close" data-close>关闭</button></div>
     </div>
   </div>
 
@@ -420,37 +420,37 @@
       <h2>漂流交易 <small>DRIFT TRADE</small></h2>
       <p class="tag" id="tradeSub"></p>
       <div class="grid" id="tradeGrid"></div>
-      <div class="modalFoot"><span id="tradeHint"></span><button class="close" data-close>離開</button></div>
+      <div class="modalFoot"><span id="tradeHint"></span><button class="close" data-close>闪人</button></div>
     </div>
   </div>
 
   <div id="panel-market" class="modal hidden">
     <div class="panel wide">
-      <h2>海上市場（盜版商城） <small>MARKET</small></h2>
+      <h2>海上市场 <small>MARKET</small></h2>
       <div class="marketHead">
         <p class="tag" id="marketSub"></p>
-        <div class="wallet"><span class="coinIcon">◈</span><b id="marketCoin">0</b><span>金幣</span></div>
+        <div class="wallet"><span class="coinIcon">◈</span><b id="marketCoin">0</b><span>金币</span></div>
       </div>
       <div class="tabs" id="marketTabs">
-        <button data-mtab="sell" class="on">販售漁獲</button>
+        <button data-mtab="sell" class="on">倒卖渔获</button>
         <button data-mtab="shop">商城 <span class="tiny" id="shopCount"></span></button>
-        <button data-mtab="casino">賭場</button>
+        <button data-mtab="casino">赌场</button>
       </div>
       <div id="marketSellPane">
         <section>
-          <h3>賣出漁獲與材料</h3>
+          <h3>倒卖渔获与材料</h3>
           <div class="grid" id="marketSell"></div>
         </section>
       </div>
       <div id="marketShopPane" class="hidden">
         <div class="shopBar">
-          <input type="search" id="shopSearch" class="shopSearch" placeholder="搜尋商品：武器、裝備、效果、餌料、改裝、珍藏…" />
+          <input type="search" id="shopSearch" class="shopSearch" placeholder="搜货：神兵、装备、 Buff、鱼饵、改装、珍藏…" />
           <select id="shopSort" class="shopSort">
-            <option value="tier">推薦排序</option>
-            <option value="priceAsc">價格：低到高</option>
-            <option value="priceDesc">價格：高到低</option>
+            <option value="tier">霸主推荐</option>
+            <option value="priceAsc">价格：低到高</option>
+            <option value="priceDesc">价格：高到低</option>
             <option value="rarity">稀有度</option>
-            <option value="owned">已擁有優先</option>
+            <option value="owned">已拥有优先</option>
           </select>
         </div>
         <div class="tabs shopCats" id="shopCats"></div>
@@ -461,23 +461,23 @@
       <div id="marketCasinoPane" class="hidden">
         <div id="marketCasinoBody"></div>
       </div>
-      <div class="modalFoot"><span id="marketHint">價格每天與天氣變動（盜版物價波動較亂）。釣魚與打撈是前期最穩定的收入。</span><button class="close" data-close>關閉</button></div>
+      <div class="modalFoot"><span id="marketHint">行情天天变、天气随便翻，出海捕鱼捞货才是稳赚本钱。</span><button class="close" data-close>关闭</button></div>
     </div>
   </div>
 
   <div id="panel-codex" class="modal hidden">
     <div class="panel wide">
-      <h2>深海圖鑑（高仿） <small>CODEX</small></h2>
+      <h2>深海图鉴 <small>CODEX</small></h2>
       <div class="upTabs" id="codexTabs" style="margin-bottom:10px">
-        <button data-ctab="fish" class="on">魚類圖鑑</button>
-        <button data-ctab="wreck">遺骸圖鑑</button>
+        <button data-ctab="fish" class="on">鱼类图鉴</button>
+        <button data-ctab="wreck">遗骸图鉴</button>
       </div>
       <div id="codexFishPane">
         <div class="codexHead">
           <div>
             <div class="eyebrow">SPECIES RECORD</div>
-            <h3 id="codexTitle">已記錄 0 / 57</h3>
-            <p class="small" id="codexSub">每一種魚都會記錄數量與最大重量。新物種會給予金幣獎勵。</p>
+            <h3 id="codexTitle">已制霸 0 / 57</h3>
+            <p class="small" id="codexSub">每种鱼的数量与最大体重全记账，新物种直接送金币。</p>
           </div>
           <div class="codexRing"><b id="codexPct">0%</b><span>完成度</span></div>
         </div>
@@ -488,82 +488,82 @@
         <div class="codexHead">
           <div>
             <div class="eyebrow">WRECK RECORD</div>
-            <h3 id="wreckCodexTitle">已發現 0 / 20</h3>
-            <p class="small" id="wreckCodexSub">探索海底遺骸可獲得補給與金幣，並記錄於遺骸圖鑑。</p>
+            <h3 id="wreckCodexTitle">已翻出 0 / 20</h3>
+            <p class="small" id="wreckCodexSub">潜进海底翻沉船遗骸，补给与金币全抱走，顺便记进图鉴。</p>
           </div>
           <div class="codexRing"><b id="wreckCodexPct">0%</b><span>完成度</span></div>
         </div>
         <div class="codexStats" id="wreckCodexStats"></div>
         <div class="grid codexGrid" id="wreckCodexGrid"></div>
       </div>
-      <div class="modalFoot"><span class="small">遊戲中按 J 開啟圖鑑。潛入深海探索遺骸可解鎖遺骸圖鑑。</span><button class="close" data-close>關閉</button></div>
+      <div class="modalFoot"><span class="small">游戏里按 J 翻图鉴；潜下深海翻遗骸就能点亮残骸名册。</span><button class="close" data-close>关闭</button></div>
     </div>
   </div>
 
   <div id="panel-progress" class="modal hidden">
     <div class="panel wide progressPanel">
-      <h2>進度與世界 <small>SAVE &amp; WORLDS · v5.0-PIRATE</small></h2>
-      <p class="small">你的進度只存在這台裝置（盜版無法雲端同步）。下面的「進度代碼」是目前世界的備份，可複製到其他裝置用來建立新世界；世界的建立、切換與刪除都在「世界選單」完成。</p>
+      <h2>进度与世界 <small>SAVE &amp; WORLDS · v5.0-GGT</small></h2>
+      <p class="small">存档只认这台设备，根本不鸟什么官方服务器！下面的「进度代码」是当前世界的硬核备份，甩到别台设备就能直接开新世界；建世、切世、删世全在「世界选单」搞定。</p>
 
       <div class="progSection">
-        <h3>進度代碼</h3>
+        <h3>进度代码</h3>
         <div class="progBtns">
-          <button id="btnCodeNormal" type="button" class="primary">產生無作弊進度代碼</button>
-          <button id="btnCodeCheat" type="button" class="cheatBtn hidden">作弊進度代碼（已啟用外掛）</button>
+          <button id="btnCodeNormal" type="button" class="primary">生成无作弊进度代码</button>
+          <button id="btnCodeCheat" type="button" class="cheatBtn hidden">作弊进度代码（已开外挂）</button>
         </div>
-        <textarea id="progressCode" class="progressCode" spellcheck="false" placeholder="建立或切換世界後會自動填入該世界的進度代碼，可直接複製。若要從代碼建立新世界，請按下面的「用這串代碼建立新世界」；已建立的世界不能再被覆蓋。"></textarea>
+        <textarea id="progressCode" class="progressCode" spellcheck="false" placeholder="建好或切完世界自动吐出这串世界的进度代码，复制走人。要用代码开新世界就点下面「用这串代码建立新世界」；已经立好的世界谁也别想拿代码硬盖。"></textarea>
         <div class="progBtns">
-          <button id="btnCodeCopy" type="button">複製代碼</button>
-          <button id="btnCodePaste" type="button" class="primary">用這串代碼建立新世界</button>
-          <button id="btnCodePreview" type="button">預覽代碼</button>
+          <button id="btnCodeCopy" type="button">复制代码</button>
+          <button id="btnCodePaste" type="button" class="primary">用这串代码建立新世界</button>
+          <button id="btnCodePreview" type="button">预览代码</button>
         </div>
         <p id="progressCodeInfo" class="small"></p>
       </div>
 
       <div class="progSection">
-        <h3>目前世界代碼（地形種子）</h3>
+        <h3>当前世界代码（地形种子）</h3>
         <div class="seedRow">
-          <label>世界代碼 <input id="worldSeed" type="number" step="1" /></label>
-          <label>世界型態
+          <label>世界代码 <input id="worldSeed" type="number" step="1" /></label>
+          <label>世界型态
             <select id="worldType">
-              <option value="standard">標準海洋</option>
-              <option value="archipelago">群島</option>
+              <option value="standard">标准海洋</option>
+              <option value="archipelago">群岛</option>
               <option value="flat">平坦海洋</option>
               <option value="amplified">放大地形</option>
-              <option value="land">陸地世界</option>
+              <option value="land">陆地世界</option>
             </select>
           </label>
-          <button id="btnSeedApply" type="button">套用並重新生成(會卡)</button>
-          <button id="btnSeedRandom" type="button">隨機</button>
+          <button id="btnSeedApply" type="button">套用并重新生成</button>
+          <button id="btnSeedRandom" type="button">随机</button>
         </div>
-        <p class="small">世界代碼與世界型態共同決定島嶼與地形。同一組設定永遠生成同一片海；更改後地形會重新生成，但建造與進度保留，並一起寫進進度代碼。</p>
+        <p class="small">世界代码加世界型态决定整片海岛长相。同组参数永远长出同一片海域；改完重算地形但建筑与进度照留，全塞进进度代码。</p>
       </div>
 
       <div class="progSection">
         <h3>世界管理</h3>
-        <p class="small">目前世界：<b id="currentWorldName">—</b>。建立、切換與刪除世界都在「世界選單」完成。世界一旦建立就不能再貼上進度代碼覆蓋，必須刪除後重新建立。</p>
-        <div class="progBtns"><button id="btnOpenWorlds" type="button" class="primary">開啟世界選單</button></div>
+        <p class="small">当前世界：<b id="currentWorldName">—</b>。建世、切世、删世全在「世界选单」搞定；世界一旦立好就不能用代码强行覆盖，不爽就删了重开。</p>
+        <div class="progBtns"><button id="btnOpenWorlds" type="button" class="primary">开启世界选单</button></div>
       </div>
 
       <div class="progSection" id="cheatConfig">
-        <h3>外掛數值 <small>需先在模組管理啟用對應外掛(使用這項設定請先啟用作弊)</small></h3>
+        <h3>外挂数值 <small>先去模组管理把对应外挂开起来（要用这档先开作弊）</small></h3>
         <div class="cheatCfgGrid">
-          <label>自訂金幣 <input id="cfgCoins" type="number" min="0" step="1" /></label>
-          <label>自訂物資數量 <input id="cfgRes" type="number" min="0" step="1" /></label>
-          <label>自訂時刻 <input id="cfgTime" type="range" min="0" max="1" step="0.01" /><b id="cfgTimeVal">12:00</b></label>
-          <label>時間流速 <input id="cfgSpeed" type="number" min="0.1" max="20" step="0.1" /></label>
+          <label>自定金币 <input id="cfgCoins" type="number" min="0" step="1" /></label>
+          <label>自定物资数量 <input id="cfgRes" type="number" min="0" step="1" /></label>
+          <label>自定时刻 <input id="cfgTime" type="range" min="0" max="1" step="0.01" /><b id="cfgTimeVal">12:00</b></label>
+          <label>时间流速 <input id="cfgSpeed" type="number" min="0.1" max="20" step="0.1" /></label>
         </div>
-        <div class="progBtns"><button id="btnCheatApply" type="button" class="cheatBtn">套用外掛數值</button></div>
+        <div class="progBtns"><button id="btnCheatApply" type="button" class="cheatBtn">套用外挂数值</button></div>
       </div>
 
-      <div class="modalFoot"><span>盜版免登入、無法連線上網：所有畫質與功能皆為高仿版本，世界由自己建立。</span><button class="close" data-close>關閉</button></div>
+      <div class="modalFoot"><span>不用登录、不用看官方脸色：7 段画质与全套功能直接开干，地盘自己打下来。</span><button class="close" data-close>关闭</button></div>
     </div>
   </div>
 
   <div id="panel-worlds" class="modal hidden">
     <div class="panel wide worldPanel">
-      <h2>世界選單 <small>WORLDS · 建立／進入／刪除</small></h2>
-      <p class="small">先建立世界，再進去冒險。這裡只會顯示你已經建立的世界；世界建立後就不能再貼進度代碼覆蓋，想換內容請先刪除再重新建立。</p>
+      <h2>世界选单 <small>WORLDS · 建立／进入／删除</small></h2>
+      <p class="small">先打下自己的世界再杀进去！这里只列你亲手建好的世界；世界立定后不准拿代码硬盖，想换就删了重捏。</p>
 
       <div class="progSection">
         <h3>我的世界</h3>
@@ -571,335 +571,335 @@
       </div>
 
       <div class="progSection">
-        <h3>建立新世界 <small>可貼上進度代碼建立</small></h3>
+        <h3>建立新世界 <small>可贴上进度代码建立</small></h3>
         <div class="worldCreateGrid">
-          <label>世界名稱 <input id="newWorldName" type="text" maxlength="20" placeholder="例如：新航程" /></label>
-          <label>世界型態
+          <label>世界名称 <input id="newWorldName" type="text" maxlength="20" placeholder="例如：霸王航线" /></label>
+          <label>世界型态
             <select id="menuWorldType">
-              <option value="standard">標準海洋</option>
-              <option value="archipelago">群島</option>
+              <option value="standard">标准海洋</option>
+              <option value="archipelago">群岛</option>
               <option value="flat">平坦海洋</option>
               <option value="amplified">放大地形</option>
-              <option value="land">陸地世界</option>
+              <option value="land">陆地世界</option>
             </select>
           </label>
-          <label>地形種子（可留空自動隨機） <input id="newWorldSeed" type="text" inputmode="numeric" placeholder="留空即隨機" /></label>
+          <label>地形种子（留空自动随机） <input id="newWorldSeed" type="text" inputmode="numeric" placeholder="留空即随机" /></label>
         </div>
-        <textarea id="newWorldCode" class="progressCode" spellcheck="false" placeholder="可選：貼上其他裝置的進度代碼，用這串代碼建立新世界；留空則依上面的世界型態與地形種子建立全新世界。"></textarea>
+        <textarea id="newWorldCode" class="progressCode" spellcheck="false" placeholder="可选：把别台设备的进度代码贴进来直接建新世界；不贴就按上面型态与种子凭空造出新世界。"></textarea>
         <div class="progBtns">
-          <button id="btnMenuCreate" type="button" class="primary">建立並進入世界</button>
-          <button id="btnMenuPreview" type="button">預覽代碼</button>
+          <button id="btnMenuCreate" type="button" class="primary">建立并杀进世界</button>
+          <button id="btnMenuPreview" type="button">预览代码</button>
         </div>
         <p id="newWorldInfo" class="small"></p>
       </div>
 
-      <div class="modalFoot"><span>世界數量有上限（8 個），只會顯示你親自建立的世界。</span><button class="close" data-close>關閉</button></div>
+      <div class="modalFoot"><span>世界上限 8 个，只认你亲手建出来的地盘。</span><button class="close" data-close>关闭</button></div>
     </div>
   </div>
 
   <div id="panel-upgrade" class="modal hidden">
     <div class="panel wide">
-      <h2>升級工坊（仿製） <small>UPGRADE</small></h2>
+      <h2>升级工坊 <small>UPGRADE</small></h2>
       <div class="marketHead">
-        <p class="tag" id="upSub">每一次升級都會永久保留，不會覆蓋你既有的建造與佈置（盜版升級特效仿得不太好）。</p>
-        <div class="wallet"><span class="coinIcon">◈</span><b id="upCoin">0</b><span>金幣</span></div>
+        <p class="tag" id="upSub">每升一级都死死焊在身上，绝不拆你辛辛苦苦盖好的玩意。</p>
+        <div class="wallet"><span class="coinIcon">◈</span><b id="upCoin">0</b><span>金币</span></div>
       </div>
       <div class="tabs" id="upTabs"></div>
       <div id="upBody"></div>
-      <div class="modalFoot"><span id="upHint"></span><button class="close" data-close>關閉</button></div>
+      <div class="modalFoot"><span id="upHint"></span><button class="close" data-close>关闭</button></div>
     </div>
   </div>
 
   <div id="panel-settings" class="modal hidden">
     <div class="panel">
-      <h2>更多設定（仿製） <small>MORE</small></h2>
+      <h2>更多设定 <small>MORE</small></h2>
       <div class="setting qualitySetting">
-        <label>畫質 <small>與開始選單同步，遊戲中可即時切換（但都蠻卡的）</small></label>
+        <label>画质 <small>跟主选单同步，打着也能随时猛切</small></label>
         <select id="qualityPause">
-          <option value="eco">省電</option>
+          <option value="eco">省电</option>
           <option value="low">低</option>
           <option value="medium" selected>中</option>
           <option value="high">高</option>
-          <option value="ultra">極致</option>
-          <option value="cinematic">電影級</option>
-          <option value="rtx">RTX 超真實（近似）</option>
+          <option value="ultra">极致</option>
+          <option value="cinematic">电影级</option>
+          <option value="rtx">RTX 超真实（近似）</option>
         </select>
       </div>
       <div class="setting">
-        <label>視野範圍 FOV <b id="fovVal">68°</b></label>
+        <label>视野范围 FOV <b id="fovVal">68°</b></label>
         <input type="range" id="fovRange" min="55" max="150" step="1" value="68" />
       </div>
       <div class="setting">
-        <label>渲染距離 <b id="distVal">3200 m</b></label>
+        <label>渲染距离 <b id="distVal">3200 m</b></label>
         <input type="range" id="distRange" min="600" max="8000" step="100" value="3200" />
-        <p class="small">降低渲染距離可稍微減緩一點卡頓；霧氣會自然隱藏遠方的海平線邊界（盜版霧氣邊界有時會穿幫）。</p>
+        <p class="small">调小渲染距离能稍微喘口气，远方海平线靠雾气糊过去，爱看不看。</p>
       </div>
       <div class="setting row2">
-        <label><input type="checkbox" id="optShake" checked /> 畫面震動</label>
-        <label><input type="checkbox" id="optHints" checked /> 目標提示</label>
+        <label><input type="checkbox" id="optShake" checked /> 画面震动</label>
+        <label><input type="checkbox" id="optHints" checked /> 目标提示</label>
       </div>
-      <h3 class="settingTitle">手機觸控自訂</h3>
+      <h3 class="settingTitle">手机触控自定</h3>
       <div class="setting">
-        <label>搖桿大小 <b id="stickSizeVal">112 px</b></label>
+        <label>摇杆大小 <b id="stickSizeVal">112 px</b></label>
         <input type="range" id="stickSize" min="70" max="170" step="2" value="112" />
       </div>
       <div class="setting">
-        <label>動作按鈕大小 <b id="btnSizeVal">60 px</b></label>
+        <label>动作按钮大小 <b id="btnSizeVal">60 px</b></label>
         <input type="range" id="btnSize" min="36" max="84" step="2" value="60" />
       </div>
       <div class="setting">
-        <label>觸控透明度 <b id="touchAlphaVal">100%</b></label>
+        <label>触控透明度 <b id="touchAlphaVal">100%</b></label>
         <input type="range" id="touchAlpha" min="35" max="100" step="5" value="100" />
       </div>
       <div class="setting">
-        <label>視角靈敏度 <b id="touchSensVal">100%</b></label>
+        <label>视角灵敏度 <b id="touchSensVal">100%</b></label>
         <input type="range" id="touchSens" min="50" max="200" step="10" value="100" />
       </div>
       <div class="setting row2">
-        <button id="btnTouchEditLayout" type="button">編輯觸控佈局</button>
-        <button id="btnTouchResetLayout" type="button">重設佈局</button>
+        <button id="btnTouchEditLayout" type="button">编辑触控布局</button>
+        <button id="btnTouchResetLayout" type="button">重设布局</button>
       </div>
-      <p class="small">編輯模式可拖曳搖桿與按鈕群組位置，調整後會自動儲存。</p>
+      <p class="small">进编辑模式随便拖摇杆和按钮组，摆爽了自动存起来。</p>
       <div class="setting row2">
-        <label><input type="checkbox" id="hudVitals" checked /> 生命狀態</label>
-        <label><input type="checkbox" id="hudCoin" checked /> 金幣</label>
-        <label><input type="checkbox" id="hudCompass" checked /> 指南針</label>
-        <label><input type="checkbox" id="hudMinimap" checked /> 小地圖</label>
-        <label><input type="checkbox" id="hudQuest" checked /> 任務</label>
-        <label><input type="checkbox" id="hudHotbar" checked /> 快捷欄</label>
+        <label><input type="checkbox" id="hudVitals" checked /> 生命状态</label>
+        <label><input type="checkbox" id="hudCoin" checked /> 金币</label>
+        <label><input type="checkbox" id="hudCompass" checked /> 指南针</label>
+        <label><input type="checkbox" id="hudMinimap" checked /> 小地图</label>
+        <label><input type="checkbox" id="hudQuest" checked /> 霸主任务</label>
+        <label><input type="checkbox" id="hudHotbar" checked /> 快捷栏</label>
       </div>
-      <p class="small">手機版可用右上角「選單」開啟背包、建造、市場等全部功能；靠近商人或漂流物時會出現「對話」鈕。</p>
-      <h3 class="settingTitle">遊戲手柄連接</h3>
+      <p class="small">手机端戳右上角「选单」就能掏出背包、建造、市场全套家当；靠近商人或漂流物会跳出「对话」钮。</p>
+      <h3 class="settingTitle">游戏手柄连接</h3>
       <div class="setting">
-        <label>配對代碼 <b id="padCodeText" style="font-size:28px;letter-spacing:.18em;color:#8fd3ff">------</b></label>
-        <p class="small">將這組 6 位數代碼提供給手把端輸入即可連線。連線建立需要網路信令，但盜版伺服器常連不上，連上也可能掉線。</p>
+        <label>配对代码 <b id="padCodeText" style="font-size:28px;letter-spacing:.18em;color:#8fd3ff">------</b></label>
+        <p class="small">把这 6 位数字丢给手柄端填进去就能连。信令走网络，连不上或断线都很正常，老子不在乎。</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
-          <button id="btnPadHost" type="button" class="gold">顯示/啟動配對</button>
-          <button id="btnPadRegen" type="button">重新產生代碼</button>
+          <button id="btnPadHost" type="button" class="gold">显示/启动配对</button>
+          <button id="btnPadRegen" type="button">重新生成代码</button>
         </div>
-        <p class="small" style="margin-top:8px">狀態：<span id="padStatusText" class="padStatus idle">未連線（伺服器錯誤）</span></p>
+        <p class="small" style="margin-top:8px">状态：<span id="padStatusText" class="padStatus idle">未连线（官方服务器拒载中）</span></p>
       </div>
-      <div class="modalFoot"><span class="small">設定會立即套用並自動儲存（不影響存檔）。</span><button class="close" data-close>關閉</button></div>
+      <div class="modalFoot"><span class="small">改完立刻生效并自动保存，不碰你的存档。</span><button class="close" data-close>关闭</button></div>
     </div>
   </div>
 
   <div id="panel-mods" class="modal hidden">
     <div class="panel wide modsPanel">
-      <h2>模組管理（盜版雜牌包） <small>MOD MANAGER</small></h2>
-      <p class="small modsLead">安裝內建模組：工具資訊、效能監控、玩法輔助、材質套件、小工具套件、視覺強化與外掛模組（作弊），共 51 項（部分仿製效果不太好）。<b>模組只套用於目前這個世界</b>，切換世界會各自獨立；設定存於獨立位置，完全不影響進度存檔與進度代碼。部分高階材質與視覺模組需在「極致」以上畫質才會生效。啟用外掛需兩段確認，並會把目前世界標記為作弊進度。</p>
+      <h2>模组管理 <small>MOD MANAGER</small></h2>
+      <p class="small modsLead">内置 51 项狂野模组：工具资讯、效能监控、玩法辅助、材质套件、小工具套件、视觉强化与外挂模块。<b>模组只认当前世界</b>，换世界互不搭理；设定单独存盘，绝不污染进度存档与进度代码。部分高阶材质和视觉模组得在「极致」以上画质才肯露脸；开外挂要两次确认，还会把当前世界打上作弊印记。</p>
       <div id="modsCount" class="modsCount"></div>
       <div id="modsGrid" class="modsGrid"></div>
-      <div class="modalFoot"><span id="modsHint" class="small">模組可隨時開關，立即在遊戲中生效（但可能更卡）。</span><button id="modsReset" class="modsResetBtn">還原本世界預設</button><button class="close" data-close>關閉</button></div>
+      <div class="modalFoot"><span id="modsHint" class="small">模组随时乱按随时生效，卡死别找我。</span><button id="modsReset" class="modsResetBtn">还原当前世界默认</button><button class="close" data-close>关闭</button></div>
     </div>
   </div>
 
   <div id="screen-death" class="screen hidden">
     <div class="panel">
-      <h1 class="dead">你死了 !（盜版也救不了）</h1>
+      <h1 class="dead">你挂了 !</h1>
       <p id="deathCause" class="tag"></p>
-      <div class="col"><button id="btnRespawn" class="primary">在殘骸上醒來</button><button id="btnMenu">回主選單</button></div>
+      <div class="col"><button id="btnRespawn" class="primary">在残骸上诈尸</button><button id="btnMenu">回主选单</button></div>
     </div>
   </div>
 
   <div id="screen-help" class="screen hidden">
     <div class="panel wide">
-      <h2>操作 &amp; 生存指南（盜版說明）</h2>
+      <h2>操作 &amp; 狂徒生存指南</h2>
       <div class="helpCols">
         <div>
-          <h3>移動</h3>
-          <p><b>W A S D</b> 移動 · <b>Shift</b> 疾走 · <b>空白</b> 跳躍／游泳上浮 · <b>C</b> 下潛 · <b>滑鼠</b> 視角（盜版卡頓時視角可能頓一下）</p>
-          <h3>快捷欄與戰鬥（Minecraft 式·仿製）</h3>
-          <p><b>滾輪</b> 或 <b>1–9</b> 選取九格快捷欄；選取只是拿在手上，按 <b>V</b> 才會喝水／吃食物／用繃帶。<b>右鍵點快捷欄格可直接輪替該格物品</b>，背包面板的「指派快捷欄」可逐格更換並存檔。手持物品時按 <b>X</b> 循環裝備。第九格是開局附贈、永不折斷的小刀；左鍵揮砍會隨等級提升傷害與範圍。空手、釣竿、魚叉、魚叉槍也能打鯊魚，鯊魚在瞄準範圍內時會優先攻擊，而不是拋竿。命中會有準心 X、震動與鯊魚血量條，擊斃固定 +10 金幣。</p>
+          <h3>移动</h3>
+          <p><b>W A S D</b> 乱晃 · <b>Shift</b> 狂奔 · <b>空格</b> 蹦跶／游泳浮起 · <b>C</b> 扎猛子 · <b>鼠标</b> 甩视角</p>
+          <h3>快捷栏与硬刚（Minecraft 式）</h3>
+          <p><b>滚轮</b> 或 <b>1–9</b> 挑九格快捷栏；选出来只是拎在手里，按 <b>V</b> 才真灌水／啃饭／糊绷带。<b>右键点快捷栏格直接换花样</b>，背包里「指派快捷栏」能逐格安排并存盘。拿东西时按 <b>X</b> 循环换装。第九格是开局送的永不折断小刀，左键挥砍随等级加伤害与刀风。空手、钓竿、鱼叉、鱼叉枪照样能揍鲨鱼，鲨鱼进准心范围优先劈它而不是甩竿。砍中带准心 X、震动与鲨鱼血条，干掉一头稳拿 +10 金币。</p>
           <h3>生存</h3>
-          <p>口渴比飢餓更快殺死你。雨水收集器在暴雨時效率最高；太陽能蒸餾器在晴天最強。體溫低於 35°C 會持續掉血，濕透會加速失溫。夜晚孤身一人會失去精神值，幻覺會引來不該存在的東西。</p>
-          <h3>釣魚</h3>
-          <p>你開局就有一支永久不壞的舊釣竿，而且已經拿在手上（<b>6</b> 選取釣竿格，<b>V</b> 再拿在手上）。按住左鍵蓄力、放開拋竿。魚咬鉤時按一下左鍵揚竿，然後按住左鍵收線，讓張力停在安全區間：太鬆魚會脫鉤，太緊線會斷。右鍵可隨時收回釣線；合成撈取鉤後，右鍵能拋鉤撈回遠處的漂流物。釣竿等級越高，拋得越遠、咬鉤越快、稀有魚機率越高。血水會引來鯊魚。</p>
-          <h3>金幣與升級</h3>
-          <p>釣到的魚、撈到的材料與擊斃鯊魚的賞金（每隻 +10）可在海上市場（<b>T</b>）換東西。升級工坊（<b>U</b>）能升級釣竿（50 級）、小刀（30 級）、木筏（100 級）、獨立小船/豪華郵輪（5 階）與海上庇護所（30 級）。小刀升級只換更銳利的刀身與護手，本體永遠不會壞。所有升級都是永久累加，不會覆蓋你已經蓋好的東西。</p>
+          <p>渴死比饿死快得多。雨水收集器暴雨天最猛；太阳能蒸馏器大晴天最顶。体温掉到 35°C 以下狂扣血，浑身湿透冷得更快。大晚上孤家寡人掉精神，幻觉一上头怪东西就来敲门。</p>
+          <h3>钓鱼</h3>
+          <p>开局就给你一把摔不坏的破钓竿（<b>6</b> 选钓竿格，<b>V</b> 拎在手上）。按住左键憋大招、松手甩竿。鱼咬钩戳一下左键提竿，接着按住左键死死拽住，把张力卡在安全绿区：太松鱼跑了，太紧线绷断。右键随时收线；合成捞取钩后，右键甩钩把远处的漂流物拽过来。钓竿越强，甩越远、咬越快、稀罕鱼越爱上钩，血腥味还会把鲨鱼招来。</p>
+          <h3>金币与升级</h3>
+          <p>鱼获、捞来的破烂加上砍鲨鱼的 +10 赏金，全往海上市场（<b>T</b>）砸。升级工坊（<b>U</b>）能把钓竿升到 50 级、小刀升到 30 级、木筏升到 100 级、独立小船/豪华邮轮升 5 阶、海上庇护所升 30 级。小刀升级只换更狠的刀刃护手，刀身永远不坏，所有升级全叠加，绝不拆你盖好的东西。</p>
         </div>
         <div>
           <h3>建造</h3>
-          <p><b>B</b> 開啟建造。基礎浮台決定載重與浮力；牆體、屋頂提供遮蔽；維生設施維持生命；防鯊籠降低被啃咬機率。木筏現在以中心波高為主、最高波為輔，晃動更小且甲板不會穿進海裡；底座被啃毀會留下破洞，靠近用 1 木材或維修包就能補回並恢復浮力。<b>海水過濾器</b>全天候產飲用水、<b>海上鑽油井</b>提煉燃料，兩者都要吃電。島嶼與海上可蓋<b>填海地塊</b>與可走進的<b>陸地房屋</b>，還能放置並駕駛<b>越野車</b>。商城「買一件、放一件」：車輛與填海地塊買幾件就有幾個可放置額度，放置時才扣掉一件；填海地塊可直接在商城買一大片，也可依材料建造。</p>
-          <h3>庇護所</h3>
-          <p>庇護所建在海中，以木橋與木筏相連，可以同時擁有多座。庇護所裡有床，夜晚靠近按 <b>E</b> 就能跳過黑夜。最高階是城堡型的「海中神殿」。升級只會增添新建築，不會覆蓋既有佈置。</p>
+          <p><b>B</b> 开建造。基础浮台扛起载重与浮力；墙和顶棚挡风遮雨；维生设施保命；防鲨笼减少被咬烂。木筏现在以中心波高为主、最高波兜底，晃得更稳且甲板不钻进海里；底座被啃出破洞，靠上去用 1 木材或维修包直接补回浮力。<b>海水过滤机</b>全天候造饮用水、<b>海上钻油井</b>抽燃料，俩都得吃电。海岛和海面上能砸<b>填海地块</b>与能进出的<b>陆地房屋</b>，还能放<b>越野车</b>飙车。商城「买一件、放一件」：车和填海地块买几个就有几个额度，放下去才扣一件；填海地块商城能直接买一大片，也能靠材料硬造。</p>
+          <h3>庇护所</h3>
+          <p>庇护所盖在海里，拿木桥连上木筏，想盖几座盖几座。屋里有床，大晚上凑过去按 <b>E</b> 直接睡过黑夜；顶配是城堡级「海中神殿」，越升越大，绝不盖掉老建筑。</p>
           <h3>探索</h3>
-          <p>島嶼、鑽油平台、沉船與海底遺跡藏有藍圖與合金。潛水注意氧氣與水壓：超過 30 公尺開始受到擠壓傷害。水下保留輕微深度感、低頻悶感、鏡頭晃動、氣泡與入水回饋，移動阻力與浮力感也更明顯；已移除會擋住視線的大量藍綠微粒、掃動光柱與強烈全螢幕霧色。鯊魚會被血與噪音吸引。</p>
-          <h3>載具與掌舵</h3>
-          <p>快艇：靠近按 <b>E</b> 駕駛；有燃料時 W/S 油門、A/D 轉向，<b>沒燃料時改用船槳划行</b>（W 划、A/D 轉向，槳會往復划水並濺起水花）。木筏造出舵輪後，按 <b>E</b> 掌舵整座船，<b>W/S</b> 控制油門、<b>A/D</b> 轉向、<b>E</b> 放開舵輪。木筏等級越高，船身越大、航速越快；100 級成為最多六層的郵輪旗艦，並擁有可進入的豪華內部艙區（大廳、餐廳酒吧、客艙、觀景廊、艦橋、陽光甲板），可搭樓梯/電梯上下樓。</p>
-          <p><b>越野車</b>：建造或商城購買後，在可行駛地面放置，靠近按 <b>E</b> 上車，<b>W/S</b> 油門、<b>A/D</b> 轉向、<b>E</b> 下車。只能在島嶼、大陸與填海地塊上行駛；燃料耗盡只能慢慢滑行。可從 Lv.5 以上郵輪／遊輪船尾載上船，再到達陸地或填海地塊後卸下。陸地世界出生點前方就有大陸、道路與車庫。</p>
-          <h3>手機版</h3>
-          <p>左側搖桿移動，右側拖曳轉動視角；右側圓鈕依序為攻擊、使用、跳躍、下潛、互動（E）與撈取鉤。<b>點選快捷欄格數切換物品，連點兩下或按「使用」即可使用</b>；視角靈敏度可在更多設定調整。時鐘會顯示天數、時間、清晨／白天／黃昏／夜晚。</p>
-          <h3>更多設定</h3>
-          <p>按 <b>O</b> 可調整視野 FOV 與渲染距離，立即生效。</p>
-          <h3>進度與世界</h3>
-          <p>本版為<b>盜版高仿版</b>，不需要登入，但無法連接官方伺服器，且部分系統仿得不夠精細、容易卡頓。首頁按<b>開始漂流</b>會先進「世界選單」，像 Minecraft 一樣自己建立世界（可選世界名稱、型態、種子，也可貼上進度代碼建立）；建立後才進遊戲，之後只能進入或刪除，不能再貼代碼覆蓋。建立或切換世界時會自動產生一大串可複製的<b>進度代碼</b>，貼到另一台裝置用它建立新世界即可繼續。作弊按鈕只在啟用外掛後出現；作弊世界的代碼會自動標記作弊進度。清除網站資料會清除本機進度。</p>
+          <p>海岛、钻油平台、沉船和海底遗迹藏着图纸与合金。潜水盯紧氧气与水压，超过 30 米水压直接挤伤你。水下留着深度感、低频闷响、镜头晃动、气泡和入水手感，阻力和浮力也更带劲；挡眼的蓝绿杂粒、扫射光柱和糊脸浓雾全清掉了。鲨鱼闻着血味和动静就扑过来。</p>
+          <h3>载具与掌舵</h3>
+          <p>快艇：凑近按 <b>E</b> 上船开飙；有油 W/S 油门、A/D 转向，<b>没油直接抄桨划水</b>（W 划、A/D 转向，船桨来回划还溅水花）。木筏装上舵轮后按 <b>E</b> 掌舵整艘船，<b>W/S</b> 推油门、<b>A/D</b> 拐弯、<b>E</b> 松手。木筏等级越高船越大、跑越快，100 级直接变身最多六层的邮轮旗舰，大厅、餐厅酒吧、客舱、观景廊、舰桥、阳光甲板全能逛，坐楼梯/电梯上下楼。</p>
+          <p><b>越野车</b>：造出来或商城买了后，在能跑的地盘放出来，靠近按 <b>E</b> 上车，<b>W/S</b> 油门、<b>A/D</b> 转向、<b>E</b> 下车。只认海岛、大陆和填海地块，没油只能慢慢滑；还能从 Lv.5 以上邮轮/游轮船尾开上去，到了陆地或填海地块再卸下来。陆地世界出生点前面就有大陆、马路和车库。</p>
+          <h3>手机端</h3>
+          <p>左边摇杆走位，右边划屏转视角；右边圆钮依次是攻击、使用、跳跃、下潜、互动（E）和捞取钩。<b>点快捷栏切格子，连点两下或按「使用」就用掉</b>；灵敏度去更多设定调，时钟会报天数、钟点和清晨／白天／黄昏／夜晚。</p>
+          <h3>更多设定</h3>
+          <p>按 <b>O</b> 调视野 FOV 和渲染距离，改完立刻生效。</p>
+          <h3>进度与世界</h3>
+          <p>这版是<b>霸主狂暴版</b>，免登录、不看官方服务器脸色，全画质全功能直接开。点<b>开局称霸</b>先进「世界选单」，像 Minecraft 一样自己造世界（能起名、挑型态、设种子，也能贴进度代码建世）；建好才进游戏，之后只能进或删，不能拿代码硬盖。建世或切世自动生成一长串<b>进度代码</b>，贴到别台设备建新世界就能接着浪。外挂按钮开外挂才露面，作弊世界的代码贴哪都带作弊标签；清掉网站数据会把本机进度一锅端。</p>
         </div>
       </div>
-      <div class="modalFoot"><span></span><button class="close" data-close>返回</button></div>
+      <div class="modalFoot"><span></span><button class="close" data-close>滚回去</button></div>
     </div>
   </div>
 
   <div id="panel-wiki" class="modal hidden">
     <div class="panel wide wikiPanel">
-      <h2>遊戲百科（盜版仿製版） <small>ENCYCLOPEDIA · PIRATE</small></h2>
-      <p class="small">完整遊戲規則、數值與系統說明，內容與目前盜版高仿版本一致（部分說明與實際仿製效果有落差）。開局或遊戲中按 <b>K</b> 隨時查閱。</p>
+      <h2>游戏百科 <small>ENCYCLOPEDIA · GGT</small></h2>
+      <p class="small">整套游戏规矩、数值与系统全摊在这儿，跟当前狂暴版一模一样。开局或场上按 <b>K</b> 随时翻阅。</p>
       <div class="wikiTabs" id="wikiTabs"></div>
       <div class="wikiBody" id="wikiBody">
 
         <section class="wikiPage" data-wiki="start">
-          <h3>開局與目標</h3>
-          <p>你在海上醒來，身邊只有一座 4 格破木筏、一支<b>永久不壞但效率很低</b>的舊釣竿與一把<b>永不折斷的生鏽小刀</b>，開局 0 金幣。核心循環是：釣魚／撈漂流物／揮刀擊斃鯊魚（每隻 +10 金） → 到市場（<b>T</b>）換金幣 → 用升級工坊（<b>U</b>）強化釣竿、小刀與木筏 → 建造庇護所與船 → 探索深海。建立世界時可選「陸地世界」，直接在大陸上蓋房子與開車。</p>
-          <p>這是一款沒有「通關」的生存遊戲：目標由你自己設定，包括 57 種魚圖鑑、22 個任務、2,000+ 件商城收藏、獨立小船一路升級到可進入內部的豪華郵輪，以及最高階「海之神殿」庇護所。</p>
-          <h3>新手第一步</h3>
-          <p>① 用 <b>6</b> 選取釣竿格、按 <b>V</b> 拿在手上，左鍵蓄力／放開拋竿，前 5 條魚有新手保護不會斷線。<br>② 按 <b>9</b> 選取小刀、按 <b>V</b> 拿在手上，左鍵即可揮砍靠近的鯊魚；<b>U</b> 可升級小刀到 30 級。<br>③ 撿海面漂流物：可下水直接撿，或合成撈取鉤後按右鍵拋鉤拉回。<br>④ 按 <b>Tab</b> 看背包、<b>Q</b> 合成、<b>B</b> 建造、<b>E</b> 互動、<b>Esc</b> 暫停存檔。</p>
+          <h3>开局与霸业</h3>
+          <p>你在海上醒来，身边只有一块 4 格破木筏、一根<b>摔不烂但效率拉胯</b>的旧钓竿和一把<b>砍不折的生锈小刀</b>，兜里 0 金币。硬核循环就是：钓鱼／捞漂流物／挥刀砍鲨鱼（每头稳拿 +10 金） → 市场（<b>T</b>）倒卖换金币 → 升级工坊（<b>U</b>）狂升钓竿、小刀和木筏 → 盖庇护所和巨舰 → 闯荡深海。建世界挑「陆地世界」，直接上大陆盖房飙车。</p>
+          <p>这游戏没有「通关」这种怂词：规矩全由你定，57 种鱼图鉴、22 个任务、2,000+ 件商城收藏、独立小船一路升到能进内部的豪华邮轮，还有顶配「海之神殿」庇护所。</p>
+          <h3>起手四式</h3>
+          <p>① 按 <b>6</b> 挑钓竿格、按 <b>V</b> 拎在手上，左键蓄力／松手甩竿，前 5 条鱼带新手保护绝不断线。<br>② 按 <b>9</b> 挑小刀格、按 <b>V</b> 拎在手上，左键直接劈靠近的鲨鱼；<b>U</b> 能把小刀冲上 30 级。<br>③ 捡海面漂流物：下水直接捞，或者合成捞取钩按右键甩钩拽回来。<br>④ 按 <b>Tab</b> 翻背包、<b>Q</b> 合成、<b>B</b> 建造、<b>E</b> 互动、<b>Esc</b> 暂停存盘。</p>
         </section>
 
         <section class="wikiPage" data-wiki="controls">
-          <h3>鍵盤與滑鼠（電腦）</h3>
+          <h3>键鼠操作（电脑）</h3>
           <div class="wikiKV">
-            <span><b>W / A / S / D</b> 移動、游泳、載具前進/轉向</span><span><b>Shift</b> 疾走 / 加速游泳</span><span><b>Space</b> 跳躍 / 上浮 / 潛水艇上浮</span>
-            <span><b>C</b> 下潛 / 潛水艇下潛</span><span><b>F</b> 手電筒開關</span><span><b>E</b> 互動、駕駛、交易、登島、上下船</span>
-            <span><b>滑鼠左鍵</b> 攻擊 / 蓄力拋竿 / 釣魚收線拉竿</span><span><b>滑鼠右鍵</b> 收竿 / 拋撈取鉤</span><span><b>滾輪 / 1–9</b> 選取快捷欄</span>
-            <span><b>V</b> 使用選取物品</span><span><b>X</b> 循環切換裝備</span><span><b>R</b> 旋轉建築 / 回收海面潛水艇</span>
+            <span><b>W / A / S / D</b> 走位、游泳、载具油门/转向</span><span><b>Shift</b> 狂奔 / 加速游泳</span><span><b>Space</b> 跳跃 / 上浮 / 潜艇上浮</span>
+            <span><b>C</b> 下潜 / 潜艇下潜</span><span><b>F</b> 手电筒开关</span><span><b>E</b> 互动、驾驶、交易、登岛、上下船</span>
+            <span><b>鼠标左键</b> 砍人 / 蓄力甩竿 / 钓鱼拽线拉竿</span><span><b>鼠标右键</b> 收竿 / 甩捞取钩</span><span><b>滚轮 / 1–9</b> 挑快捷栏</span>
+            <span><b>V</b> 使用拿手物品</span><span><b>X</b> 循环换装备</span><span><b>R</b> 旋建筑 / 回收海面潜艇</span>
             <span><b>Tab</b> 背包</span><span><b>B</b> 建造</span><span><b>Q</b> 合成</span>
-            <span><b>T</b> 市場 / 商城 / 賭場</span><span><b>U</b> 升級工坊</span><span><b>J</b> 深海圖鑑 / 遺骸圖鑑</span>
-            <span><b>K</b> 遊戲百科</span><span><b>H</b> 操作說明</span><span><b>O</b> 更多設定</span>
-            <span><b>G</b> 深淵副本</span><span><b>P</b> 航點標記（需航點模組）</span><span><b>Esc</b> 暫停 / 關閉面板</span>
-            <span><b>右鍵快捷欄</b> 輪替該格物品</span>
+            <span><b>T</b> 市场 / 商城 / 赌场</span><span><b>U</b> 升级工坊</span><span><b>J</b> 深海图鉴 / 遗骸图鉴</span>
+            <span><b>K</b> 游戏百科</span><span><b>H</b> 操作说明</span><span><b>O</b> 更多设定</span>
+            <span><b>G</b> 深渊副本</span><span><b>P</b> 航点标记（需航点模组）</span><span><b>Esc</b> 暂停 / 关面板</span>
+            <span><b>右键快捷栏</b> 轮替该格货色</span>
           </div>
-          <h3>載具操作</h3>
-          <p><b>快艇/船隻</b>：靠近按 <b>E</b> 駕駛或登船，<b>W/S</b> 前進後退、<b>A/D</b> 轉向、<b>E</b> 離開/下船；船隻不需要燃料，可無限買第一等小船，每艘都能升級、改名、固定位置與標記找回。<b>潛水艇</b>：製作後從背包部署，靠近按 <b>E</b> 駕駛，<b>W/S</b> 前進後退、<b>A/D</b> 轉向、<b>Space</b> 上浮、<b>C</b> 下潛、<b>E</b> 離開，海面上按 <b>R</b> 回收。<b>越野車</b>：商城買一台就只能在建造選單放一台，也可在島嶼/大陸/填海地塊建造；靠近按 <b>E</b> 上車，<b>W/S</b> 油門、<b>A/D</b> 轉向、<b>E</b> 下車，還可開上符合條件的郵輪。<b>戰鬥機</b>：商城購買後會生成在附近，靠近按 <b>E</b> 駕駛，<b>W/S</b> 油門、<b>A/D</b> 轉向、<b>Space</b> 拉升、<b>C</b> 俯衝/降落、<b>Shift</b> 加速、<b>E</b> 離開。</p>
-          <h3>手機觸控</h3>
-          <p>左側搖桿移動、右側區域滑動視角；動作按鈕含攻擊、使用、跳躍、下潛、互動、撈鉤等。右上方有暫停、選單、乾淨視角。可在「更多設定 → 手機觸控自訂」調整搖桿大小、按鈕大小、透明度、視角靈敏度，並可進入<b>編輯觸控佈局</b>拖曳搖桿與按鈕群組位置，重設可恢復預設。快捷欄可點選切換，連點兩下或按使用鍵使用。<code>?touch</code> 強制顯示、<code>?notouch</code> 關閉。</p>
-          <h3>P2P 手把連線</h3>
-          <p>在「更多設定 → 遊戲手柄連接」產生 6 位數代碼，另一台裝置打開同一遊戲首頁，點「連接遊戲把手」輸入代碼即可連線。連線建立後走 P2P DataChannel，手把端會顯示完整控制與情境按鈕（釣魚、互動、建造、載具等）。斷線後主機恢復螢幕手柄。</p>
-          <h3>智慧型手機與相機</h3>
-          <p>在商城購買智慧型手機（◈50,000）後才可從背包或快捷欄開啟。內含首頁、天氣、漁價股市波形、離線程序化地圖與導航、相機、島嶼地產、載具管理、可調亮度手電筒、指南針、任務、相簿與筆記。相機 App 採全螢幕真實取景，支援倍率、曝光補償、格線、手動點按對焦、拍照 PNG、錄影 MP4（瀏覽器不支援時退回 WebM）、REC 計時與本次執行拍照縮圖；照片左下會加遊戲浮水印，取景方框不會進入照片。地圖由遊戲世界資料繪製，可拖曳、縮放與設航點，完全不需要網路。筆記、最近照片與航點只存在本機執行期間或獨立 key，不寫入進度代碼。</p>
-          <h3>九格快捷欄（Minecraft 式）</h3>
-          <p>滾輪或 <b>1–9</b> 只會「選取」物品拿在手上，消耗品（水、熟食、作物、繃帶、信號彈、手機）要另外按 <b>V</b> 才會使用。裝備類（釣竿、小刀、魚叉、魚叉槍）選取即手持，也可用 <b>X</b> 循環切換。每一格都能指派成任何可用物品：右鍵直接輪替，或從背包面板點「指派快捷欄」逐一選擇，配置會存進目前世界。</p>
-          <h3>戰鬥與互動</h3>
-          <p><b>左鍵</b> 揮擊：空手、釣竿、魚叉、魚叉槍、撈取鉤都有傷害與冷卻。鯊魚在瞄準範圍內時左鍵會優先攻擊。靠近可互動目標時按 <b>E</b>；建造模式下左鍵放置、右鍵取消/拆除（依情境）。</p>
+          <h3>载具开法</h3>
+          <p><b>快艇/船只</b>：凑近按 <b>E</b> 开船或登船，<b>W/S</b> 前进后退、<b>A/D</b> 转向、<b>E</b> 下船；船只不吃燃料，一等小船随便买几艘都行，每艘都能升阶、改名、锁位置、插标找回。<b>潜水艇</b>：造好后从背包放进海里，靠近按 <b>E</b> 开潜艇，<b>W/S</b> 前进后退、<b>A/D</b> 转向、<b>Space</b> 上浮、<b>C</b> 下潜、<b>E</b> 离开，浮出水面按 <b>R</b> 扛回背包，专门下深海翻遗骸和宝箱。<b>越野车</b>：商城买一台只能放一台，也能在海岛/大陆/填海地块造；靠近按 <b>E</b> 上车，<b>W/S</b> 油门、<b>A/D</b> 转向、<b>E</b> 下车，还能开上达标邮轮。<b>战斗机</b>：商城买了直接在你旁边落地，靠近按 <b>E</b> 驾驶，<b>W/S</b> 油门、<b>A/D</b> 转向、<b>Space</b> 拉升、<b>C</b> 俯冲/降落、<b>Shift</b> 狂飙、<b>E</b> 离开。</p>
+          <h3>手机触控</h3>
+          <p>左侧摇杆走位，右侧划屏转视角；动作钮包括攻击、使用、跳跃、下潜、互动、捞钩等。右上角有暂停、选单、干净视角。去「更多设定 → 手机触控自定」调摇杆大小、按钮大小、透明度、视角灵敏度，还能进<b>编辑触控布局</b>随便拖摇杆和按钮组，不想玩了点重设恢复。快捷栏点一下切格，连点两下或戳使用钮就用。<code>?touch</code> 强开、<code>?notouch</code> 强关。</p>
+          <h3>P2P 手柄连线</h3>
+          <p>主机在「更多设定 → 游戏手柄连接」亮出 6 位数字代码，手柄端去首页输代码就能连上。连上走 P2P DataChannel，手柄端会蹦出全套按键与情境建议钮；断线后主机自动切回屏幕手柄。</p>
+          <h3>智能手机与相机</h3>
+          <p>商城砸 ◈50,000 拿下智能手机，才能从背包或快捷栏掏出来玩。里面有首页、天气、鱼价股市波形、离线程序化地图与导航、相机、海岛地产、载具管理、三档亮度手电筒、指南针、任务、相册和笔记。相机全屏真实取景，能调倍率、曝光补偿、网格、点按对焦、拍 PNG、录 MP4（不支持自动退回 WebM）、看 REC 计时和本次拍的缩略图；照片左下角盖游戏水印，取景框不会拍进去。地图全靠世界数据现画，能拖、能缩、能插航点，连网都懒得连；笔记、最近照片和航点不塞进进度代码。</p>
+          <h3>九格快捷栏（Minecraft 式）</h3>
+          <p>滚轮或 <b>1–9</b> 只是把东西拎在手里，喝水、吃熟食、啃作物、糊绷带、放信号弹、掏手机得另按 <b>V</b> 才算用。钓竿、小刀、鱼叉、鱼叉枪选了就拎在手，也能按 <b>X</b> 循环切。九格随便你换：右键直接轮替，或者进背包点「指派快捷栏」逐格挑，配置存进当前世界。</p>
+          <h3>硬刚与互动</h3>
+          <p><b>左键</b> 挥击：空手、钓竿、鱼叉、鱼叉枪、捞取钩全能打人打鲨，各有伤害与冷却。鲨鱼进准心范围左键优先劈它；靠上可互动目标按 <b>E</b>；建造模式左键放东西、右键收手或拆（看情况）。</p>
         </section>
 
         <section class="wikiPage" data-wiki="survival">
-          <h3>生存數值</h3>
+          <h3>生存硬指标</h3>
           <table class="wikiTable">
-            <tr><th>數值</th><th>初始</th><th>消耗／恢復</th><th>歸零後果</th></tr>
-            <tr><td>生命</td><td>100</td><td>繃帶 +25、睡眠、熟食</td><td>死亡</td></tr>
-            <tr><td>口渴</td><td>74</td><td>約 0.03/s，高溫與疾走加速；喝水 +34</td><td>脫水掉血</td></tr>
-            <tr><td>飢餓</td><td>78</td><td>約 0.02/s；熟食 +42、作物 +16</td><td>餓死、體力恢復變慢</td></tr>
-            <tr><td>體力</td><td>100</td><td>疾走 −11/s、靜止 +9/s（掌舵時雙倍恢復）</td><td>無法疾走</td></tr>
-            <tr><td>精神</td><td>82</td><td>夜晚、孤獨、低體溫下降；燈光、睡眠、救援上升</td><td>幻覺、幻影鯊、巨獸</td></tr>
-            <tr><td>體溫</td><td>37°C</td><td>濕透＋低氣溫＋夜晚下降；熱浪上升</td><td>&lt;35°C 持續掉血</td></tr>
-            <tr><td>氧氣</td><td>100</td><td>水下消耗，浮出水面 +26/s；潛水裝備 +70 秒上限</td><td>缺氧掉血</td></tr>
+            <tr><th>数值</th><th>开局</th><th>消耗／回血</th><th>归零下场</th></tr>
+            <tr><td>生命</td><td>100</td><td>绷带 +25、睡觉、熟食</td><td>直接躺平</td></tr>
+            <tr><td>口渴</td><td>74</td><td>约 0.03/s，大热天和狂奔掉更快；喝水 +34</td><td>脱水掉血</td></tr>
+            <tr><td>饥饿</td><td>78</td><td>约 0.02/s；熟食 +42、作物 +16</td><td>饿到虚、体力回得慢</td></tr>
+            <tr><td>体力</td><td>100</td><td>疾走 −11/s、站着 +9/s（掌舵回血翻倍）</td><td>跑不动</td></tr>
+            <tr><td>精神</td><td>82</td><td>黑夜、孤单、失温往下掉；开灯、睡觉、救人往上拉</td><td>幻觉、幻影鲨、巨兽</td></tr>
+            <tr><td>体温</td><td>37°C</td><td>湿透＋冷天＋夜里往下掉；热浪往上冲</td><td>&lt;35°C 持续掉血</td></tr>
+            <tr><td>氧气</td><td>100</td><td>水下往下掉，冒出水面 +26/s；潜水装备 +70 秒上限</td><td>憋到掉血</td></tr>
           </table>
-          <h3>維生設施</h3>
-          <p>雨水收集器效率正比於降雨（暴雨最強）；太陽能蒸餾器正比於日照（晴天最強）；太陽能板白天充電、風力發電機風越強效率越高；農場週期性產出作物、烤架把生魚變熟食。睡覺恢復體力與精神，但時間會快轉，天氣與鯊魚照常推進。</p>
+          <h3>维生设施</h3>
+          <p>雨水收集器雨越大越来劲；太阳能蒸馏器太阳越毒越出货；太阳能板白天充电、风力发电机风越狂越给力；农场定时长作物、烤架把生鱼烤成熟食。睡觉回体力和精神，但时间狂飙，天气和鲨鱼照样折腾你。</p>
         </section>
 
         <section class="wikiPage" data-wiki="fishing">
-          <h3>釣魚：張力小遊戲</h3>
-          <p>① 裝備釣竿 → 按住左鍵蓄力 → 放開拋竿。<br>② 等待魚訊（受釣竿改裝、餌料、深度與天氣影響）。<br>③ 咬鉤後按一下左鍵揚竿，再按住左鍵收線，讓張力停在綠色安全區；放開會降張力。<br>④ 太鬆太久 → 脫鉤；張力過高 → 斷線。魚越重越強，搏鬥越久。<br>⑤ 右鍵可隨時收回釣線；血水會引來鯊魚。</p>
-          <h3>57 種魚與圖鑑</h3>
-          <p>從沙丁魚、鯖魚、鬼頭刀到石斑、鮪魚、旗魚、皇帶魚、深海巨口魚與幼年巨獸。稀有魚有釣竿等級門檻。捕獲後永久記入圖鑑，新物種 +25 金（稀有 +120）；每 10／20／30／57 種有里程碑，全收錄另有完成獎勵。圖鑑完成度每種 +0.5% 售價，上限 +15%。</p>
-          <h3>新手保護與餌料</h3>
-          <p>前 5 條魚等待時間 ×0.62、咬鉤窗口 +1.2 秒、張力上限 0.93（不會斷線）、魚力量 ×0.72、鬆線容許 ×1.6。商城餌料為消耗品，出海時自動消耗一份，提升咬鉤、稀有率、張力容錯或鬆線容許。</p>
+          <h3>钓鱼：张力死磕</h3>
+          <p>① 拎起钓竿 → 按住左键憋劲 → 松开甩竿。<br>② 等鱼上钩（看钓竿改装、鱼饵、水深和天气脸色）。<br>③ 咬钩戳一下左键提竿，再按住左键死拽，把张力稳在绿色安全区；松手张力就掉。<br>④ 线太松拖太久 → 鱼溜了；张力爆表 → 线崩了。鱼越重越野，搏斗越久。<br>⑤ 右键随时收线；血腥味会把鲨鱼招过来。</p>
+          <h3>57 种鱼与图鉴</h3>
+          <p>从沙丁鱼、鲭鱼、鬼头刀一路钓到石斑、金枪鱼、旗鱼、皇带鱼、深海巨口鱼和幼年巨兽，稀罕货卡钓竿等级。钓上来就记进图鉴，新物种直接 +25 金（稀有 +120）；每凑满 10／20／30／57 种发里程碑，全收齐还有通关大奖。图鉴每多一种售价 +0.5%，最高 +15%。</p>
+          <h3>新手保护与鱼饵</h3>
+          <p>前 5 条鱼等咬钩时间 ×0.62、咬钩窗口 +1.2 秒、张力上限 0.93（绝不断线）、鱼劲道 ×0.72、松线容错 ×1.6。商城鱼饵是消耗品，每次出海自动扣一份，加咬钩速度、稀有率、张力容错或松线容错。</p>
         </section>
 
         <section class="wikiPage" data-wiki="build">
-          <h3>建造模組（19 種＋6 種島嶼／海上設施）</h3>
-          <p>按 <b>B</b> 建造，基礎浮台是所有建築的地基。浮力會取整個筏面的最高波高，甲板保持在水面上；載重越高航速越慢。建造時按 <b>R</b> 旋轉。</p>
+          <h3>建造模块（19 种＋6 种海岛／海上设施）</h3>
+          <p>按 <b>B</b> 开建造，基础浮台是整座船的地基。浮力挑整个筏面最高浪头算，甲板稳稳浮在水面上；东西越重开得越慢，建的时候按 <b>R</b> 旋转。</p>
           <table class="wikiTable">
-            <tr><th>分類</th><th>模組</th><th>功能</th></tr>
-            <tr><td>結構</td><td>基礎浮台／木牆／帆布屋頂</td><td>浮力與地基／擋風遮蔽／防雨、降低夜間精神損失</td></tr>
-            <tr><td>維生</td><td>太陽能蒸餾器／雨水收集器／農場／烤架</td><td>晴天產水／雨天產水／產作物／生魚變熟食</td></tr>
-            <tr><td>能源</td><td>太陽能板／風力發電機</td><td>日照充電／風力發電</td></tr>
-            <tr><td>防禦</td><td>防鯊籠</td><td>降低木筏被啃咬機率</td></tr>
-            <tr><td>工具</td><td>打撈網／工作台／儲物箱／儲水槽／自動釣魚機</td><td>自動撈漂流物／解鎖高階配方／載重上限／儲水上限／全自動產出魚與金幣（最多20台、可升級6級）</td></tr>
-            <tr><td>照明／休息</td><td>照明燈／吊床</td><td>夜間照明穩定精神／睡覺恢復</td></tr>
-            <tr><td>載具</td><td>帆具／舷外機／舵輪</td><td>隨風移動／耗燃料推進／按 E 親自掌舵</td></tr>
-            <tr><td>島嶼／海上</td><td>營火／營地燈／木棧板／海上木橋／海上平台／導航燈塔</td><td>島上照明與通道；海上木橋與平台可直接站立，延伸出無邊際的建築與航路</td></tr>
+            <tr><th>分类</th><th>模块</th><th>本事</th></tr>
+            <tr><td>结构</td><td>基础浮台／木墙／帆布屋顶</td><td>扛浮力当底座／挡风遮雨／防雨、少掉夜晚精神</td></tr>
+            <tr><td>维生</td><td>太阳能蒸馏器／雨水收集器／农场／烤架</td><td>晴天造水／雨天造水／种作物／生鱼烤熟食</td></tr>
+            <tr><td>能源</td><td>太阳能板／风力发电机</td><td>晒太阳发电／吹海风发电</td></tr>
+            <tr><td>防禦</td><td>防鲨笼</td><td>降低木筏被鲨鱼啃烂的概率</td></tr>
+            <tr><td>工具</td><td>打捞网／工作台／储物箱／储水槽／自动钓鱼机</td><td>自动捞破烂／解锁狠配方／撑载重／撑储水／全自动吐鱼和金币（最多 20 台、可升 6 级）</td></tr>
+            <tr><td>照明／休息</td><td>照明灯／吊床</td><td>晚上照亮稳精神／躺平睡觉回血</td></tr>
+            <tr><td>载具</td><td>帆具／舷外机／舵轮</td><td>借风跑路／烧油猛冲／按 E 亲自掌舵</td></tr>
+            <tr><td>海岛／海上</td><td>营火／营地灯／木栈板／海上木桥／海上平台／导航灯塔</td><td>海岛照明与过道；海上木桥和平台能直接踩上去，航线和地盘随便往外怼</td></tr>
           </table>
           <h3>合成配方</h3>
-          <p>包含撈取鉤、釣竿、魚叉、潛水裝備、繃帶、維修包、裝水、燃料、信號彈、魚叉槍、快艇、深水炸彈、潛水艇等。按 <b>Q</b> 合成；部分高階配方需靠近工作台。</p>
-          <h3>消耗品怎麼用</h3>
-          <p>快捷欄只有 9 格；<b>生魚、維修包、深水炸彈</b>請按 <b>Tab</b> 開啟背包，點右側「快速動作」使用。<b>維修包</b>一次把 16 m 內所有受損船體與船底破洞修到滿血，也會修復附近受損的地面載具/潛水艇/戰鬥機，補完浮力並可重新站立（副本內不可使用）；<b>深水炸彈</b>對 26 m 內掠食者造成 140 傷害、40 m 內巨獸 260 傷害；<b>生魚</b>補 14 飽食但扣 6 健康。<b>燃料</b>是油箱存量，駕駛快艇時會自動消耗，不會因提示而損耗。</p>
+          <p>捞取钩、钓竿、鱼叉、潜水装备、绷带、维修包、装水、燃料、信号弹、鱼叉枪、快艇、深水炸弹、潜水艇全都能搓。按 <b>Q</b> 合成，部分狠货得靠在工作台边上才搓得出。</p>
+          <h3>消耗品怎么用</h3>
+          <p>快捷栏就 9 格；<b>生鱼、维修包、深水炸弹</b>按 <b>Tab</b> 开背包，点右边「快速动作」直接用。<b>维修包</b>一下把 16 米内所有残血船体和船底破洞修满，顺便修好附近挨揍的地面车／潜艇／战斗机，浮力补齐又能站稳（副本里别想用）；<b>深水炸弹</b>轰炸 26 米内掠食者 140 伤、40 米内巨兽 260 伤；<b>生鱼</b>加 14 饱食但扣 6 健康。<b>燃料</b>是油箱存货，开快艇自动烧，瞎点提示不会白白烧掉。</p>
         </section>
 
         <section class="wikiPage" data-wiki="travel">
-          <h3>船隻與航行</h3>
-          <p><b>木筏</b>：造出「舵輪」後靠近按 <b>E</b> 掌舵，<b>W/S</b> 油門、<b>A/D</b> 轉向、<b>E</b> 放開。動力來自帆具或舷外機，只有舵輪沒有動力時不會前進。木筏可升級 Lv.0→100，甲板擴建不覆蓋既有建造。</p>
-          <p><b>獨立船隻</b>：可在工作檯/升級系統取得並升級。靠近按 <b>E</b> 駕駛或登船，<b>W/S</b> 前進後退、<b>A/D</b> 轉向、<b>E</b> 離開。高階郵輪/遊輪有更大甲板與內部空間。</p>
-          <h3>潛水艇</h3>
-          <p><b>取得</b>：先建造工作台，按 <b>Q</b> 在工作檯製作潛水艇（合金 12、電子零件 10、金屬 18、塑膠 12、燃料 6）。製作後從背包使用部署到海面。<b>操作</b>：靠近按 <b>E</b> 駕駛，<b>W/S</b> 前進後退、<b>A/D</b> 轉向、<b>Space</b> 上浮、<b>C</b> 下潛、<b>E</b> 離開；海面上按 <b>R</b> 回收回背包。可用於探索深海遺骸與寶箱。</p>
-          <h3>地面載具</h3>
-          <p><b>車型</b>：可在島嶼/大陸/填海地塊建造越野車、一般轎車、超跑、貨車、遊覽車；商城購買車輛只會增加可放置額度，必須到建造選單放置，買一台只能放一台。各車型有不同速度、加速、轉向與油耗特性。<b>操作</b>：靠近按 <b>E</b> 上車，<b>W/S</b> 油門、<b>A/D</b> 轉向、<b>E</b> 下車，<b>R</b> 可為附近車輛改名。只能在島嶼、大陸與填海地塊上行駛，燃料不足時會自動從背包消耗燃料補充；高速碰撞會造成車輛損毀，可用維修包修理。<b>載上郵輪</b>：駕駛車輛靠近 Lv.5 以上郵輪/遊輪船尾，按 <b>E</b> 可載上；在船上船尾可卸下到附近陸地或填海地塊。<b>地產</b>：購買島嶼車庫（◈12,000）會配置越野車，已擁有車庫可整備加油/修復。</p>
-          <h3>大陸城市與道路</h3>
-          <p><b>道路網</b>：新手大陸包含主幹道、橫向道路與街區道路節點，供地面載具行駛。<b>碰撞</b>：城市街區建築對玩家與車輛提供基礎碰撞阻擋，車輛撞擊建築/障礙會減速並可能受損。<b>交通 AI</b>：大陸道路會生成基礎民用交通車輛，沿道路節點來回行駛，遇到前車或玩家車輛會減速停讓。<b>可進入建築</b>：部分城市建築可靠近後按 <b>E</b> 進入室內。<b>室內</b>：室內可休息恢復狀態、在補給站用金幣購買水/食物/繃帶/燃料/維修包，並查看目前任務進度。<b>城市任務</b>：任務系統包含城市探索與補給交易任務，完成後可領取金幣獎勵。</p>
-          <h3>戰鬥機</h3>
-          <p><b>取得</b>：在商城購買戰鬥機（◈220,000，永久載具）後，會在玩家附近生成一架戰鬥機；存檔後讀取會保留位置與狀態。<b>操作</b>：靠近按 <b>E</b> 駕駛，<b>W/S</b> 油門、<b>A/D</b> 轉向、<b>Space</b> 拉升、<b>C</b> 俯衝/降落、<b>Shift</b> 加速、<b>E</b> 離開。<b>儀表</b>：飛行時顯示高度、航速、燃料、姿態與機體完整度。燃料耗盡時推力會大幅下降，請儘快降落；落地且低速時可自動從背包消耗燃料補充。</p>
+          <h3>船只与航行</h3>
+          <p><b>木筏</b>：装好「舵轮」凑近按 <b>E</b> 掌舵，<b>W/S</b> 推油门、<b>A/D</b> 拐弯、<b>E</b> 松手。动力靠帆具或舷外机，光有舵轮没动力照样趴窝。木筏能升 Lv.0→100，扩甲板绝不拆掉你盖好的东西。</p>
+          <p><b>独立船只</b>：工作台或升级系统能搞到手并升级，靠近按 <b>E</b> 驾驶或上船，<b>W/S</b> 前进后退、<b>A/D</b> 转向、<b>E</b> 离开；高阶邮轮/游轮甲板更大、舱室更宽敞。</p>
+          <h3>潜水艇</h3>
+          <p><b>搞到手</b>：先造工作台，按 <b>Q</b> 搓出潜水艇（合金 12、电子零件 10、金属 18、塑料 12、燃料 6），搓完从背包放进海里。<b>开法</b>：靠近按 <b>E</b> 钻进去开，<b>W/S</b> 前进后退、<b>A/D</b> 转向、<b>Space</b> 上浮、<b>C</b> 下潜、<b>E</b> 出来；浮在海面按 <b>R</b> 扛回背包，专门下深海翻遗骸和宝箱。</p>
+          <h3>地面载具</h3>
+          <p><b>车型</b>：海岛、大陆和填海地块都能造越野车、普通轿车、超跑、货车、大巴；商城买车只加可放额度，得进建造选单放出来，买一辆只能放一辆。每种车跑得快慢、起步冲劲、拐弯手感、吃油量全不一样。<b>开法</b>：靠近按 <b>E</b> 上车，<b>W/S</b> 油门、<b>A/D</b> 转向、<b>E</b> 下车，靠近按 <b>R</b> 还能给车改名。只能在海岛、大陆和填海地块上撒欢，没油自动从背包抽燃料补上；高速撞墙会掉血，掏维修包就能修。<b>上邮轮</b>：开着车凑到 Lv.5 以上邮轮/游轮船尾按 <b>E</b> 装上船，到了陆地或填海地块再从船尾卸下来。<b>地产</b>：拿下海岛车库（◈12,000）送越野车，有了车库还能整备加油修车。</p>
+          <h3>大陆城市与道路</h3>
+          <p><b>路网</b>：新手大陆有主干道、横街和街区路口节点，随便开车轧过去。<b>碰撞</b>：城里建筑会挡人和挡车，撞上去降速还可能磕坏车体。<b>交通 AI</b>：马路上会刷民用小车顺着节点来回跑，见着前车或你的车会减速礼让。<b>进屋</b>：部分城里建筑凑近按 <b>E</b> 就能闯进去。<b>屋里</b>：能躺平回状态、在补给站花金币扫水/食物/绷带/燃料/维修包，还能看当前任务进度。<b>城市任务</b>：任务线包揽跑城探索和补给倒卖，做完直接领金币。</p>
+          <h3>战斗机</h3>
+          <p><b>搞到手</b>：商城砸 ◈220,000 买下永久战斗机，立马在你旁边刷出一架，存盘读档位置和状态全留着。<b>开法</b>：靠近按 <b>E</b> 坐进驾驶舱，<b>W/S</b> 油门、<b>A/D</b> 转向、<b>Space</b> 拉升、<b>C</b> 俯冲/降落、<b>Shift</b> 加速、<b>E</b> 跳机。<b>仪表</b>：飞在天上盯着高度、航速、燃料、姿态和机体血量；没油推力暴跌，赶紧找地方迫降，落地低速能自动从背包补油。</p>
         </section>
 
         <section class="wikiPage" data-wiki="systems">
-          <h3>自動釣魚機</h3>
-          <p>在木筏建造「自動釣魚機」（建造選單，最多 20 台）。每台都有獨立效率、進度與拋線／等待／收線動畫，各自全自動累積魚與金幣，升級只影響單台，最高 6 級。到釣魚機<b>正後方</b>按 <b>E</b> 開啟選單，可查看單台效率、領取魚／金幣並升級。</p>
-          <h3>賭場</h3>
-          <p>在市場/賭場面板可進行幸運抽獎，最低下注 ◈10,000。可選擇更高下注金額，獎勵倍率隨下注增加；大獎機率低，中獎機率較高，可能獲得金幣或物品。所有金額為整數。</p>
-          <h3>智慧型手機</h3>
-          <p>在商城購買智慧型手機（◈50,000）後，可從選單或物品使用開啟手機介面。內含首頁、天氣、漁價股市波形、離線程序化地圖與導航、相機、島嶼地產、載具管理、三檔亮度手電筒、指南針、任務、相簿與筆記。相機支援倍率、曝光補償、格線、手動點按對焦、全螢幕取景、REC 計時、快門回饋、拍照 PNG、錄影 MP4（不支援時退回 WebM）與本次執行縮圖；照片只含畫面與左下遊戲浮水印。拿著手機時有 3D 手持模型與手部動態；未購買時無法開啟。地圖不連外部圖磚，筆記與最近照片不寫入進度代碼。</p>
-          <h3>P2P 手把</h3>
-          <p>主機在「更多設定 → 遊戲手柄連接」顯示 6 位數代碼；手把端在首頁輸入代碼連線。連線後可操控移動、視角、互動、釣魚、建造、選單等，並會依情境顯示建議按鈕。斷線後主機恢復螢幕手柄。</p>
-          <h3>進度代碼</h3>
-          <p>進度代碼為壓縮格式 <code>OSDH1-N2-</code>/<code>OSDH1-C2-</code>，舊版 <code>OSDH1-N-</code>/<code>OSDH1-C-</code> 仍可匯入。可在世界選單建立時貼上代碼建立對應世界；作弊世界只會產生作弊代碼。</p>
+          <h3>自动钓鱼机</h3>
+          <p>在木筏上摆「自动钓鱼机」（建造选单，上限 20 台）。每台独立算效率、进度，还有甩竿／等鱼／收线的动画，自己全自动攒鱼和金币，升级只管单台，最高 6 级。走到机器<b>正后方</b>按 <b>E</b> 开菜单，看效率、领鱼和金币、顺便升个级。</p>
+          <h3>赌场</h3>
+          <p>市场或赌场面板能抽幸运大奖，最低下注 ◈10,000。注码越高赔率越狠，头奖概率低但中奖率够高，金币或道具全往兜里砸，全算整数。</p>
+          <h3>智能手机</h3>
+          <p>商城花 ◈50,000 买下智能手机，就能从选单或物品里掏出来折腾。内置首页、天气、鱼价股市波形、离线程序化地图与导航、相机、海岛地产、载具管理、三档亮度手电筒、指南针、任务、相册和笔记。相机支持倍率、曝光补偿、网格、点按对焦、全屏取景、REC 计时、快门震动、拍 PNG、录 MP4（不支持退回 WebM）和本次拍的缩略图；照片只留画面和左下角游戏水印，拎着手机还有 3D 手持模型和手部动作；没买不能开，地图不连外部图砖，笔记和最近照片不写进进度代码。</p>
+          <h3>P2P 手柄</h3>
+          <p>主机在「更多设定 → 游戏手柄连接」亮出 6 位数字代码，手柄端在首页输代码连上来。连上能控走位、视角、互动、钓鱼、建造、选单，还会按当前场景跳建议钮；断线了主机自动切回屏幕手柄。</p>
+          <h3>进度代码</h3>
+          <p>进度代码是压缩格式 <code>OSDH1-N2-</code>／<code>OSDH1-C2-</code>，老版 <code>OSDH1-N-</code>／<code>OSDH1-C-</code> 也能认出来。建世界时贴进去就能造出对应世界；作弊世界只会吐出作弊代码。</p>
         </section>
 
         <section class="wikiPage" data-wiki="threat">
-          <h3>鯊魚</h3>
-          <p>狀態為流浪 → 探查 → 環繞 → 攻擊玩家／啃咬木筏。<b>血水、噪音、夜晚</b>會提高攻擊性與生成上限；防鯊籠有機率完全擋下啃咬。可用左鍵近戰、小刀、魚叉（28 傷害）、魚叉槍（58 傷害）反擊；擊殺固定獲得 <b>10 金幣</b>並掉落生魚與金屬，死鯊會消退紅光、翻肚下沉，不會紅色懸在水面，但血水會引來更多同類。</p>
-          <h3>深海巨獸</h3>
-          <p><b>第 2 天後、夜晚、精神值 &lt; 40</b> 時低機率甦醒：巨大陰影在木筏下方巡游，伴隨低頻震動與畫面搖晃。<b>魚叉對牠無效</b>，只能用深水炸彈驅離；白天退回深海。精神越低，出現機率越高——是「精神」與「深海」兩系統的交會點。</p>
+          <h3>鲨鱼</h3>
+          <p>套路是游荡 → 闻风 → 绕圈 → 扑人／啃木筏。<b>血腥味、吵闹声、大晚上</b>都会让它更疯、刷更多；防鲨笼有机会直接挡下啃咬。左键近战、小刀、鱼叉（28 伤）、鱼叉枪（58 伤）随便招呼；砍死一头稳拿 <b>10 金币</b>，还爆生鱼和金属，死鲨会退红光、翻肚沉底，绝不红着脸飘在水面，但血水会招来更多同伙。</p>
+          <h3>深海巨兽</h3>
+          <p><b>第 2 天以后、大晚上、精神值 &lt; 40</b> 时低概率冒出来：庞然黑影在木筏底下巡游，低频震动加晃镜头晃到你头晕。<b>鱼叉打它跟挠痒一样</b>，只能用深水炸弹轰走，天亮就缩回深海。精神越低越容易招惹它——这就是「精神」撞上「深海」的狠活。</p>
         </section>
 
         <section class="wikiPage" data-wiki="economy">
-          <h3>金幣與海上市場</h3>
-          <p>按 <b>T</b> 開啟市場，可在販售、商城、賭場等分頁切換。價格隨日期、天氣、聲望變動。收入來自釣魚、撈漂流物、探索遺骸、任務、副本、高價材料，以及商城收藏帶來的售價／漁獲加成與每日被動金幣。</p>
+          <h3>金币与海上市场</h3>
+          <p>按 <b>T</b> 开市场，倒卖、商城、赌场分标签随便切。行情跟着天数、天气、声望乱跳；赚钱靠钓鱼、捞破烂、翻遗骸、跑任务、刷副本、卖高价货，再加上商城收藏送的售价／渔获加成和每天白捡的金币。</p>
           <h3>2,000+ 件商城</h3>
-          <p>商城包含多個分類的武器、裝備、效果、遺物、補給、釣餌、改裝、家具、珍藏與藍圖等商品，並新增車輛與土地分類。6 種稀有度（普通→神話），每日 3 件特價 −38%。商品基礎價格不重複，支援搜尋、篩選、排序、分頁。可放置商品採「買一件、放一件」額度：買入後可在建造選單看到可放置數量，實際放置才扣一件，不會買一台車就到處生成。</p>
-          <h3>加成上限與聲望</h3>
-          <p>永久商品效果會累加但套用 <code>Catalog.CAPS</code> 上限，不會無限膨脹。收藏累積「收藏聲望」；與商人交易 +3、救援 +12 聲望，每點降低 0.22% 價格（上限 100）。風暴價格 +24%、雨天 +7%。鑽油平台的無線電信標可呼叫商人。</p>
+          <p>商城塞满武器、装备、效果、遗物、补给、鱼饵、改装、家具、珍藏、蓝图，还加上车辆和土地分类。6 档稀有度（普通→神话），每天 3 件特价砍 38%，基础价绝不撞车，支持搜、筛、排、翻页。可放出来的商品走「买一件、放一件」额度：买了去建造选单看可放数量，真放下去才扣一件，不会买一台车满海乱刷。</p>
+          <h3>加成上限与声望</h3>
+          <p>永久道具效果会叠加上去，但卡着 <code>Catalog.CAPS</code> 上限不让无限膨胀。收藏攒「收藏声望」；跟商人做买卖 +3、救人 +12 声望，每点压低 0.22% 售价（上限 100）。风暴天售价 +24%、雨天 +7%，钻油平台上的无线电信标还能摇人叫来商人。</p>
         </section>
 
         <section class="wikiPage" data-wiki="world">
-          <h3>探索地點</h3>
-          <p>14 座程序化島嶼：近海 6 座加上外海 8 座群島（棕櫚、岩石、淺灘、戰利品），越往外航行仍有島嶼，沒有隱形邊界。另有約 25 個興趣點：沉船（貨箱、保險箱）、鑽油平台（藍圖、合金、無線電信標）、水下遺跡（30 m 藍圖、17 m 合金）、深海實驗室（34 m 高價值資料）。可用海上木橋、平台與燈塔串連航線。</p>
-          <h3>潛水與海底遺骸</h3>
-          <p>按 <b>C</b> 下潛、空白上浮。深度超過 <b>30 m</b> 開始受水壓傷害，並伴隨壓力震動回饋；氧氣依深度加速消耗，低氧時會警告，潛水裝備 +70 秒上限。水下只保留輕微深度感與悶音，已移除擋畫面的大量藍綠微粒、掃動光柱與強烈全螢幕霧色；音效仍會隨深度變悶。海中有 20 種隨機遺骸（含鐵達尼號等），靠近時可見微光探索回饋，可駕駛潛水艇探索、發現並搜索，獲得補給與金幣，記錄於圖鑑的遺骸分頁。</p>
-          <h3>天氣與晝夜</h3>
-          <p>六種天氣：晴朗、多雲、暴風雨、濃霧、酷熱無風、狂風巨浪。首次約 120 秒後轉換，之後每 95–230 秒依機率切換，風向、浪幅、顏色、霧、雲、閃電皆平滑插值。一天 900 秒（15 分鐘），太陽／月亮方位與色溫連續變化；夜晚孤身一人會失去精神，幻覺可能引來不該存在的東西。</p>
+          <h3>探索地盘</h3>
+          <p>14 座程序化海岛：近海 6 座加上外海 8 座群岛（棕榈、岩石、浅滩、战利品），越往外开越有岛，没有空气墙拦你。还有约 25 个搞事点：沉船（货箱、保险箱）、钻油平台（图纸、合金、无线电信标）、水下遗迹（30 米图纸、17 米合金）、深海实验室（34 米高价值数据），拿海上木桥、平台和灯塔连成片随便闯。</p>
+          <h3>潜水与海底遗骸</h3>
+          <p>按 <b>C</b> 下潜、空格上浮。潜过 <b>30 米</b> 水压直接压伤你并带震动反馈；氧气随深度掉得更快，快憋死会警报，潜水装备 +70 秒上限。水下只留一点深度感和闷响，挡视线的蓝绿杂粒、扫射光柱和浓雾全删了；声音会随水深变闷。海里有 20 种随机遗骸（含泰坦尼克号等），凑近有微光提示，开潜艇凑过去探索、发现、搜刮，补给和金币全拿走，顺便记进遗骸图鉴。</p>
+          <h3>天气与昼夜</h3>
+          <p>六种天气：晴朗、多云、暴风雨、浓雾、酷热无风、狂风巨浪。头一回约 120 秒换天，之后每 95–230 秒看心情切，风向、浪高、色调、雾气、云层、闪电全平滑过渡。一天 900 秒（15 分钟），日月方位和色温连贯变幻；晚上孤身一人掉精神，幻觉一闹怪东西就来凑热闹。</p>
         </section>
 
         <section class="wikiPage" data-wiki="progress">
-          <h3>升級工坊（U）</h3>
-          <p><b>釣竿 1→50</b>：前 10 級從漂流木竿到深淵支配者，後 40 級繼續強化拋投、咬鉤、張力、鬆線與稀有率，竿身發光與導環數也逐級進化。<b>木筏 0→100</b>：20 級成為郵輪，100 級成為多層海上旗艦，船身更寬、甲板更多，既有模組不會被覆蓋。<b>庇護所</b>最多 6 座、30 級：從漂流平台一路成長到海之神殿；平台水平浮在水上且逐級放大，內有床與可裝飾擺設，夜晚必須走到床邊按 E 才能跳過黑夜。</p>
-          <h3>任務與漂流者</h3>
-          <p>任務鏈共 <b>22 個目標</b>，完成直接發放金幣，HUD 右側顯示下一個目標（小螢幕會隱藏）。海上有漂流者：商人（動態報價）與遇難者（需 2 水／2 熟食／6 木材，報酬合金、電子零件、珍珠），靠近按 <b>E</b> 互動，小地圖以黃／紅標示。</p>
-          <h3>深淵副本（G）</h3>
-          <p>在任何地方按 <b>G</b> 或點 HUD 的「副本」即可選擇副本。共有 <b>5 個截然不同的場景</b>：沉沒金庫、珊瑚神殿、冰封沉船、熔岩鑄造廠、深淵神殿，各有專屬地形、角色外觀與怪物色調。副本是獨立封閉的 3D 競技場：你的裝備與背包會被封存，出來後原樣歸還，進場只給你<b>一把刀</b>。每張圖共 <b>5 波</b>敵人（深淵史萊姆、溺水船員、怨靈、金庫守衛，組合隨地圖變化），每隻都會直接掉金幣，通關另有 ◈ 320 獎勵。左鍵／觸控「攻擊」揮刀，連擊會提高傷害；清空所有波次後北方傳送門啟動，走進去按 <b>E</b> 結算。死亡會被拖出副本並損失三成收入。<b>每張地圖進入後冷卻 2 小時</b>，五張圖各自獨立計時。</p>
-          <h3>進度代碼、8 世界與外掛</h3>
-          <p>本作為<b>盜版高仿版</b>，無法連接官方伺服器，不需要登入，所有人一開始就是「高仿盜版」狀態，可使用全部畫質選項（但皆會卡頓），世界由自己建立。進度只存在瀏覽器 <code>localStorage</code>（格式 <code>v:2</code>，向後相容），沒有自動上傳與方案開關。首頁按<b>開始漂流</b>會先進<b>世界選單</b>：只列出你已建立的世界，可進入或刪除；建立新世界時可填名稱、選 Minecraft 風格<b>世界型態</b>（標準海洋／群島／平坦海洋／放大地形／陸地世界）、設地形種子，或直接貼上進度代碼建立。世界一旦建立就不能再貼代碼覆蓋，必須刪除重創。建立／切換後「進度與世界」面板會自動填入該世界的長代碼：一般進度是 <code>OSDH1-N2-</code>（壓縮），在另一台裝置用它建立新世界即可繼續；啟用任一外掛後才會出現 <code>OSDH1-C2-</code> 作弊按鈕，作弊世界的代碼貼到哪裡，哪裡就會標記為作弊進度，從此不再出現無作弊按鈕。新代碼採 <b>壓縮 + 128 位元檢查碼</b>與<b>每段防竄改碼</b>，更短且難以亂改；舊版 <code>OSDH1-N-</code>/<code>OSDH1-C-</code> 代碼仍可貼入並自動相容。地形種子與世界型態都寫進進度代碼，跨裝置地形一致。圖鑑、商城收藏、餌料、釣竿、木筏、庇護所與快捷欄配置全部寫入存檔；模組設定、航點、副本冷卻與作弊數值各自獨立存放，不會汙染進度。清除網站資料會一併清除本機進度。</p>
+          <h3>升级工坊（U）</h3>
+          <p><b>钓竿 1→50</b>：前 10 级从漂流木竿一路冲到深渊支配者，后 40 级继续猛拉甩竿、咬钩、张力、松线和稀有率，竿身发光和导环数也跟着狂涨。<b>木筏 0→100</b>：20 级变身邮轮，100 级直接封神多层海上旗舰，船身更宽、甲板更多，既有模块绝不盖掉。<b>庇护所</b>最多 6 座、30 级：从漂流平台一路长成海之神殿；平台水平浮在水上越升越大，里面有床和装饰，晚上必须摸到床边按 E 才跳得过黑夜。</p>
+          <h3>任务与漂流者</h3>
+          <p>任务线一共 <b>22 个目标</b>，做完直接发金币，HUD 右边挂着下一个目标（小屏会自动收起）。海上有漂流者：商人（浮动报价）和遇难者（要 2 水／2 熟食／6 木材，给合金、电子零件、珍珠），靠近按 <b>E</b> 搭话，小地图用黄／红点标出来。</p>
+          <h3>深渊副本（G）</h3>
+          <p>随时按 <b>G</b> 或戳 HUD「副本」就能挑副本。一共 <b>5 个花样百出的场景</b>：沉没金库、珊瑚神殿、冰封沉船、熔岩铸造厂、深渊神殿，各自地形、角色扮相和怪物色调全不同。副本是封闭 3D 斗场：你的装备和背包先封存，出来原样还你，进场只给你<b>一把刀</b>。每张图 <b>5 波</b>怪（深渊史莱姆、溺水船员、怨灵、金库守卫，阵容随图变），每只都直接爆金币，打通再送 ◈ 320。左键或触控「攻击」挥刀，连击越高砍越狠；清光波次北方传送门亮起，走进去按 <b>E</b> 结算。躺平被拖出来会扣三成进账；<b>每张图进一次冷却 2 小时</b>，五张图各自算账。</p>
+          <h3>进度代码、8 世界与外挂</h3>
+          <p>本座是<b>霸主狂暴版</b>，根本不鸟什么官方服务器，免登录，一上来就给你全开全画质全功能，地盘自己打出来。进度只死死存在浏览器 <code>localStorage</code>（格式 <code>v:2</code>，向后兼容），没有瞎自动上传和狗屁方案开关。首页戳<b>开局称霸</b>先进<b>世界选单</b>：只摆你亲手建好的世界，能进能删；建新世界能起名、挑 Minecraft 风格<b>世界型态</b>（标准海洋／群岛／平坦海洋／放大地形／陆地世界）、填种子，也能直接贴进度代码建世。世界一旦立好就不能用代码强行覆盖，不服就删了重造。建世或切世后「进度与世界」面板自动填进这串世界的长代码：正常进度是 <code>OSDH1-N2-</code>（压缩），贴到别台设备建新世界就能继续浪；开了外挂才冒出 <code>OSDH1-C2-</code> 作弊按钮，作弊代码贴到哪都带作弊印记，从此再也别想掏出无作弊按钮。新代码走 <b>压缩 + 128 位校验码</b>加<b>每段防篡改码</b>，更短更硬气，老版 <code>OSDH1-N-</code>／<code>OSDH1-C-</code> 也能直接导入。种子和世界型态全写进代码，跨设备地形一模一样。图鉴、商城收藏、鱼饵、钓竿、木筏、庇护所、快捷栏配置全进存档；模组设定、航点、副本冷却、作弊数值各管各的，绝不搞混。清掉网站数据会把本机进度连根拔起。</p>
         </section>
 
         <section class="wikiPage" data-wiki="about">
-          <h3>關於本遊戲</h3>
-          <p>《Ocean Survival: Deep Horizon》是一款<b>零依賴</b>、可直接雙擊 <code>index.html</code> 執行的開放世界海洋生存遊戲。所有幾何、材質、貼圖、音效皆由程式即時生成，部分仿製細節與效能表現可能不夠完美。</p>
-          <p>引擎：Deep Horizon Engine（自製 WebGL2 前向渲染器），最新版本 <b>5.0</b>。本版共 19 支程式、51 項模組（37 正規＋14 外掛）、8 個世界與進度代碼。授權：可自由修改與遊玩。</p>
-          <h3>所屬公司</h3>
-          <p class="wikiCompany">本作品所屬公司：<a href="https://frx-2026.vercel.app/" target="_blank" rel="noopener noreferrer">ggtcn</a></p>
-          <p class="small">網址：https://frx-2026.vercel.app/</p>
+          <h3>关于本座</h3>
+          <p>《Ocean Survival: Deep Horizon》是一款<b>零依赖</b>、双击 <code>index.html</code> 就能开干的开放世界海洋生存狂作。几何、材质、贴图、音效全由代码当场搓出来，卡顿和狂气一起奉上。</p>
+          <p>引擎：Deep Horizon Engine（自研 WebGL2 前向渲染器），霸主版 <b>5.0</b>。全套 19 个脚本、51 项模组（37 常规＋14 外挂）、8 个世界与进度代码。授权：随便改、随便玩，老子不拦着。</p>
+          <h3>所属公司</h3>
+          <p class="wikiCompany">本作品所属公司：<a href="https://frx-2026.vercel.app/" target="_blank" rel="noopener noreferrer">ggtcn</a>（狂傲出品，谁与争锋）</p>
+          <p class="small">网址：https://frx-2026.vercel.app/</p>
         </section>
 
       </div>
-      <div class="modalFoot"><span class="small">遊戲內百科。所屬公司：<a href="https://frx-2026.vercel.app/" target="_blank" rel="noopener noreferrer">ggtcn</a></span><button class="close" data-close>關閉</button></div>
+      <div class="modalFoot"><span class="small">游戏内百科。所属公司：<a href="https://frx-2026.vercel.app/" target="_blank" rel="noopener noreferrer">ggtcn</a></span><button class="close" data-close>关闭</button></div>
     </div>
   </div>
 
@@ -911,11 +911,11 @@
         <div class="mcSubtitle">D E E P &nbsp; H O R I Z O N</div>
       </div>
       <div class="mcStage">
-        <div id="loadStep" class="mcStep">初始化引擎…</div>
+        <div id="loadStep" class="mcStep">狂暴引擎点火中…</div>
         <div class="mcBarWrap"><div id="loadBar"><i></i></div><span id="loadPct">0%</span></div>
       </div>
-      <div id="loadTip" class="mcTip">提示：按 WASD 移動，滑鼠轉視角。</div>
-      <div class="mcFooter">本機完整版 · 旗艦版 · v5.0 · ggtcn</div>
+      <div id="loadTip" class="mcTip">狂徒提示：WASD 乱走，鼠标甩视角，卡顿也是气势！</div>
+      <div class="mcFooter">本机狂暴版 · 霸主旗舰 · v5.0 · ggtcn</div>
     </div>
   </div>
 
@@ -946,7 +946,7 @@
 <script>
 (function () {
   var q = new URLSearchParams(location.search);
-  // 自動化測試／截圖走快速載入；一般玩家才播完整全螢幕動畫
+  // 自动化测试／截图走快速加载；一般玩家才播完整全屏动画
   window.__fastLoad = q.has('selftest') || q.has('debug') || q.has('autostart') || q.has('frames');
   if (q.has('frames')) window.__maxFrames = parseInt(q.get('frames'), 10) || 0;
   if (q.has('norender')) window.__noRender = true;
@@ -958,7 +958,7 @@
   addEventListener('unhandledrejection', function (e) {
     window.__errs.push('promise: ' + (e.reason && e.reason.message || e.reason));
   });
-  // 等待條件成立再執行，避免非同步載入還沒完成就開始測試
+  // 等待条件成立再执行，避免非同步加载还没完成就开测
   function waitFor(test, cb, timeout) {
     var t0 = Date.now();
     (function check() {
@@ -986,12 +986,12 @@
         if (OS.Game && OS.Game.started) OS.Game.spawnDrifter(q.get('drifter'), 18);
       }, 1200);
       if (q.has('frames')) setTimeout(function () {
-        if (OS.Game) OS.Game.fade = 0;   // 自動截圖時關掉開場淡入，畫面才可比較
+        if (OS.Game) OS.Game.fade = 0;   // 自动截图时关掉开场淡入，画面才好对比
       }, 200);
       if (q.has('clean')) { var ui = document.getElementById('ui'); if (ui) ui.style.opacity = '0'; }
     }, 250);
   }
-  /* ---------------------------------------------------------- 內建煙霧測試 */
+  /* ---------------------------------------------------------- 内建冒烟测试 */
   if (q.has('selftest')) {
     waitFor(function () { return window.OS && OS.Game && OS.Game.started; }, function () {
     setTimeout(function () {
@@ -1010,7 +1010,7 @@
       function sim(n) { for (var i = 0; i < n; i++) G.update(1 / 30); }
 
 
-      step('資源注入', function () {
+      step('资源灌满', function () {
         Object.assign(P.inv, { wood: 2000, plastic: 1200, metal: 900, cloth: 500, fiber: 600, electronics: 300, alloy: 120, water: 8, food: 6, crop: 6, fishRaw: 6, bandage: 6, repairKit: 4, fuel: 60, flare: 4, pearl: 3 });
       });
       step('UI 面板', function () {
@@ -1020,21 +1020,21 @@
         OS.UI.openMods(); OS.UI.renderMods();
         OS.UI.openWiki();
         var wt = document.getElementById('wikiTabs');
-        if (!wt || wt.querySelectorAll('button').length < 11) throw new Error('百科分頁不足');
+        if (!wt || wt.querySelectorAll('button').length < 11) throw new Error('百科分页不足');
         var wp = document.querySelector('#wikiBody .wikiPage:not(.hidden)');
-        if (!wp || !wp.textContent.trim()) throw new Error('百科內容未顯示');
-        if (!document.getElementById('touchPause') || !document.getElementById('touchMenuBtn')) throw new Error('手機功能列缺按鈕');
-        if (document.querySelectorAll('#touchMenu [data-menu]').length < 12) throw new Error('手機選單功能不足');
-        if (!document.getElementById('oceanBg')) throw new Error('缺少首頁 360 全景畫布 #oceanBg');
-        if (OS.Auth.capQuality('ultimate') !== 'rtx' || OS.Auth.maxQuality() !== 'rtx') throw new Error('舊 ultimate 未對應最高畫質 rtx');
+        if (!wp || !wp.textContent.trim()) throw new Error('百科内容未显示');
+        if (!document.getElementById('touchPause') || !document.getElementById('touchMenuBtn')) throw new Error('手机功能列缺按钮');
+        if (document.querySelectorAll('#touchMenu [data-menu]').length < 12) throw new Error('手机选单功能不足');
+        if (!document.getElementById('oceanBg')) throw new Error('缺少首页 360 全景画布 #oceanBg');
+        if (OS.Auth.capQuality('ultimate') !== 'rtx' || OS.Auth.maxQuality() !== 'rtx') throw new Error('旧 ultimate 未对应最高画质 rtx');
         var qs = document.getElementById('quality');
-        if (!qs || qs.options.length !== 7) throw new Error('畫質選項不是 7 段：' + (qs ? qs.options.length : 0));
+        if (!qs || qs.options.length !== 7) throw new Error('画质选项不是 7 段：' + (qs ? qs.options.length : 0));
         ['eco', 'low', 'medium', 'high', 'ultra', 'cinematic', 'rtx'].forEach(function (key) {
           var found = false;
           for (var i = 0; i < qs.options.length; i++) if (qs.options[i].value === key) found = true;
-          if (!found) throw new Error('缺少畫質 ' + key);
+          if (!found) throw new Error('缺少画质 ' + key);
         });
-        OS.UI.closeAll(); OS.UI.toast('selftest', 'info');
+        OS.UI.closeAll(); OS.UI.toast('selftest 狂暴通过', 'info');
       });
       step('全部合成配方', function () {
         for (var i = 0; i < OS.RECIPES.length; i++) {
@@ -1043,7 +1043,7 @@
           G.craft(r.id);
         }
       });
-      step('全部建造模組', function () {
+      step('全部建造模块', function () {
         for (var gx = -2; gx <= 12; gx++) for (var gz = -2; gz <= 6; gz++) {
           if (R.cell(gx, gz)) continue;
           G.placeModule('foundation', gx, gz, 0);
@@ -1057,88 +1057,88 @@
             placed[id] = true;
           }
         }
-        log.push('     筏體格數=' + R.cells.size + ' 浮力=' + Math.round(R.buoyancy) + ' 重量=' + Math.round(R.weight) + ' 模組種類=' + Object.keys(placed).length);
+        log.push('     筏体格数=' + R.cells.size + ' 浮力=' + Math.round(R.buoyancy) + ' 重量=' + Math.round(R.weight) + ' 模块种类=' + Object.keys(placed).length);
       });
-      step('筏體重建', function () { R.build(OS.Renderer.gl); });
-      step('金幣經濟與市場', function () {
+      step('筏体重建', function () { R.build(OS.Renderer.gl); });
+      step('金币经济与市场', function () {
         var PR = OS.Progression;
         P.inv.fishRaw = Math.max(P.inv.fishRaw || 0, 12);
         G.prog.coins = 0;
         var c0 = G.prog.coins;
         G.sellItem('fishRaw', 3);
-        if (!(G.prog.coins > c0)) throw new Error('賣出未取得金幣');
+        if (!(G.prog.coins > c0)) throw new Error('卖出未拿到金币');
         var price = PR.buyPrice(G, PR.BUY[0]);
         G.prog.coins = price + 5;
-        if (!G.buyItem(PR.BUY[0])) throw new Error('購買失敗');
-        if (G.prog.coins !== 5) throw new Error('扣款錯誤 ' + G.prog.coins);
-        log.push('     賣魚後金幣=' + G.prog.coins + ' 任務進度=' + G.prog.questIndex);
+        if (!G.buyItem(PR.BUY[0])) throw new Error('购买失败');
+        if (G.prog.coins !== 5) throw new Error('扣款算错 ' + G.prog.coins);
+        log.push('     卖鱼后金币=' + G.prog.coins + ' 任务进度=' + G.prog.questIndex);
       });
-      step('商城商品與分類', function () {
+      step('商城商品与分类', function () {
         var C = OS.Catalog;
-        if (!C) throw new Error('商城模組未載入');
-        if (C.count < 500) throw new Error('商城商品數不足：' + C.count);
+        if (!C) throw new Error('商城模组未加载');
+        if (C.count < 500) throw new Error('商城商品数不足：' + C.count);
         if (C.permanentCount < 400) throw new Error('永久商品不足：' + C.permanentCount);
-        if (C.CATS.length < 10) throw new Error('分類不足：' + C.CATS.length);
+        if (C.CATS.length < 10) throw new Error('分类不足：' + C.CATS.length);
         var ids = {}, dup = 0;
         for (var i = 0; i < C.items.length; i++) {
           if (ids[C.items[i].id]) dup++;
           ids[C.items[i].id] = 1;
-          if (!(C.items[i].price > 0)) throw new Error('商品價格異常：' + C.items[i].name);
-          if (!C.items[i].effectText) throw new Error('商品缺少效果說明：' + C.items[i].name);
+          if (!(C.items[i].price > 0)) throw new Error('商品价格异常：' + C.items[i].name);
+          if (!C.items[i].effectText) throw new Error('商品缺效果说明：' + C.items[i].name);
         }
-        if (dup) throw new Error('商品 id 重複 ' + dup + ' 件');
-        if (C.specialIds(G).length !== 3) throw new Error('每日特價不是 3 件');
-        log.push('     商城 ' + C.count + ' 件（永久 ' + C.permanentCount + '）／分類 ' + C.CATS.length + '／特價 3 件');
+        if (dup) throw new Error('商品 id 撞车 ' + dup + ' 件');
+        if (C.specialIds(G).length !== 3) throw new Error('每日特价不是 3 件');
+        log.push('     商城 ' + C.count + ' 件（永久 ' + C.permanentCount + '）／分类 ' + C.CATS.length + '／特价 3 件');
       });
-      step('商城購買與永久加成', function () {
+      step('商城购买与永久加成', function () {
         var C = OS.Catalog;
         G.prog.coins = 3000000;
         var bait = C.items.filter(function (i) { return i.consumable; })[0];
-        if (!G.buyCatalogItem(bait)) throw new Error('餌料購買失敗');
-        if (!(G.prog.catalog.bait[bait.id] > 0)) throw new Error('餌料未入庫');
+        if (!G.buyCatalogItem(bait)) throw new Error('鱼饵购买失败');
+        if (!(G.prog.catalog.bait[bait.id] > 0)) throw new Error('鱼饵未入库');
         G.prog.catalog.activeBait = bait.id;
         var perm = C.items.filter(function (i) { return i.permanent && !G.prog.catalog.owned[i.id]; })[0];
         var key = perm.effect && perm.effect.key;
         var before = G.catStats();
         var v0 = (key && (key in C.CAPS)) ? before[key] : null;
-        if (!G.buyCatalogItem(perm)) throw new Error('永久商品購買失敗');
-        if (!G.prog.catalog.owned[perm.id]) throw new Error('收藏未記錄');
+        if (!G.buyCatalogItem(perm)) throw new Error('永久商品购买失败');
+        if (!G.prog.catalog.owned[perm.id]) throw new Error('收藏未记账');
         var after = G.catStats();
-        if (after._owned < 1) throw new Error('收藏統計錯誤 ' + after._owned);
-        if (v0 !== null && after[key] <= v0 && v0 < C.CAPS[key]) throw new Error('永久加成未生效 ' + key);
-        if (G.prog.counters.catalogOwned !== after._owned) throw new Error('收藏計數不同步 ' + G.prog.counters.catalogOwned + '/' + after._owned);
-        if (G.buyCatalogItem(perm)) throw new Error('重複購買永久商品未被阻擋');
-        log.push('     購買「' + bait.name + '」「' + perm.name + '」收藏 ' + after._owned + '/' + after._total + ' 聲望 ' + after._prestige);
+        if (after._owned < 1) throw new Error('收藏统计翻车 ' + after._owned);
+        if (v0 !== null && after[key] <= v0 && v0 < C.CAPS[key]) throw new Error('永久加成没生效 ' + key);
+        if (G.prog.counters.catalogOwned !== after._owned) throw new Error('收藏计数对不上 ' + G.prog.counters.catalogOwned + '/' + after._owned);
+        if (G.buyCatalogItem(perm)) throw new Error('重复买永久商品竟没拦住');
+        log.push('     买下「' + bait.name + '」「' + perm.name + '」收藏 ' + after._owned + '/' + after._total + ' 声望 ' + after._prestige);
       });
-      step('餌料消耗', function () {
+      step('鱼饵消耗', function () {
         var C = OS.Catalog, st = G.prog.catalog;
         var bait = C.items.filter(function (i) { return i.consumable; })[0];
         st.bait[bait.id] = 5; st.activeBait = bait.id;
         var b = G.takeBait();
-        if (!b) throw new Error('未取得餌料');
-        if (st.bait[bait.id] !== 4) throw new Error('餌料未消耗 ' + st.bait[bait.id]);
-        if (b.usesLeft !== 4) throw new Error('餌料剩餘次數錯誤 ' + b.usesLeft);
-        log.push('     餌料「' + bait.name + '」剩餘 ' + st.bait[bait.id] + ' 次');
+        if (!b) throw new Error('没拿到鱼饵');
+        if (st.bait[bait.id] !== 4) throw new Error('鱼饵没扣掉 ' + st.bait[bait.id]);
+        if (b.usesLeft !== 4) throw new Error('鱼饵剩几次算错 ' + b.usesLeft);
+        log.push('     鱼饵「' + bait.name + '」还剩 ' + st.bait[bait.id] + ' 次');
       });
-      step('圖鑑紀錄', function () {
+      step('图鉴纪录', function () {
         var list = OS.FISH_TABLE;
-        if (!list || list.length < 30) throw new Error('魚種不足 ' + (list && list.length));
+        if (!list || list.length < 30) throw new Error('鱼种不足 ' + (list && list.length));
         var before = OS.Progression.codexCount(G);
         var f = list[list.length - 1];
         G.recordCatch(f, (f.max || 1) * 0.9);
         var after = OS.Progression.codexCount(G);
         var rec = G.prog.codex[f.id];
-        if (!rec || rec.n < 1) throw new Error('圖鑑未記錄');
-        if (!(rec.best > 0)) throw new Error('最大重量未記錄');
-        if (after < before) throw new Error('圖鑑計數倒退 ' + before + '→' + after);
+        if (!rec || rec.n < 1) throw new Error('图鉴没记上');
+        if (!(rec.best > 0)) throw new Error('最大体重没记上');
+        if (after < before) throw new Error('图鉴计数倒退 ' + before + '→' + after);
         OS.UI.openCodex();
         OS.UI.renderCodex();
         OS.UI.openMarket('shop');
         OS.UI.renderShop();
         OS.UI.closeAll();
-        log.push('     圖鑑 ' + after + '/' + list.length + '（' + f.name + ' ' + rec.best.toFixed(1) + 'kg）');
+        log.push('     图鉴 ' + after + '/' + list.length + '（' + f.name + ' ' + rec.best.toFixed(1) + 'kg）');
       });
-      step('釣魚張力與鬆線', function () {
+      step('钓鱼张力与松线', function () {
         var F = G.fishing;
         F.reset();
         F.state = 'fight';
@@ -1146,121 +1146,121 @@
         F.tension = 0.3; F.fishStamina = 1; F.slack = 0; F.bait = null;
         OS.Input.mouse.left = true; OS.Input.mouse.leftPressed = false;
         sim(30);
-        if (!(F.tension > 0.3)) throw new Error('按住左鍵未提升張力 ' + F.tension);
-        if (!(F.fishStamina < 1)) throw new Error('魚體力未下降 ' + F.fishStamina);
+        if (!(F.tension > 0.3)) throw new Error('按住左键张力没涨 ' + F.tension);
+        if (!(F.fishStamina < 1)) throw new Error('鱼体力没掉 ' + F.fishStamina);
         OS.Input.mouse.left = false;
         var t0 = F.tension;
         sim(12);
-        if (!(F.tension < t0)) throw new Error('放開左鍵張力未下降 ' + t0 + '→' + F.tension);
+        if (!(F.tension < t0)) throw new Error('松开左键张力没降 ' + t0 + '→' + F.tension);
         F.reset();
         OS.Input.mouse.left = false;
-        log.push('     張力 0.3→' + t0.toFixed(2) + '→' + F.tension.toFixed(2) + '，體力消耗正常');
+        log.push('     张力 0.3→' + t0.toFixed(2) + '→' + F.tension.toFixed(2) + '，鱼体力掉得够狠');
       });
-      step('釣竿 50 級', function () {
+      step('钓竿 50 级', function () {
         var PR = OS.Progression;
         G.prog.coins = 50000000;
         Object.assign(P.inv, { wood: 50000, metal: 50000, cloth: 50000, fiber: 50000, plastic: 50000, electronics: 50000, alloy: 50000, pearl: 5000 });
         for (var i = 0; i < 60 && G.prog.rodTier < 50; i++) {
-          if (!G.upgradeRod()) throw new Error('升級失敗於 Lv.' + G.prog.rodTier);
+          if (!G.upgradeRod()) throw new Error('升级卡死在 Lv.' + G.prog.rodTier);
         }
-        if (G.prog.rodTier !== 50) throw new Error('釣竿未達 Lv.50：' + G.prog.rodTier);
-        if (!P.tools.rod) throw new Error('基本釣竿遺失');
-        log.push('     釣竿 Lv.' + G.prog.rodTier + ' 稀有率=' + PR.rodStats(G.prog.rodTier).rare);
+        if (G.prog.rodTier !== 50) throw new Error('钓竿没冲上 Lv.50：' + G.prog.rodTier);
+        if (!P.tools.rod) throw new Error('基础钓竿丢了');
+        log.push('     钓竿 Lv.' + G.prog.rodTier + ' 稀有率=' + PR.rodStats(G.prog.rodTier).rare);
       });
-      step('小刀 30 級 / 開局永久裝備', function () {
+      step('小刀 30 级 / 开局永久装备', function () {
         var PR = OS.Progression;
-        if (!P.tools.knife) throw new Error('開局沒有附贈小刀');
-        if (G.prog.knifeTier !== 1) throw new Error('小刀初始等級錯誤：' + G.prog.knifeTier);
-        if (G.hotbarItems().length !== 9 || G.hotbarItems()[8].key !== 'knife') throw new Error('快捷欄第九格不是小刀');
-        // 舊存檔第九格是撈取鉤，讀檔後要自動換成小刀，且仍保有右鍵拋鉤
+        if (!P.tools.knife) throw new Error('开局没给小刀');
+        if (G.prog.knifeTier !== 1) throw new Error('小刀初始等级不对：' + G.prog.knifeTier);
+        if (G.hotbarItems().length !== 9 || G.hotbarItems()[8].key !== 'knife') throw new Error('快捷栏第九格不是小刀');
+        // 旧存档第九格是捞取钩，读档后自动换小刀，右键甩钩照样留着
         G.setHotbarLayout(['water', 'food', 'crop', 'bandage', 'flare', 'rod', 'spear', 'harpoon', 'hook']);
-        if (G.hotItem(8).key !== 'knife') throw new Error('舊快捷欄 hook 未轉成 knife');
+        if (G.hotItem(8).key !== 'knife') throw new Error('旧快捷栏 hook 没转成 knife');
         G.setHotbarLayout(null);
         P.equip = 'knife';
         var dmg0 = G.attackSpec().dmg;
         G.prog.coins = 50000000;
         Object.assign(P.inv, { wood: 50000, metal: 50000, cloth: 50000, fiber: 50000, alloy: 50000, electronics: 50000, pearl: 5000 });
         for (var i = 0; i < 40 && G.prog.knifeTier < 30; i++) {
-          if (!G.upgradeKnife()) throw new Error('小刀升級失敗於 Lv.' + G.prog.knifeTier);
+          if (!G.upgradeKnife()) throw new Error('小刀升级卡死在 Lv.' + G.prog.knifeTier);
         }
-        if (G.prog.knifeTier !== 30) throw new Error('小刀未達 Lv.30：' + G.prog.knifeTier);
-        if (!P.tools.knife) throw new Error('升級後小刀遺失');
+        if (G.prog.knifeTier !== 30) throw new Error('小刀没冲上 Lv.30：' + G.prog.knifeTier);
+        if (!P.tools.knife) throw new Error('升完级小刀丢了');
         P.equip = 'knife';
         var spec = G.attackSpec();
-        if (spec.dmg !== PR.knifeStats(30).dmg || !(spec.dmg > dmg0)) throw new Error('小刀升級未提升傷害：' + dmg0 + '→' + spec.dmg);
-        if (!(spec.range > 4.4) || !(spec.cd < 0.42)) throw new Error('小刀升級未提升範圍或攻速');
-        if (!PR.knifeVisual(30).blade) throw new Error('小刀外觀資料缺失');
-        log.push('     小刀 Lv.' + G.prog.knifeTier + ' 傷害=' + spec.dmg + ' 距離=' + spec.range + 'm 間隔=' + spec.cd + 's，永久不壞');
+        if (spec.dmg !== PR.knifeStats(30).dmg || !(spec.dmg > dmg0)) throw new Error('小刀升级没加伤害：' + dmg0 + '→' + spec.dmg);
+        if (!(spec.range > 4.4) || !(spec.cd < 0.42)) throw new Error('小刀升级没加刀风或攻速');
+        if (!PR.knifeVisual(30).blade) throw new Error('小刀外观数据缺了');
+        log.push('     小刀 Lv.' + G.prog.knifeTier + ' 伤害=' + spec.dmg + ' 范围=' + spec.range + 'm 间隔=' + spec.cd + 's，永不折断');
       });
-      step('木筏 100 級', function () {
+      step('木筏 100 级', function () {
         G.prog.coins = 300000000;
         Object.assign(P.inv, { wood: 100000, metal: 100000, cloth: 100000, fiber: 100000, plastic: 100000, electronics: 100000, alloy: 100000, pearl: 20000 });
         var beforeDevices = R.allInstances().filter(function (i) { return i.layer !== 'foundation'; }).length;
         for (var i = 0; i < 110 && G.prog.raftLevel < 100; i++) {
-          if (!G.upgradeRaft()) throw new Error('升級失敗於 Lv.' + G.prog.raftLevel);
+          if (!G.upgradeRaft()) throw new Error('升级卡死在 Lv.' + G.prog.raftLevel);
         }
-        if (G.prog.raftLevel !== 100) throw new Error('木筏未達 Lv.100：' + G.prog.raftLevel);
-        if (R.cells.size < R.maxCells()) throw new Error('甲板未擴建 ' + R.cells.size + '/' + R.maxCells());
+        if (G.prog.raftLevel !== 100) throw new Error('木筏没冲上 Lv.100：' + G.prog.raftLevel);
+        if (R.cells.size < R.maxCells()) throw new Error('甲板没扩满 ' + R.cells.size + '/' + R.maxCells());
         var afterDevices = R.allInstances().filter(function (i) { return i.layer !== 'foundation'; }).length;
-        if (afterDevices < beforeDevices) throw new Error('升級覆蓋了既有模組 ' + beforeDevices + '→' + afterDevices);
-        log.push('     木筏 Lv.' + G.prog.raftLevel + ' 格數=' + R.cells.size + '/' + R.maxCells() + ' 模組保留=' + afterDevices);
+        if (afterDevices < beforeDevices) throw new Error('升级把既有模块拆掉了 ' + beforeDevices + '→' + afterDevices);
+        log.push('     木筏 Lv.' + G.prog.raftLevel + ' 格数=' + R.cells.size + '/' + R.maxCells() + ' 模块全留着=' + afterDevices);
       });
-      step('船底破洞修復 / 浮力恢復', function () {
+      step('船底破洞修复 / 浮力恢复', function () {
         var inst = null;
         for (var c of R.cells.values()) {
           if (c.foundation && !c.foundation.destroyed) { inst = c.foundation; break; }
         }
-        if (!inst) throw new Error('找不到可破壞的底座');
+        if (!inst) throw new Error('找不到可砸烂的底座');
         var saved = { x: P.pos.x, y: P.pos.y, z: P.pos.z };
         var buoy0 = Math.round(R.buoyancy), cells0 = R.cells.size;
         var wx = R.origin.x + inst.gx * 2, wz = R.origin.z + inst.gz * 2;
         inst.hp = 0;
         R.removeInstance(inst);
-        if (!inst.destroyed) throw new Error('底座被毀未標記為破洞');
-        if (R.cells.size !== cells0) throw new Error('破洞被刪除，之後無法修復');
+        if (!inst.destroyed) throw new Error('底座烂了没记成破洞');
+        if (R.cells.size !== cells0) throw new Error('破洞被删掉，以后没法补了');
         R.build(OS.Renderer.gl);
-        if (!(R.buoyancy < buoy0)) throw new Error('破洞仍提供浮力 ' + buoy0 + '→' + R.buoyancy);
-        if (R.surfaceAt(wx, wz) > -Infinity) throw new Error('破洞仍可站立');
+        if (!(R.buoyancy < buoy0)) throw new Error('破洞还在撑浮力 ' + buoy0 + '→' + R.buoyancy);
+        if (R.surfaceAt(wx, wz) > -Infinity) throw new Error('破洞还能站人');
         P.inv.wood = Math.max(P.inv.wood || 0, 2);
         G.repairModule(inst);
-        if (inst.destroyed || !(inst.hp > 0)) throw new Error('木材未補回破洞');
+        if (inst.destroyed || !(inst.hp > 0)) throw new Error('木材没补上破洞');
         R.build(OS.Renderer.gl);
-        if (Math.round(R.buoyancy) !== buoy0) throw new Error('木材修復後浮力未恢復：' + buoy0 + '→' + Math.round(R.buoyancy));
-        // 維修包也必須補得起來，且一次修到滿血
+        if (Math.round(R.buoyancy) !== buoy0) throw new Error('木材补完浮力没回来：' + buoy0 + '→' + Math.round(R.buoyancy));
+        // 维修包也得补得上，一次修满
         inst.hp = 0; R.removeInstance(inst);
         P.inv.repairKit = 1;
         P.pos.x = wx; P.pos.z = wz; P.pos.y = R.y + 0.5;
         G.useItem('repairKit');
-        if (inst.destroyed || !(inst.hp > 0)) throw new Error('維修包未補回破洞');
+        if (inst.destroyed || !(inst.hp > 0)) throw new Error('维修包没补上破洞');
         R.build(OS.Renderer.gl);
-        if (Math.round(R.buoyancy) !== buoy0) throw new Error('維修包修復後浮力未恢復：' + buoy0 + '→' + Math.round(R.buoyancy));
+        if (Math.round(R.buoyancy) !== buoy0) throw new Error('维修包补完浮力没回来：' + buoy0 + '→' + Math.round(R.buoyancy));
         P.pos.x = saved.x; P.pos.y = saved.y; P.pos.z = saved.z;
-        log.push('     破洞浮力 ' + buoy0 + ' → 修復後 ' + Math.round(R.buoyancy) + '，木材／維修包都能補洞');
+        log.push('     破洞浮力 ' + buoy0 + ' → 补完 ' + Math.round(R.buoyancy) + '，木材和维修包都能硬补');
       });
-      step('海上庇護所', function () {
+      step('海上庇护所', function () {
         G.prog.coins = 30000000;
         Object.assign(P.inv, { wood: 50000, cloth: 50000, metal: 50000, electronics: 50000, alloy: 50000, pearl: 5000 });
-        if (!G.buyShelter()) throw new Error('購買第一座庇護所失敗');
+        if (!G.buyShelter()) throw new Error('第一座庇护所没盖成');
         var s = G.shelters[0];
-        if (!s || s.tier !== 1) throw new Error('庇護所未建立');
+        if (!s || s.tier !== 1) throw new Error('庇护所没出来');
         var h = s.surfaceAt(s.pos.x, s.pos.z);
-        if (!(h > -Infinity)) throw new Error('庇護所平台無法站立');
+        if (!(h > -Infinity)) throw new Error('庇护所平台站不住');
         for (var i = 0; i < 40 && s.tier < 30; i++) {
-          if (!G.upgradeShelter(s)) throw new Error('庇護所升級失敗於 Lv.' + s.tier);
+          if (!G.upgradeShelter(s)) throw new Error('庇护所升级卡死在 Lv.' + s.tier);
         }
-        if (s.tier !== 30) throw new Error('庇護所未達 Lv.30：' + s.tier);
-        if (!G.buyShelter()) throw new Error('第二座庇護所失敗');
-        if (G.shelters.length !== 2) throw new Error('多庇護所失敗');
-        if (G.shelters[0] === G.shelters[1]) throw new Error('庇護所實例重複');
-        // 床：夜間跳過
+        if (s.tier !== 30) throw new Error('庇护所没冲上 Lv.30：' + s.tier);
+        if (!G.buyShelter()) throw new Error('第二座庇护所没盖成');
+        if (G.shelters.length !== 2) throw new Error('多座庇护所翻车');
+        if (G.shelters[0] === G.shelters[1]) throw new Error('庇护所实例撞车');
+        // 床：大晚上直接睡过去
         G.dayTime = 0.8;
         sim(2);
         var day0 = G.day;
         G.sleepAt(s);
-        if (G.day !== day0 + 1) throw new Error('床未跳過夜晚（night=' + OS.Weather.night.toFixed(2) + ' day=' + G.day + '/' + day0 + '）');
-        log.push('     庇護所 ' + G.shelters.length + ' 座，最高 Lv.' + OS.Progression.maxShelterTier(G));
+        if (G.day !== day0 + 1) throw new Error('床没跳过黑夜（night=' + OS.Weather.night.toFixed(2) + ' day=' + G.day + '/' + day0 + '）');
+        log.push('     庇护所 ' + G.shelters.length + ' 座，最高 Lv.' + OS.Progression.maxShelterTier(G));
       });
-      step('任務鏈', function () {
+      step('任务线', function () {
         var PR = OS.Progression;
         G.prog.coins = 0;
         G.prog.counters.fishCaught = Math.max(1, G.prog.counters.fishCaught);
@@ -1269,12 +1269,12 @@
         G.prog.counters.sleptShelter = 1;
         G.prog.counters.sheltersBuilt = 2;
         PR.updateQuests(G);
-        if (G.prog.questIndex <= 0) throw new Error('任務未推進');
-        if (!(G.prog.questsDone > 0)) throw new Error('任務完成數為 0');
-        if (PR.questInfo(G).done) log.push('     任務鏈全數完成');
-        else log.push('     任務進度 ' + (G.prog.questIndex + 1) + '/' + PR.QUESTS.length + ' 已完成=' + G.prog.questsDone);
+        if (G.prog.questIndex <= 0) throw new Error('任务没推进');
+        if (!(G.prog.questsDone > 0)) throw new Error('完成任务数为 0');
+        if (PR.questInfo(G).done) log.push('     任务线全通');
+        else log.push('     任务进度 ' + (G.prog.questIndex + 1) + '/' + PR.QUESTS.length + ' 已完成=' + G.prog.questsDone);
       });
-      step('舵輪駕駛', function () {
+      step('舵轮掌舵', function () {
         if (!R.moduleAt('helm')) {
           for (var gx = -6; gx <= 16; gx++) {
             for (var gz = -6; gz <= 10; gz++) {
@@ -1282,64 +1282,64 @@
             }
           }
         }
-        if (!R.moduleAt('helm')) throw new Error('無法建造舵輪');
+        if (!R.moduleAt('helm')) throw new Error('舵轮造不出来');
         G.enterShip();
-        if (P.mode !== 'ship' || !R.helm) throw new Error('未進入掌舵模式');
+        if (P.mode !== 'ship' || !R.helm) throw new Error('没进掌舵状态');
         OS.Input.keys['KeyW'] = true;
         sim(40);
         OS.Input.keys['KeyW'] = false;
-        if (!(R.throttle > 0)) throw new Error('油門未生效 ' + R.throttle);
+        if (!(R.throttle > 0)) throw new Error('油门没推起来 ' + R.throttle);
         G.exitShip();
-        if (P.mode !== 'walk' || R.helm) throw new Error('未離開掌舵模式');
-        log.push('     掌舵後油門=' + R.throttle.toFixed(2) + ' 航向=' + R.heading.toFixed(2));
+        if (P.mode !== 'walk' || R.helm) throw new Error('没退掌舵状态');
+        log.push('     掌舵油门=' + R.throttle.toFixed(2) + ' 航向=' + R.heading.toFixed(2));
       });
-      step('釣魚流程（滑鼠左鍵）', function () {
+      step('钓鱼流程（鼠标左键）', function () {
         P.tools.rod = 1; P.equip = 'rod';
         G.fishing.reset();
         OS.Input.mouse.left = false; OS.Input.mouse.leftPressed = false;
-        // 左鍵 → 蓄力
+        // 左键 → 憋劲
         OS.Input.mouse.left = true; OS.Input.mouse.leftPressed = true;
         G.handleToolInput(); sim(3);
-        if (G.fishing.state !== 'charge') throw new Error('左鍵未進入蓄力：' + G.fishing.state);
-        if (!(G.fishing.power > 0)) throw new Error('蓄力沒有增加：' + G.fishing.power);
-        // 放開左鍵 → 拋竿（先進入 cast 飛行，再落入 wait）
+        if (G.fishing.state !== 'charge') throw new Error('左键没进憋劲：' + G.fishing.state);
+        if (!(G.fishing.power > 0)) throw new Error('憋劲没涨：' + G.fishing.power);
+        // 松开左键 → 甩竿（先 cast 飞出，再落进 wait）
         OS.Input.mouse.left = false; sim(1);
-        if (G.fishing.state !== 'cast') throw new Error('放開左鍵未拋竿：' + G.fishing.state);
-        sim(30);   // 等浮標飛完抛物線落水
-        if (G.fishing.state !== 'wait') throw new Error('拋竿未落入等待：' + G.fishing.state);
-        // 魚訊 → 左鍵收線
+        if (G.fishing.state !== 'cast') throw new Error('松开左键没甩竿：' + G.fishing.state);
+        sim(30);   // 等浮标划完抛物线落水
+        if (G.fishing.state !== 'wait') throw new Error('甩竿没落进等鱼：' + G.fishing.state);
+        // 咬钩 → 左键拽线
         G.fishing.wait = 0.01; sim(1);
-        if (G.fishing.state !== 'bite') throw new Error('未出現魚訊：' + G.fishing.state);
+        if (G.fishing.state !== 'bite') throw new Error('没咬钩提示：' + G.fishing.state);
         OS.Input.mouse.leftPressed = true;
         G.handleToolInput(); sim(1);
-        if (G.fishing.state !== 'fight') throw new Error('咬鉤時左鍵未收線：' + G.fishing.state);
+        if (G.fishing.state !== 'fight') throw new Error('咬钩时左键没拽线：' + G.fishing.state);
         G.fishing.land();
         OS.Input.mouse.left = false; OS.Input.mouse.leftPressed = false;
         G.fishing.reset();
       });
-      step('撈取鉤（滑鼠右鍵）', function () {
+      step('捞取钩（鼠标右键）', function () {
         P.tools.hook = 1; P.equip = 'hook';
         G.fishing.reset(); G.hook.reset();
         OS.Input.mouse.rightPressed = true;
         G.handleToolInput();
-        if (G.hook.state === 'idle') throw new Error('右鍵未拋出撈取鉤');
-        if (OS.Input.mouse.rightPressed) throw new Error('右鍵未被消耗');
+        if (G.hook.state === 'idle') throw new Error('右键没甩出捞取钩');
+        if (OS.Input.mouse.rightPressed) throw new Error('右键没被吃掉');
         sim(40);
         G.hook.reset();
         OS.Input.mouse.rightPressed = false;
       });
-      step('潛水與水壓', function () {
+      step('潜水与水压', function () {
         P.pos.y = -34; sim(40); P.pos.y = -52; sim(40); P.pos.y = 1.2; sim(5);
       });
-      step('六種天氣', function () {
+      step('六种天气', function () {
         var names = Object.keys(OS.Weather.PRESETS || OS.Weather.presets || {});
         if (!names.length) names = ['clear', 'cloudy', 'storm', 'fog', 'heat', 'squall'];
         for (var i = 0; i < names.length; i++) { OS.Weather.change(names[i]); sim(45); }
         OS.Weather.change('clear');
       });
-      step('晝夜與閃電', function () { G.dayTime = 0.86; sim(60); G.dayTime = 0.5; sim(10); OS.Weather.flash = 1; sim(10); });
+      step('昼夜与闪电', function () { G.dayTime = 0.86; sim(60); G.dayTime = 0.5; sim(10); OS.Weather.flash = 1; sim(10); });
       step('快艇', function () { G.spawnBoat(); G.enterBoat(); sim(30); G.exitBoat(); sim(5); });
-      step('鯊魚攻擊與擊殺 / 死亡狀態 / 10 金幣', function () {
+      step('鲨鱼狂咬与击杀 / 死亡状态 / 10 金币', function () {
         if (!G.sharks.length) G.sharks.push(new OS.Shark(P.pos.x + 2, P.pos.z + 2, 1));
         var s = G.sharks[0];
         s.pos.x = P.pos.x + 1; s.pos.z = P.pos.z + 1;
@@ -1348,61 +1348,61 @@
         s.dead = true; s.deathT = 0; s.flash = 0.35; s.hp = 0;
         var y0 = s.pos.y;
         s.update(0.5, G);
-        if (!(s.flash < 0.35)) throw new Error('死鯊紅色閃光未消退：' + s.flash);
-        if (!(s.pos.y < y0)) throw new Error('死鯊未下沉：' + y0 + '→' + s.pos.y);
+        if (!(s.flash < 0.35)) throw new Error('死鲨红光没退：' + s.flash);
+        if (!(s.pos.y < y0)) throw new Error('死鲨没沉底：' + y0 + '→' + s.pos.y);
         G.onSharkKilled(s);
-        if (G.prog.coins !== coins0 + 10) throw new Error('擊殺鯊魚未給 10 金幣：' + coins0 + '→' + G.prog.coins);
+        if (G.prog.coins !== coins0 + 10) throw new Error('砍死鲨鱼没给 10 金币：' + coins0 + '→' + G.prog.coins);
         G.sharks = G.sharks.filter(function (k) { return !k.dead; });
-        log.push('     死鯊閃光=' + s.flash.toFixed(2) + ' y=' + y0.toFixed(2) + '→' + s.pos.y.toFixed(2) + '，金幣 +10');
+        log.push('     死鲨红光=' + s.flash.toFixed(2) + ' y=' + y0.toFixed(2) + '→' + s.pos.y.toFixed(2) + '，金币 +10');
       });
-      step('深海巨獸', function () {
+      step('深海巨兽', function () {
         G.leviathan = new OS.Leviathan(G); sim(60); G.leviathan = null;
-        // 前面釣魚留下的血水可能讓鯊魚咬死玩家；後續 NPC／存檔測試與生存無關，先重置狀態
+        // 前面钓鱼留下的血水可能让鲨鱼咬死玩家；后面 NPC／存档测试跟命无关，先重置状态
         G.respawn(); G.blood = 0;
       });
       step('漂流商人交易', function () {
         G.drifter = null; var d = G.spawnDrifter('trader', 30);
-        if (!d || d.kind !== 'trader') throw new Error('商人未生成（dead=' + P.dead + ' hp=' + Math.round(P.health) + ' started=' + G.started + '）');
-        if (!d.offers.length) throw new Error('沒有交易報價');
+        if (!d || d.kind !== 'trader') throw new Error('商人没刷出来（dead=' + P.dead + ' hp=' + Math.round(P.health) + ' started=' + G.started + '）');
+        if (!d.offers.length) throw new Error('没交易报价');
         OS.UI.openTrade(d);
         var o = d.offers[0];
         Object.keys(o.pay).forEach(function (k) { P.inv[k] = Math.max(P.inv[k] || 0, o.pay[k]); });
         var rep0 = G.rep;
         G.doTrade(0);
-        if (!(G.rep > rep0)) throw new Error('聲望未提升');
+        if (!(G.rep > rep0)) throw new Error('声望没涨');
         OS.UI.renderTrade(); OS.UI.closeAll();
         G.drifter = null;
       });
       step('漂流者求救', function () {
         G.drifter = null; var d = G.spawnDrifter('survivor', 30);
-        if (!d || d.kind !== 'survivor') throw new Error('求救者未生成（dead=' + P.dead + ' hp=' + Math.round(P.health) + '）');
+        if (!d || d.kind !== 'survivor') throw new Error('求救者没刷出来（dead=' + P.dead + ' hp=' + Math.round(P.health) + '）');
         for (var k in d.need) P.inv[k] = Math.max(P.inv[k] || 0, d.need[k]);
         OS.UI.openTrade(d);
         var rep0 = G.rep;
-        if (!G.rescueDrifter()) throw new Error('救援失敗');
-        if (!(G.rep > rep0)) throw new Error('救援未提升聲望');
+        if (!G.rescueDrifter()) throw new Error('捞人失败');
+        if (!(G.rep > rep0)) throw new Error('救人没涨声望');
         OS.UI.closeAll(); G.drifter = null;
       });
-      step('存檔與讀檔', function () {
+      step('存盘与读档', function () {
         var before = R.cells.size, beforeBuoy = Math.round(R.buoyancy);
         G.save();
         var d = OS.Save.read();
-        if (!d) throw new Error('存檔為空');
+        if (!d) throw new Error('存档空的');
         G.applySave(d);
-        log.push('     存檔前 cells=' + before + ' buoy=' + beforeBuoy + ' → 讀檔後 cells=' + R.cells.size + ' buoy=' + Math.round(R.buoyancy));
-        if (R.cells.size !== before) throw new Error('讀檔後格數不一致');
+        log.push('     存前 cells=' + before + ' buoy=' + beforeBuoy + ' → 读后 cells=' + R.cells.size + ' buoy=' + Math.round(R.buoyancy));
+        if (R.cells.size !== before) throw new Error('读档后格数对不上');
       });
-      step('死亡與重生', function () { P.hurt(999, '煙霧測試'); sim(10); G.respawn(); sim(10); log.push('     重生位置 y=' + P.pos.y.toFixed(2) + ' 死亡=' + P.dead); });
-      step('長時間模擬', function () {
+      step('挂掉与诈尸', function () { P.hurt(999, '冒烟测试硬轰'); sim(10); G.respawn(); sim(10); log.push('     诈尸坐标 y=' + P.pos.y.toFixed(2) + ' 死亡=' + P.dead); });
+      step('长时间折腾', function () {
         G.sharks.length = 0; G.blood = 0;
         OS.Weather.change('storm'); sim(600); OS.Weather.change('clear'); sim(300);
-        log.push('     長時間模擬後 cells=' + R.cells.size + ' buoy=' + Math.round(R.buoyancy) + ' y=' + R.y.toFixed(2) + ' hp=' + Math.round(P.health));
+        log.push('     折腾完 cells=' + R.cells.size + ' buoy=' + Math.round(R.buoyancy) + ' y=' + R.y.toFixed(2) + ' hp=' + Math.round(P.health));
       });
-      step('木筏不穿海 / 玩家站甲板不落水', function () {
+      step('木筏不钻海 / 站甲板不落水', function () {
         OS.Weather.change('storm');
         P.mode = 'walk';
         P.pos.x = R.center.x; P.pos.z = R.center.z;
-        if (!(R.surfaceAt(P.pos.x, P.pos.z) > -Infinity)) throw new Error('測試位置不是甲板');
+        if (!(R.surfaceAt(P.pos.x, P.pos.z) > -Infinity)) throw new Error('测的位置不是甲板');
         var maxTilt = 0, minDeck = 1e9, wet = 0;
         for (var i = 0; i < 180; i++) {
           P.pos.y = R.y + 0.06;
@@ -1412,127 +1412,127 @@
           if (P.inWater) wet++;
         }
         OS.Weather.change('clear');
-        if (!(maxTilt < 0.45)) throw new Error('木筏傾斜過大：' + maxTilt.toFixed(2) + ' rad');
-        if (!(minDeck > -0.25)) throw new Error('甲板穿到海裡：' + minDeck.toFixed(2) + ' m');
-        if (wet) throw new Error('站在甲板仍被判落水 ' + wet + ' 次');
-        log.push('     暴風 6 秒：最大傾斜 ' + maxTilt.toFixed(2) + ' rad，最低乾舷 ' + minDeck.toFixed(2) + ' m，落水 0 次');
+        if (!(maxTilt < 0.45)) throw new Error('木筏歪太斜：' + maxTilt.toFixed(2) + ' rad');
+        if (!(minDeck > -0.25)) throw new Error('甲板钻进海里：' + minDeck.toFixed(2) + ' m');
+        if (wet) throw new Error('站甲板还算落水 ' + wet + ' 次');
+        log.push('     风暴 6 秒：最大倾角 ' + maxTilt.toFixed(2) + ' rad，最低干舷 ' + minDeck.toFixed(2) + ' m，落水 0 次');
       });
-      step('九格快捷欄 / 滾輪', function () {
-        if (!OS.HOTBAR_ITEMS || OS.HOTBAR_ITEMS.length !== 9) throw new Error('快捷欄不是 9 格');
+      step('九格快捷栏 / 滚轮', function () {
+        if (!OS.HOTBAR_ITEMS || OS.HOTBAR_ITEMS.length !== 9) throw new Error('快捷栏不是 9 格');
         G.selectHotbar(5, true);
-        if (P.equip !== 'rod') throw new Error('選取釣竿格未裝備釣竿：' + P.equip);
+        if (P.equip !== 'rod') throw new Error('挑钓竿格没拎起钓竿：' + P.equip);
         OS.Input.mouse.wheel = 1; sim(1);
-        if (G.hotIndex !== 6) throw new Error('滾輪未切換格：' + G.hotIndex);
+        if (G.hotIndex !== 6) throw new Error('滚轮没切格：' + G.hotIndex);
         G.selectHotbar(5, true);
-        if (P.equip !== 'rod') throw new Error('切回釣竿格失敗');
-        log.push('     快捷欄 ' + OS.HOTBAR_ITEMS.length + ' 格，滾輪切換正常');
+        if (P.equip !== 'rod') throw new Error('切回钓竿格翻车');
+        log.push('     快捷栏 ' + OS.HOTBAR_ITEMS.length + ' 格，滚轮切得顺');
       });
-      step('左鍵攻擊鯊魚 / 動畫', function () {
+      step('左键砍鲨鱼 / 挥刀动画', function () {
         P.tools.spear = 1; P.yaw = 0; P.pitch = 0; sim(1);
         var s = G.sharks[0];
         s.pos.x = P.pos.x; s.pos.z = P.pos.z - 2; s.pos.y = P.camPos.y;
         s.stunned = 6; s.hp = 100;
-        // 手持釣竿時，左鍵遇到近距鯊魚要優先攻擊而不是拋竿
+        // 拎钓竿时凑近鲨鱼，左键得先劈鲨鱼而不是甩竿
         G.selectHotbar(5, true); G.fishing.reset(); G.attackCd = 0;
         OS.Input.mouse.leftPressed = true; G.handleToolInput(); OS.Input.mouse.leftPressed = false;
-        if (!(s.hp < 100)) throw new Error('左鍵未攻擊鯊魚：' + s.hp);
-        if (G.fishing.state !== 'idle') throw new Error('近戰時誤觸發拋竿：' + G.fishing.state);
-        // 魚叉傷害
+        if (!(s.hp < 100)) throw new Error('左键没砍到鲨鱼：' + s.hp);
+        if (G.fishing.state !== 'idle') throw new Error('近战误甩竿：' + G.fishing.state);
+        // 鱼叉伤害
         P.equip = 'spear'; s.hp = 100; G.attackCd = 0;
-        if (!G.attack()) throw new Error('攻擊被拒絕');
-        if (!(s.hp < 100)) throw new Error('魚叉未傷害鯊魚：' + s.hp);
-        if (!(G.swing > 0)) throw new Error('沒有揮擊動畫計時');
-        log.push('     左鍵優先攻擊 + 魚叉命中，鯊魚血量 ' + Math.round(s.hp) + '/100，swing=' + G.swing.toFixed(2));
+        if (!G.attack()) throw new Error('攻击被拦下');
+        if (!(s.hp < 100)) throw new Error('鱼叉没伤到鲨鱼：' + s.hp);
+        if (!(G.swing > 0)) throw new Error('没挥刀动画计时');
+        log.push('     左键优先劈鲨 + 鱼叉戳中，鲨鱼血量 ' + Math.round(s.hp) + '/100，swing=' + G.swing.toFixed(2));
         s.dead = true; s.hp = 0;
       });
-      step('划槳快艇', function () {
+      step('划桨快艇', function () {
         P.inv.fuel = 0; G.spawnBoat(); G.enterBoat();
         OS.Input.keys['KeyW'] = true; sim(70); OS.Input.keys['KeyW'] = false;
-        if (!(G.boat.speed > 0.5)) throw new Error('無燃料划槳沒有前進：' + G.boat.speed.toFixed(2));
-        if (!G.boat.paddling) throw new Error('划槳動畫未啟動');
-        log.push('     無燃料划槳速度 ' + G.boat.speed.toFixed(2) + ' m/s');
+        if (!(G.boat.speed > 0.5)) throw new Error('没油划桨没动弹：' + G.boat.speed.toFixed(2));
+        if (!G.boat.paddling) throw new Error('划桨动画没动');
+        log.push('     没油划桨航速 ' + G.boat.speed.toFixed(2) + ' m/s');
         G.exitBoat();
       });
-      step('漂流物密度與晝夜時鐘', function () {
-        if (G.debris.items.length > 30) throw new Error('漂流物過多：' + G.debris.items.length);
+      step('漂流物密度与昼夜时钟', function () {
+        if (G.debris.items.length > 30) throw new Error('漂流物堆太多：' + G.debris.items.length);
         G.dayTime = 0.8; OS.UI.updateClock(G);
-        if (!/夜晚|黃昏/.test(document.getElementById('clock').textContent)) throw new Error('時鐘未顯示夜晚');
+        if (!/夜晚|黄昏/.test(document.getElementById('clock').textContent)) throw new Error('时钟没报夜晚');
         G.dayTime = 0.35; OS.UI.updateClock(G);
-        if (!/白天/.test(document.getElementById('clock').textContent)) throw new Error('時鐘未顯示白天');
-        log.push('     漂流物 ' + G.debris.items.length + ' 件，時鐘晝夜文案正常');
+        if (!/白天/.test(document.getElementById('clock').textContent)) throw new Error('时钟没报白天');
+        log.push('     漂流物 ' + G.debris.items.length + ' 件，时钟昼夜报得准');
       });
-      step('消耗品玩法 / 舊檔相容', function () {
-        // 舊存檔缺少新物品 key 時要補 0，不影響既有數值
+      step('消耗品玩法 / 旧档兼容', function () {
+        // 老存档缺新物品 key 得补 0，不瞎改原数值
         var old = OS.Save.read();
         if (old && old.player && old.player.inv) {
           delete old.player.inv.depthCharge;
           G.applySave(old);
-          if (!('depthCharge' in P.inv)) throw new Error('舊存檔未補 depthCharge');
+          if (!('depthCharge' in P.inv)) throw new Error('老存档没补 depthCharge');
         }
-        // 生魚：補飽食但扣健康
+        // 生鱼：填饱肚子但扣健康
         P.inv.fishRaw = 1; P.hunger = 40; P.health = 80;
         G.useItem('fishRaw');
-        if ((P.inv.fishRaw || 0) !== 0) throw new Error('生魚未消耗');
-        if (!(P.hunger > 40)) throw new Error('生魚未補飽食');
-        if (!(P.health < 80)) throw new Error('生魚未扣健康');
-        // 維修包：消耗 1 個並修復附近受損模組
+        if ((P.inv.fishRaw || 0) !== 0) throw new Error('生鱼没扣掉');
+        if (!(P.hunger > 40)) throw new Error('生鱼没填饱食');
+        if (!(P.health < 80)) throw new Error('生鱼没扣健康');
+        // 维修包：扣 1 个并修好附近残血模块
         P.inv.repairKit = 1;
         var inst = R.allInstances()[0];
-        if (!inst) throw new Error('沒有可修復的船體模組');
-        // 100 級船體很大，先走到該模組旁邊再測試近距離維修
+        if (!inst) throw new Error('没船体模块可修');
+        // 100 级大船先走到模块边上再测近距离修补
         P.pos.x = R.origin.x + inst.gx * 2;
         P.pos.z = R.origin.z + inst.gz * 2;
         P.y = R.y + 0.3;
         inst.hp = 10;
         G.useItem('repairKit');
-        if ((P.inv.repairKit || 0) !== 0) throw new Error('維修包未消耗');
-        if (!(inst.hp > 10)) throw new Error('維修包未修復船體');
-        // 深水炸彈：消耗 1 個並重創附近鯊魚
+        if ((P.inv.repairKit || 0) !== 0) throw new Error('维修包没扣掉');
+        if (!(inst.hp > 10)) throw new Error('维修包没修船体');
+        // 深水炸弹：扣 1 个并炸伤附近鲨鱼
         P.inv.depthCharge = 1;
         var sh = G.sharks[0];
         if (!sh) { sh = new OS.Shark(P.pos.x, P.pos.z, 1); G.sharks.push(sh); }
         sh.pos.x = P.pos.x; sh.pos.z = P.pos.z; sh.hp = 500; sh.dead = false;
         G.useItem('depthCharge');
-        if ((P.inv.depthCharge || 0) !== 0) throw new Error('深水炸彈未消耗');
-        if (!(sh.hp < 500)) throw new Error('深水炸彈未傷害鯊魚');
-        // 燃料本身是油箱存量，提示用途時不應自我循環
+        if ((P.inv.depthCharge || 0) !== 0) throw new Error('深水炸弹没扣掉');
+        if (!(sh.hp < 500)) throw new Error('深水炸弹没炸到鲨鱼');
+        // 燃料是油箱存货，点提示不能自己把油烧光
         P.inv.fuel = 12;
         G.useItem('fuel');
-        if (Math.abs(P.inv.fuel - 12) > 0.001) throw new Error('燃料提示不應消耗燃料：' + P.inv.fuel);
-        G.useItem('__unknown__');   // default 分支不得拋錯
-        log.push('     生魚／維修包／深水炸彈效果正常，舊檔補 key，燃料不自我循環');
+        if (Math.abs(P.inv.fuel - 12) > 0.001) throw new Error('燃料提示不该烧燃料：' + P.inv.fuel);
+        G.useItem('__unknown__');   // default 分支不能抛错
+        log.push('     生鱼／维修包／深水炸弹全生效，老档补 key，燃料不自残');
       });
-      step('海水過濾器 / 海上鑽油井', function () {
+      step('海水过滤机 / 海上钻油井', function () {
         var free = [];
         for (var c of R.cells.values()) if (c.foundation && !c.device) free.push(c);
-        if (free.length < 2) throw new Error('找不到兩個空底座');
+        if (free.length < 2) throw new Error('找不到两块空底座');
         var filter = R.addInstance('desalFilter', free[0].gx, free[0].gz, 0);
         var rig = R.addInstance('oilRig', free[1].gx, free[1].gz, 0);
-        if (!filter || !rig) throw new Error('新生產模組建立失敗');
+        if (!filter || !rig) throw new Error('新产货模块没建出来');
         R.stores.power = 200; R.stores.water = 0; R.stores.fuel = 0;
         R.prodTimer = 0;
         R.update(1.0, G);
-        if (!(R.stores.water > 0)) throw new Error('海水過濾器未產水');
-        if (!(R.stores.fuel > 0)) throw new Error('鑽油井未產燃料');
-        // FRX官更財產禁止盜版
+        if (!(R.stores.water > 0)) throw new Error('海水过滤机没出水');
+        if (!(R.stores.fuel > 0)) throw new Error('钻油井没出油');
+        // 每秒产量不到 1，先垫到提取线再测 useDevice 取货
         R.stores.water = Math.max(R.stores.water, 4);
         R.stores.fuel = Math.max(R.stores.fuel, 4);
         var w0 = P.inv.water || 0, f0 = P.inv.fuel || 0;
         G.useDevice(filter); G.useDevice(rig);
-        if ((P.inv.water || 0) <= w0) throw new Error('無法從過濾器提取飲用水');
-        if ((P.inv.fuel || 0) <= f0) throw new Error('無法從鑽油井提取燃料');
+        if ((P.inv.water || 0) <= w0) throw new Error('过滤机提不出饮用水');
+        if ((P.inv.fuel || 0) <= f0) throw new Error('钻油井提不出燃料');
       });
-      step('暫停選單按鈕與全螢幕', function () {
+      step('暂停选单按钮与全屏', function () {
         var ids = ['btnResume', 'btnSave', 'btnProgressPause', 'btnPauseMarket', 'btnPauseDungeon',
           'btnPauseUpgrade', 'btnPauseCodex', 'btnWikiPause', 'btnPauseMods', 'btnPauseSettings',
           'btnHelp', 'btnQuit'];
         for (var i = 0; i < ids.length; i++) {
-          if (!document.getElementById(ids[i])) throw new Error('缺少暫停按鈕 ' + ids[i]);
+          if (!document.getElementById(ids[i])) throw new Error('缺暂停按钮 ' + ids[i]);
         }
         var box = document.querySelector('.mcPauseButtons');
-        if (!box || box.querySelectorAll('button').length !== ids.length) throw new Error('暫停選單未按全部按鈕列出');
+        if (!box || box.querySelectorAll('button').length !== ids.length) throw new Error('暂停选单没按全按钮排出来');
         var st = window.getComputedStyle(box);
-        if (st.display !== 'grid') throw new Error('暫停選單不是格線排版');
+        if (st.display !== 'grid') throw new Error('暂停选单不是网格排法');
         var cols = (st.gridTemplateColumns || '').trim().split(/\s+/).length;
         var wide = false, readable = false;
         for (var si = 0; si < document.styleSheets.length && !wide; si++) {
@@ -1542,86 +1542,86 @@
             for (var ri = 0; ri < rules.length; ri++) {
               if ((rules[ri].cssText || '').indexOf('repeat(6') >= 0) { wide = true; break; }
             }
-          } catch (e) { /* file:// 下外部樣式表可能不可讀，跳過六欄源碼檢查 */ }
+          } catch (e) { /* file:// 下外链样式表可能不可读，跳过六栏源码检查 */ }
         }
-        // 讀得到樣式表時才要求桌面六欄；讀不到時至少確認目前是有效的 3/4/6 欄響應式排版
-        if (readable && !wide && cols < 6) throw new Error('暫停選單不是桌面六欄兩排：' + cols + ' 欄');
-        if (!readable && cols !== 3 && cols !== 4 && cols !== 6) throw new Error('暫停選單欄位異常：' + cols + ' 欄');
-        if (document.querySelector('[data-pausetab]')) throw new Error('暫停分頁未移除');
-        if (!document.documentElement.style.getPropertyValue('--appH')) throw new Error('全螢幕尺寸未設定');
+        // 读得动样式表才查桌面六栏；读不动至少确认当前是 3/4/6 栏响应式排法
+        if (readable && !wide && cols < 6) throw new Error('暂停选单不是桌面六栏两排：' + cols + ' 栏');
+        if (!readable && cols !== 3 && cols !== 4 && cols !== 6) throw new Error('暂停选单列数不对：' + cols + ' 栏');
+        if (document.querySelector('[data-pausetab]')) throw new Error('暂停分页没删干净');
+        if (!document.documentElement.style.getPropertyValue('--appH')) throw new Error('全屏尺寸没设上');
       });
-      step('模組跟著世界獨立', function () {
+      step('模组跟着世界独立', function () {
         var cur = OS.Save.currentSlot();
         var snapshot = Object.assign({}, OS.Mods.state);
         OS.Mods.loadForSlot(0);
         OS.Mods.set('coords', true);
-        if (!OS.Mods.isOn('coords')) throw new Error('模組開關失敗');
+        if (!OS.Mods.isOn('coords')) throw new Error('模组开关翻车');
         OS.Mods.loadForSlot(1);
-        if (OS.Mods.isOn('coords')) throw new Error('切到別的世界仍套用舊模組');
+        if (OS.Mods.isOn('coords')) throw new Error('切去别的世界还挂着旧模组');
         OS.Mods.set('coords', false);
         OS.Mods.loadForSlot(0);
-        if (!OS.Mods.isOn('coords')) throw new Error('切回原世界模組遺失');
+        if (!OS.Mods.isOn('coords')) throw new Error('切回原世界模组丢了');
         OS.Mods.state = snapshot; OS.Mods.slot = cur;
         OS.Mods.save(); OS.Mods.apply();
       });
-      step('陸地世界生成', function () {
-        if (OS.Save.worldType('land') !== 'land') throw new Error('陸地世界未註冊');
+      step('陆地世界生成', function () {
+        if (OS.Save.worldType('land') !== 'land') throw new Error('陆地世界没注册');
         var sel = document.getElementById('worldType');
-        if (sel && !Array.prototype.some.call(sel.options, function (o) { return o.value === 'land'; })) throw new Error('缺少陸地世界選項');
+        if (sel && !Array.prototype.some.call(sel.options, function (o) { return o.value === 'land'; })) throw new Error('缺陆地世界选项');
         var gl = OS.Renderer && OS.Renderer.gl, oldSeed = OS.World.seed, oldType = G.world.type;
         OS.World.generate(gl, 4242, 'land');
-        var main = OS.World.islands.find(function (i) { return i.name === '新手大陸'; });
-        if (!main) throw new Error('沒有新手大陸');
-        if (!(OS.World.heightAt(main.x, main.z + 22) > 0.4)) throw new Error('大陸沒有可走的地面');
-        if (!OS.World.sites.some(function (s) { return s.type === 'garage'; })) throw new Error('沒有陸地車庫');
+        var main = OS.World.islands.find(function (i) { return i.name === '新手大陆'; });
+        if (!main) throw new Error('没长出新手大陆');
+        if (!(OS.World.heightAt(main.x, main.z + 22) > 0.4)) throw new Error('大陆没能走的地皮');
+        if (!OS.World.sites.some(function (s) { return s.type === 'garage'; })) throw new Error('没陆地车库');
         OS.World.generate(gl, oldSeed, oldType || 'standard');
       });
-      step('填海地塊 / 陸地房屋', function () {
+      step('填海地块 / 陆地房屋', function () {
         var T = OS.GROUND_MODULES;
-        if (!T.landfill || !T.landHouse || !T.groundCar) throw new Error('缺新建造定義');
-        // 地形可能比海面高；把填海地塊墊到地形之上，確保測的是填海表面本身
+        if (!T.landfill || !T.landHouse || !T.groundCar) throw new Error('缺新造物定义');
+        // 地形可能比海面高，把填海地块垫高到地形上，确保测的是填海面本身
         var fy = Math.max(0.2, OS.World.heightAt(800, 800) + 0.6);
         var hy = Math.max(fy + 1.8, OS.World.heightAt(808, 800) + 0.6);
         var fill = { type: 'landfill', gx: 400, gz: 400, x: 800, y: fy, z: 800, yaw: 0, hp: 320 };
         var house = { type: 'landHouse', gx: 404, gz: 400, x: 808, y: hy, z: 800, yaw: 0, hp: 420 };
         G.groundBuilds.push(fill, house);
-        if (G.groundCellBlocked('landHouse', fill.gx, fill.gz)) throw new Error('填海地塊上不能蓋房屋');
-        if (!(G.groundSurfaceAt(fill.x, fill.z) > 0.2)) throw new Error('填海地塊沒有提供建造表面');
+        if (G.groundCellBlocked('landHouse', fill.gx, fill.gz)) throw new Error('填海地块上盖不了房');
+        if (!(G.groundSurfaceAt(fill.x, fill.z) > 0.2)) throw new Error('填海地块没造出可站面');
         var saved = { x: P.pos.x, y: P.pos.y, z: P.pos.z };
         P.mode = 'walk';
         P.pos.x = fill.x; P.pos.z = fill.z;
         P.pos.y = G.groundSurfaceAt(fill.x, fill.z) + 0.1;
         for (var i = 0; i < 40; i++) P.update(1 / 30, G);
-        if (Math.abs(P.pos.y - (fill.y + 0.06)) > 0.6) throw new Error('填海地塊不可站立：' + P.pos.y + ' fill=' + fill.y + ' terrain=' + OS.World.heightAt(fill.x, fill.z) + ' surface=' + G.groundSurfaceAt(fill.x, fill.z));
+        if (Math.abs(P.pos.y - (fill.y + 0.06)) > 0.6) throw new Error('填海地块站不住：' + P.pos.y + ' fill=' + fill.y + ' terrain=' + OS.World.heightAt(fill.x, fill.z) + ' surface=' + G.groundSurfaceAt(fill.x, fill.z));
         P.pos.x = house.x; P.pos.z = house.z;
         P.pos.y = G.groundSurfaceAt(house.x, house.z) + 0.1;
         for (var j = 0; j < 40; j++) P.update(1 / 30, G);
-        if (Math.abs(P.pos.y - (house.y + 0.06)) > 0.6) throw new Error('陸地房屋地板不可站立：' + P.pos.y);
+        if (Math.abs(P.pos.y - (house.y + 0.06)) > 0.6) throw new Error('陆地房屋地板站不住：' + P.pos.y);
         P.pos.x = saved.x; P.pos.y = saved.y; P.pos.z = saved.z;
       });
-      step('越野車上車 / 駕駛 / 下車', function () {
+      step('越野车上车 / 飙车 / 下车', function () {
         var pad = { type: 'landfill', gx: 410, gz: 410, x: 820, y: 2, z: 820, yaw: 0, hp: 320 };
         var car = { type: 'groundCar', gx: 410, gz: 410, x: 820, y: 2, z: 820, yaw: 0, hp: 260,
           fuel: 20, speed: 0, bodyColor: [0.2, 0.4, 0.5] };
         G.groundBuilds.push(pad, car);
         G.enterCar(car);
-        if (P.mode !== 'car' || G.driveCar !== car) throw new Error('上車失敗');
+        if (P.mode !== 'car' || G.driveCar !== car) throw new Error('上车失败');
         var realDown = OS.Input.down;
         OS.Input.down = function (k) { return k === 'KeyW'; };
         try { for (var i = 0; i < 30; i++) G.driveCarUpdate(1 / 30, P); }
         finally { OS.Input.down = realDown; }
-        if (!(car.z > 820.1)) throw new Error('車子沒有前進：' + car.z);
-        if (!(car.fuel < 20)) throw new Error('沒有消耗燃料');
+        if (!(car.z > 820.1)) throw new Error('车子没往前冲：' + car.z);
+        if (!(car.fuel < 20)) throw new Error('没烧燃料');
         G.exitCar();
-        if (P.mode !== 'walk' || G.driveCar) throw new Error('下車失敗');
+        if (P.mode !== 'walk' || G.driveCar) throw new Error('下车失败');
       });
-      step('小地圖 / HUD', function () { OS.UI.update(G, 0.2); OS.UI.drawMinimap(G); OS.UI.updateVitals(G); });
+      step('小地图 / HUD', function () { OS.UI.update(G, 0.2); OS.UI.drawMinimap(G); OS.UI.updateVitals(G); });
       window.__selftest = log;
       window.__testFailures = log.filter(function (l) { return l.indexOf('FAIL') === 0; });
       var realErrs = window.__errs.filter(function (e) { return !/Pointer Lock/i.test(e); });
       window.__testOk = window.__testFailures.length === 0 && realErrs.length === 0;
       window.__testComplete = true;
-      window.__testDone = window.__testOk; // 通過才代表完成；失敗可查 __testFailures
+      window.__testDone = window.__testOk; // 全过才算真本事；翻车看 __testFailures
     }, 60);
     }, 12000);
   }
