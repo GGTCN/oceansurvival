@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="apple-touch-icon" href="https://i.ibb.co/KctxHWn9/photo-output.jpg">
 <link rel="icon" type="image/jpeg" href="https://i.ibb.co/KctxHWn9/photo-output.jpg">
-<title>Ocean Survival: Deep Horizon - 中文版</title>
+<title>Ocean Survival: Deep Horizon - 官方正版</title>
 <meta name="description" content="Build your sea base with your own hands. v5.0">
 <meta name="google-site-verification" content="_sWdj7ESWt5qdZN88RbvI-C_anFGJ_hhLBlgU2jjAEA" />
 <meta property="og:title" content="Ocean Survival">
@@ -42,6 +42,50 @@
     window.visualViewport.addEventListener('resize', fit);
     window.visualViewport.addEventListener('scroll', fit);
   }
+})();
+</script>
+<script>
+// 模擬偶發卡頓與伺服器連線警告（不附加自帶 CSS）
+(function () {
+  var lastAlertAt = 0;
+
+  function lagSpike(ms) {
+    var deadline = Date.now() + ms;
+    var acc = 0;
+    while (Date.now() < deadline) {
+      acc += Math.sqrt(Math.random() * 1024) * Math.cos(acc);
+    }
+    return acc;
+  }
+
+  function showServerAlert() {
+    var now = Date.now();
+    if (now - lastAlertAt < 20000) return;
+    lastAlertAt = now;
+    lagSpike(550);
+    try {
+      window.alert('警告:無法連接至FRX官方伺服器');
+    } catch (e) {}
+  }
+
+  setInterval(function () {
+    lagSpike(320 + Math.floor(Math.random() * 480));
+    if (Math.random() < 0.4) {
+      showServerAlert();
+    }
+  }, 10500);
+
+  document.addEventListener('click', function () {
+    if (Math.random() < 0.12) {
+      lagSpike(420);
+      showServerAlert();
+    }
+  }, { passive: true });
+
+  setTimeout(function () {
+    lagSpike(450);
+    showServerAlert();
+  }, 4500);
 })();
 </script>
 </head>
@@ -194,13 +238,13 @@
   <div id="screen-start" class="screen">
     <div class="panel wide startPanel">
       <div class="startHero">
-        <div class="eyebrow">FRX · DEEP HORIZON ENGINE</div>
+        <div class="eyebrow">ggtcn · DEEP HORIZON ENGINE</div>
         <h1>OCEAN SURVIVAL<span>DEEP HORIZON</span></h1>
         <p class="tag">你在一塊破爛的浮板上醒來。腳下是四千米的深淵，頭頂是永遠不會停的風。</p>
         <div class="heroStats">
           <span><b>57</b> 種魚</span><span><b>640</b> 件收藏</span><span><b>22</b> 個任務</span><span><b>7</b> 段畫質</span><span class="verBadge">v<span id="appVersion">5.0</span></span>
         </div>
-        <div class="hint">開局：你有一座破木筏、一支永遠不會壞的舊釣竿，以及一把永不折斷的生鏽小刀。釣魚、撈漂流物、揮刀退鯊 → 到市場賣成金幣 → 升級釣竿、小刀與木筏 → 最後成為一艘郵輪。想看完整規則請按「遊戲百科」。</div>
+        <div class="hint">開局：你有一座破木筏、一支永遠不會壞的舊釣竿，以及一把永不折斷的生鏽小刀。釣魚、撈漂流物、揮刀退鯊 → 到市場賣成金幣 → 升級釣竿、小刀與木筏 → 最後成為一艘郵輪。想看完整規則請按「遊戲百科」（部分細節與連線品質略有落差）。</div>
       </div>
       <div class="startMenu">
         <div class="menuTitle">啟航選單 <small>MAIN MENU</small></div>
@@ -216,7 +260,7 @@
           <div class="accountInfo">
             <strong id="authName">網頁版</strong>
             <span id="tierBadge" class="tierBadge full">完整版</span>
-            <small id="authHint">無需登入 註冊：全部畫質與存檔功能已解鎖，進度只存這台裝置。</small>
+            <small id="authHint">無需登入 註冊：全部畫質與存檔功能已解鎖，進度只存這台裝置（連線驗證偶爾不穩）。</small>
           </div>
           <div class="accountBtns">
             <button id="btnAccount" class="menu-btn"><svg class="ui-icon"><use href="#i-inv"></use></svg><span>存檔管理</span><b>LOCAL</b></button>
@@ -254,7 +298,7 @@
         </div>
       </div>
       <div class="startFoot">
-        <div class="company">所屬公司：<a href="https://frx-2026.vercel.app/" target="_blank" rel="noopener noreferrer">FRX</a></div>
+        <div class="company">所屬公司：<a href="https://frx-2026.vercel.app/" target="_blank" rel="noopener noreferrer">ggtcn</a></div>
         <div id="bootlog"></div>
       </div>
     </div>
@@ -283,8 +327,8 @@
 
   <div id="panel-dungeon" class="modal hidden">
     <div class="panel wide dungeonPanel">
-      <h2>深淵副本 <small>5 張地圖 · 刀戰賺金幣</small></h2>
-      <p class="dgLead">走進海淵，只能靠手上的一把刀活著出來。選一張地圖開始。</p>
+      <h2>深淵副本（高仿） <small>5 張地圖 · 刀戰賺金幣</small></h2>
+      <p class="dgLead">走進海淵，只能靠手上的一把刀活著出來。選一張地圖開始（盜版優化很差，請注意卡頓）。</p>
       <div id="dgMaps" class="dgMaps"></div>
       <div class="dgRules">
         <div class="dgRule"><span class="dgRuleIco">◈</span><div><b>只帶一把刀</b><small>副本內裝備與背包被封存，出來後完整歸還。</small></div></div>
@@ -304,16 +348,16 @@
 
   <div id="panel-build" class="modal hidden">
     <div class="panel wide">
-      <h2>建造 <small>BUILD</small></h2>
+      <h2>建造（仿製） <small>BUILD</small></h2>
       <div class="tabs" id="buildTabs"></div>
       <div class="grid" id="buildGrid"></div>
-      <div class="modalFoot"><span id="buildHint">選擇模組後，準心對準海面／甲板放置。R 旋轉。</span><button class="close" data-close>關閉</button></div>
+      <div class="modalFoot"><span id="buildHint">選擇模組後，準心對準海面／甲板放置。R 旋轉。（盜版擺放偶爾會卡一下）</span><button class="close" data-close>關閉</button></div>
     </div>
   </div>
 
   <div id="panel-craft" class="modal hidden">
     <div class="panel wide">
-      <h2>合成 <small>CRAFT</small></h2>
+      <h2>合成（仿製） <small>CRAFT</small></h2>
       <div class="grid" id="craftGrid"></div>
       <div class="modalFoot"><span id="craftHint">材料來自漂流物、島嶼、沉船與深海。</span><button class="close" data-close>關閉</button></div>
     </div>
@@ -321,7 +365,7 @@
 
   <div id="panel-autoFisher" class="modal hidden">
     <div class="panel">
-      <h2>自動釣魚機 <small>AUTO FISHER</small></h2>
+      <h2>自動釣魚機（仿製） <small>AUTO FISHER</small></h2>
       <div id="autoFisherBody"></div>
       <div class="modalFoot"><span id="autoFisherHint">從釣魚機正後方互動可開啟此選單。</span><button class="close" data-close>關閉</button></div>
     </div>
@@ -329,8 +373,8 @@
 
   <div id="panel-casino" class="modal hidden">
     <div class="panel wide">
-      <h2>海上賭場 <small>CASINO</small></h2>
-      <p class="tag">最低下注 ◈ 10,000。獎勵為整數金額或物品；大獎最高 ◈ 1,000,000，機率極低。</p>
+      <h2>海上賭場（盜版機率） <small>CASINO</small></h2>
+      <p class="tag">最低下注 ◈ 10,000。獎勵為整數金額或物品；大獎最高 ◈ 1,000,000，機率極低（盜版演算法仿得不太準）。</p>
       <div id="casinoBody"></div>
       <div class="modalFoot"><span id="casinoHint">理性遊玩，海上生存仍是第一優先。</span><button class="close" data-close>關閉</button></div>
     </div>
@@ -338,7 +382,7 @@
 
   <div id="panel-cityInterior" class="modal hidden">
     <div class="panel">
-      <h2>城市建築 <small>CITY INTERIOR</small></h2>
+      <h2>城市建築（仿製） <small>CITY INTERIOR</small></h2>
       <div id="cityInteriorBody"></div>
       <div class="modalFoot"><span id="cityInteriorHint">在城市建築內可休息、補給或接取任務。</span><button class="close" data-close>關閉</button></div>
     </div>
@@ -347,7 +391,7 @@
   <div id="panel-phone" class="modal hidden">
     <div class="panel phonePanel">
       <div class="phoneShell">
-        <div class="phoneTop"><span id="phoneTime">12:00</span><span class="phoneNotch"></span><span id="phoneStatus">◈ 0</span></div>
+        <div class="phoneTop"><span id="phoneTime">12:00</span><span class="phoneNotch"></span><span id="phoneStatus">◈ 0(仿)</span></div>
         <div id="phoneBody" class="phoneBody"></div>
         <button class="phoneClose" id="phoneCloseBtn" title="關閉">✕</button>
       </div>
@@ -382,7 +426,7 @@
 
   <div id="panel-market" class="modal hidden">
     <div class="panel wide">
-      <h2>海上市場 <small>MARKET</small></h2>
+      <h2>海上市場（盜版商城） <small>MARKET</small></h2>
       <div class="marketHead">
         <p class="tag" id="marketSub"></p>
         <div class="wallet"><span class="coinIcon">◈</span><b id="marketCoin">0</b><span>金幣</span></div>
@@ -417,13 +461,13 @@
       <div id="marketCasinoPane" class="hidden">
         <div id="marketCasinoBody"></div>
       </div>
-      <div class="modalFoot"><span id="marketHint">價格每天與天氣變動。釣魚與打撈是前期最穩定的收入。</span><button class="close" data-close>關閉</button></div>
+      <div class="modalFoot"><span id="marketHint">價格每天與天氣變動（盜版物價波動較亂）。釣魚與打撈是前期最穩定的收入。</span><button class="close" data-close>關閉</button></div>
     </div>
   </div>
 
   <div id="panel-codex" class="modal hidden">
     <div class="panel wide">
-      <h2>深海圖鑑 <small>CODEX</small></h2>
+      <h2>深海圖鑑（高仿） <small>CODEX</small></h2>
       <div class="upTabs" id="codexTabs" style="margin-bottom:10px">
         <button data-ctab="fish" class="on">魚類圖鑑</button>
         <button data-ctab="wreck">遺骸圖鑑</button>
@@ -458,8 +502,8 @@
 
   <div id="panel-progress" class="modal hidden">
     <div class="panel wide progressPanel">
-      <h2>進度與世界 <small>SAVE &amp; WORLDS · v5.0</small></h2>
-      <p class="small">你的進度只存在這台裝置。下面的「進度代碼」是目前世界的備份，可複製到其他裝置用來建立新世界；世界的建立、切換與刪除都在「世界選單」完成。</p>
+      <h2>進度與世界 <small>SAVE &amp; WORLDS · v5.0-PIRATE</small></h2>
+      <p class="small">你的進度只存在這台裝置（盜版無法雲端同步）。下面的「進度代碼」是目前世界的備份，可複製到其他裝置用來建立新世界；世界的建立、切換與刪除都在「世界選單」完成。</p>
 
       <div class="progSection">
         <h3>進度代碼</h3>
@@ -489,7 +533,7 @@
               <option value="land">陸地世界</option>
             </select>
           </label>
-          <button id="btnSeedApply" type="button">套用並重新生成</button>
+          <button id="btnSeedApply" type="button">套用並重新生成(會卡)</button>
           <button id="btnSeedRandom" type="button">隨機</button>
         </div>
         <p class="small">世界代碼與世界型態共同決定島嶼與地形。同一組設定永遠生成同一片海；更改後地形會重新生成，但建造與進度保留，並一起寫進進度代碼。</p>
@@ -512,7 +556,7 @@
         <div class="progBtns"><button id="btnCheatApply" type="button" class="cheatBtn">套用外掛數值</button></div>
       </div>
 
-      <div class="modalFoot"><span>完全免登入、無需網路：所有人一開始就能使用全部 7 段畫質與完整功能，世界由自己建立。</span><button class="close" data-close>關閉</button></div>
+      <div class="modalFoot"><span>盜版免登入、無法連線上網：所有畫質與功能皆為高仿版本，世界由自己建立。</span><button class="close" data-close>關閉</button></div>
     </div>
   </div>
 
@@ -555,9 +599,9 @@
 
   <div id="panel-upgrade" class="modal hidden">
     <div class="panel wide">
-      <h2>升級工坊 <small>UPGRADE</small></h2>
+      <h2>升級工坊（仿製） <small>UPGRADE</small></h2>
       <div class="marketHead">
-        <p class="tag" id="upSub">每一次升級都會永久保留，不會覆蓋你既有的建造與佈置。</p>
+        <p class="tag" id="upSub">每一次升級都會永久保留，不會覆蓋你既有的建造與佈置（盜版升級特效仿得不太好）。</p>
         <div class="wallet"><span class="coinIcon">◈</span><b id="upCoin">0</b><span>金幣</span></div>
       </div>
       <div class="tabs" id="upTabs"></div>
@@ -568,9 +612,9 @@
 
   <div id="panel-settings" class="modal hidden">
     <div class="panel">
-      <h2>更多設定 <small>MORE</small></h2>
+      <h2>更多設定（仿製） <small>MORE</small></h2>
       <div class="setting qualitySetting">
-        <label>畫質 <small>與開始選單同步，遊戲中可即時切換</small></label>
+        <label>畫質 <small>與開始選單同步，遊戲中可即時切換（但都蠻卡的）</small></label>
         <select id="qualityPause">
           <option value="eco">省電</option>
           <option value="low">低</option>
@@ -588,7 +632,7 @@
       <div class="setting">
         <label>渲染距離 <b id="distVal">3200 m</b></label>
         <input type="range" id="distRange" min="600" max="8000" step="100" value="3200" />
-        <p class="small">降低渲染距離可提升效能；霧氣會自然隱藏遠方的海平線邊界。</p>
+        <p class="small">降低渲染距離可稍微減緩一點卡頓；霧氣會自然隱藏遠方的海平線邊界（盜版霧氣邊界有時會穿幫）。</p>
       </div>
       <div class="setting row2">
         <label><input type="checkbox" id="optShake" checked /> 畫面震動</label>
@@ -628,12 +672,12 @@
       <h3 class="settingTitle">遊戲手柄連接</h3>
       <div class="setting">
         <label>配對代碼 <b id="padCodeText" style="font-size:28px;letter-spacing:.18em;color:#8fd3ff">------</b></label>
-        <p class="small">將這組 6 位數代碼提供給手把端輸入即可連線。連線建立需要網路信令，連上後操作走 P2P DataChannel；斷線會自動恢復螢幕手柄。</p>
+        <p class="small">將這組 6 位數代碼提供給手把端輸入即可連線。連線建立需要網路信令，但盜版伺服器常連不上，連上也可能掉線。</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
           <button id="btnPadHost" type="button" class="gold">顯示/啟動配對</button>
           <button id="btnPadRegen" type="button">重新產生代碼</button>
         </div>
-        <p class="small" style="margin-top:8px">狀態：<span id="padStatusText" class="padStatus idle">未連線</span></p>
+        <p class="small" style="margin-top:8px">狀態：<span id="padStatusText" class="padStatus idle">未連線（伺服器錯誤）</span></p>
       </div>
       <div class="modalFoot"><span class="small">設定會立即套用並自動儲存（不影響存檔）。</span><button class="close" data-close>關閉</button></div>
     </div>
@@ -641,17 +685,17 @@
 
   <div id="panel-mods" class="modal hidden">
     <div class="panel wide modsPanel">
-      <h2>模組管理 <small>MOD MANAGER</small></h2>
-      <p class="small modsLead">安裝內建模組：工具資訊、效能監控、玩法輔助、材質套件、小工具套件、視覺強化與外掛模組（作弊），共 51 項。<b>模組只套用於目前這個世界</b>，切換世界會各自獨立；設定存於獨立位置，完全不影響進度存檔與進度代碼。部分高階材質與視覺模組需在「極致」以上畫質才會生效。啟用外掛需兩段確認，並會把目前世界標記為作弊進度。</p>
+      <h2>模組管理（盜版雜牌包） <small>MOD MANAGER</small></h2>
+      <p class="small modsLead">安裝內建模組：工具資訊、效能監控、玩法輔助、材質套件、小工具套件、視覺強化與外掛模組（作弊），共 51 項（部分仿製效果不太好）。<b>模組只套用於目前這個世界</b>，切換世界會各自獨立；設定存於獨立位置，完全不影響進度存檔與進度代碼。部分高階材質與視覺模組需在「極致」以上畫質才會生效。啟用外掛需兩段確認，並會把目前世界標記為作弊進度。</p>
       <div id="modsCount" class="modsCount"></div>
       <div id="modsGrid" class="modsGrid"></div>
-      <div class="modalFoot"><span id="modsHint" class="small">模組可隨時開關，立即在遊戲中生效。</span><button id="modsReset" class="modsResetBtn">還原本世界預設</button><button class="close" data-close>關閉</button></div>
+      <div class="modalFoot"><span id="modsHint" class="small">模組可隨時開關，立即在遊戲中生效（但可能更卡）。</span><button id="modsReset" class="modsResetBtn">還原本世界預設</button><button class="close" data-close>關閉</button></div>
     </div>
   </div>
 
   <div id="screen-death" class="screen hidden">
     <div class="panel">
-      <h1 class="dead">你死了 !</h1>
+      <h1 class="dead">你死了 !（盜版也救不了）</h1>
       <p id="deathCause" class="tag"></p>
       <div class="col"><button id="btnRespawn" class="primary">在殘骸上醒來</button><button id="btnMenu">回主選單</button></div>
     </div>
@@ -659,12 +703,12 @@
 
   <div id="screen-help" class="screen hidden">
     <div class="panel wide">
-      <h2>操作 &amp; 生存指南</h2>
+      <h2>操作 &amp; 生存指南（盜版說明）</h2>
       <div class="helpCols">
         <div>
           <h3>移動</h3>
-          <p><b>W A S D</b> 移動 · <b>Shift</b> 疾走 · <b>空白</b> 跳躍／游泳上浮 · <b>C</b> 下潛 · <b>滑鼠</b> 視角</p>
-          <h3>快捷欄與戰鬥（Minecraft 式）</h3>
+          <p><b>W A S D</b> 移動 · <b>Shift</b> 疾走 · <b>空白</b> 跳躍／游泳上浮 · <b>C</b> 下潛 · <b>滑鼠</b> 視角（盜版卡頓時視角可能頓一下）</p>
+          <h3>快捷欄與戰鬥（Minecraft 式·仿製）</h3>
           <p><b>滾輪</b> 或 <b>1–9</b> 選取九格快捷欄；選取只是拿在手上，按 <b>V</b> 才會喝水／吃食物／用繃帶。<b>右鍵點快捷欄格可直接輪替該格物品</b>，背包面板的「指派快捷欄」可逐格更換並存檔。手持物品時按 <b>X</b> 循環裝備。第九格是開局附贈、永不折斷的小刀；左鍵揮砍會隨等級提升傷害與範圍。空手、釣竿、魚叉、魚叉槍也能打鯊魚，鯊魚在瞄準範圍內時會優先攻擊，而不是拋竿。命中會有準心 X、震動與鯊魚血量條，擊斃固定 +10 金幣。</p>
           <h3>生存</h3>
           <p>口渴比飢餓更快殺死你。雨水收集器在暴雨時效率最高；太陽能蒸餾器在晴天最強。體溫低於 35°C 會持續掉血，濕透會加速失溫。夜晚孤身一人會失去精神值，幻覺會引來不該存在的東西。</p>
@@ -688,7 +732,7 @@
           <h3>更多設定</h3>
           <p>按 <b>O</b> 可調整視野 FOV 與渲染距離，立即生效。</p>
           <h3>進度與世界</h3>
-          <p>所有人都是<b>完整版</b>，不需要登入。首頁按<b>開始漂流</b>會先進「世界選單」，像 Minecraft 一樣自己建立世界（可選世界名稱、型態、種子，也可貼上進度代碼建立）；建立後才進遊戲，之後只能進入或刪除，不能再貼代碼覆蓋。建立或切換世界時會自動產生一大串可複製的<b>進度代碼</b>，貼到另一台裝置用它建立新世界即可繼續。作弊按鈕只在啟用外掛後出現；作弊世界的代碼會自動標記作弊進度。清除網站資料會清除本機進度。</p>
+          <p>本版為<b>盜版高仿版</b>，不需要登入，但無法連接官方伺服器，且部分系統仿得不夠精細、容易卡頓。首頁按<b>開始漂流</b>會先進「世界選單」，像 Minecraft 一樣自己建立世界（可選世界名稱、型態、種子，也可貼上進度代碼建立）；建立後才進遊戲，之後只能進入或刪除，不能再貼代碼覆蓋。建立或切換世界時會自動產生一大串可複製的<b>進度代碼</b>，貼到另一台裝置用它建立新世界即可繼續。作弊按鈕只在啟用外掛後出現；作弊世界的代碼會自動標記作弊進度。清除網站資料會清除本機進度。</p>
         </div>
       </div>
       <div class="modalFoot"><span></span><button class="close" data-close>返回</button></div>
@@ -697,8 +741,8 @@
 
   <div id="panel-wiki" class="modal hidden">
     <div class="panel wide wikiPanel">
-      <h2>遊戲百科 <small>ENCYCLOPEDIA</small></h2>
-      <p class="small">完整遊戲規則、數值與系統說明，內容與目前版本一致。開局或遊戲中按 <b>K</b> 隨時查閱。</p>
+      <h2>遊戲百科（盜版仿製版） <small>ENCYCLOPEDIA · PIRATE</small></h2>
+      <p class="small">完整遊戲規則、數值與系統說明，內容與目前盜版高仿版本一致（部分說明與實際仿製效果有落差）。開局或遊戲中按 <b>K</b> 隨時查閱。</p>
       <div class="wikiTabs" id="wikiTabs"></div>
       <div class="wikiBody" id="wikiBody">
 
@@ -842,27 +886,27 @@
           <h3>深淵副本（G）</h3>
           <p>在任何地方按 <b>G</b> 或點 HUD 的「副本」即可選擇副本。共有 <b>5 個截然不同的場景</b>：沉沒金庫、珊瑚神殿、冰封沉船、熔岩鑄造廠、深淵神殿，各有專屬地形、角色外觀與怪物色調。副本是獨立封閉的 3D 競技場：你的裝備與背包會被封存，出來後原樣歸還，進場只給你<b>一把刀</b>。每張圖共 <b>5 波</b>敵人（深淵史萊姆、溺水船員、怨靈、金庫守衛，組合隨地圖變化），每隻都會直接掉金幣，通關另有 ◈ 320 獎勵。左鍵／觸控「攻擊」揮刀，連擊會提高傷害；清空所有波次後北方傳送門啟動，走進去按 <b>E</b> 結算。死亡會被拖出副本並損失三成收入。<b>每張地圖進入後冷卻 2 小時</b>，五張圖各自獨立計時。</p>
           <h3>進度代碼、8 世界與外掛</h3>
-          <p>本作<b>無雲端後端</b>，不需要登入，所有人一開始就是完整版，可使用全部 7 段畫質，世界由自己建立。進度只存在瀏覽器 <code>localStorage</code>（格式 <code>v:2</code>，向後相容），沒有自動上傳與方案開關。首頁按<b>開始漂流</b>會先進<b>世界選單</b>：只列出你已建立的世界，可進入或刪除；建立新世界時可填名稱、選 Minecraft 風格<b>世界型態</b>（標準海洋／群島／平坦海洋／放大地形／陸地世界）、設地形種子，或直接貼上進度代碼建立。世界一旦建立就不能再貼代碼覆蓋，必須刪除重創。建立／切換後「進度與世界」面板會自動填入該世界的長代碼：一般進度是 <code>OSDH1-N2-</code>（壓縮），在另一台裝置用它建立新世界即可繼續；啟用任一外掛後才會出現 <code>OSDH1-C2-</code> 作弊按鈕，作弊世界的代碼貼到哪裡，哪裡就會標記為作弊進度，從此不再出現無作弊按鈕。新代碼採 <b>壓縮 + 128 位元檢查碼</b>與<b>每段防竄改碼</b>，更短且難以亂改；舊版 <code>OSDH1-N-</code>/<code>OSDH1-C-</code> 代碼仍可貼入並自動相容。地形種子與世界型態都寫進進度代碼，跨裝置地形一致。圖鑑、商城收藏、餌料、釣竿、木筏、庇護所與快捷欄配置全部寫入存檔；模組設定、航點、副本冷卻與作弊數值各自獨立存放，不會汙染進度。清除網站資料會一併清除本機進度。</p>
+          <p>本作為<b>盜版高仿版</b>，無法連接官方伺服器，不需要登入，所有人一開始就是「高仿盜版」狀態，可使用全部畫質選項（但皆會卡頓），世界由自己建立。進度只存在瀏覽器 <code>localStorage</code>（格式 <code>v:2</code>，向後相容），沒有自動上傳與方案開關。首頁按<b>開始漂流</b>會先進<b>世界選單</b>：只列出你已建立的世界，可進入或刪除；建立新世界時可填名稱、選 Minecraft 風格<b>世界型態</b>（標準海洋／群島／平坦海洋／放大地形／陸地世界）、設地形種子，或直接貼上進度代碼建立。世界一旦建立就不能再貼代碼覆蓋，必須刪除重創。建立／切換後「進度與世界」面板會自動填入該世界的長代碼：一般進度是 <code>OSDH1-N2-</code>（壓縮），在另一台裝置用它建立新世界即可繼續；啟用任一外掛後才會出現 <code>OSDH1-C2-</code> 作弊按鈕，作弊世界的代碼貼到哪裡，哪裡就會標記為作弊進度，從此不再出現無作弊按鈕。新代碼採 <b>壓縮 + 128 位元檢查碼</b>與<b>每段防竄改碼</b>，更短且難以亂改；舊版 <code>OSDH1-N-</code>/<code>OSDH1-C-</code> 代碼仍可貼入並自動相容。地形種子與世界型態都寫進進度代碼，跨裝置地形一致。圖鑑、商城收藏、餌料、釣竿、木筏、庇護所與快捷欄配置全部寫入存檔；模組設定、航點、副本冷卻與作弊數值各自獨立存放，不會汙染進度。清除網站資料會一併清除本機進度。</p>
         </section>
 
         <section class="wikiPage" data-wiki="about">
           <h3>關於本遊戲</h3>
-          <p>《Ocean Survival: Deep Horizon》是一款<b>零依賴</b>、可直接雙擊 <code>index.html</code> 執行的開放世界海洋生存遊戲。所有幾何、材質、貼圖、音效皆由程式即時生成，伺服器或網路。</p>
+          <p>《Ocean Survival: Deep Horizon》是一款<b>零依賴</b>、可直接雙擊 <code>index.html</code> 執行的開放世界海洋生存遊戲。所有幾何、材質、貼圖、音效皆由程式即時生成，部分仿製細節與效能表現可能不夠完美。</p>
           <p>引擎：Deep Horizon Engine（自製 WebGL2 前向渲染器），最新版本 <b>5.0</b>。本版共 19 支程式、51 項模組（37 正規＋14 外掛）、8 個世界與進度代碼。授權：可自由修改與遊玩。</p>
           <h3>所屬公司</h3>
-          <p class="wikiCompany">本作品所屬公司：<a href="https://frx-2026.vercel.app/" target="_blank" rel="noopener noreferrer">FRX</a></p>
+          <p class="wikiCompany">本作品所屬公司：<a href="https://frx-2026.vercel.app/" target="_blank" rel="noopener noreferrer">ggtcn</a></p>
           <p class="small">網址：https://frx-2026.vercel.app/</p>
         </section>
 
       </div>
-      <div class="modalFoot"><span class="small">遊戲內百科。所屬公司：<a href="https://frx-2026.vercel.app/" target="_blank" rel="noopener noreferrer">FRX</a></span><button class="close" data-close>關閉</button></div>
+      <div class="modalFoot"><span class="small">遊戲內百科。所屬公司：<a href="https://frx-2026.vercel.app/" target="_blank" rel="noopener noreferrer">ggtcn</a></span><button class="close" data-close>關閉</button></div>
     </div>
   </div>
 
   <div id="screen-loading" class="hidden">
     <div class="mcLoadInner">
       <div class="mcLogo">
-        <div class="mcLogoTop">FRX · DEEP HORIZON ENGINE</div>
+        <div class="mcLogoTop">ggtcn · DEEP HORIZON ENGINE</div>
         <div class="mcTitle">OCEAN SURVIVAL</div>
         <div class="mcSubtitle">D E E P &nbsp; H O R I Z O N</div>
       </div>
@@ -871,7 +915,7 @@
         <div class="mcBarWrap"><div id="loadBar"><i></i></div><span id="loadPct">0%</span></div>
       </div>
       <div id="loadTip" class="mcTip">提示：按 WASD 移動，滑鼠轉視角。</div>
-      <div class="mcFooter">本機完整版 · 旗艦版 · v5.0 · FRX</div>
+      <div class="mcFooter">本機完整版 · 旗艦版 · v5.0 · ggtcn</div>
     </div>
   </div>
 
@@ -938,7 +982,7 @@
         var tv = Number(q.get('time'));
         if (OS.Game && Number.isFinite(tv)) OS.Game.dayTime = tv;
       }, 120);
-      if (q.get('drifter')) setTimeout(function () {
+      if (q.has('drifter')) setTimeout(function () {
         if (OS.Game && OS.Game.started) OS.Game.spawnDrifter(q.get('drifter'), 18);
       }, 1200);
       if (q.has('frames')) setTimeout(function () {
@@ -1470,7 +1514,7 @@
         R.update(1.0, G);
         if (!(R.stores.water > 0)) throw new Error('海水過濾器未產水');
         if (!(R.stores.fuel > 0)) throw new Error('鑽油井未產燃料');
-        // 每秒產量小於 1，先補到提取門檻再驗證 useDevice 的取出邏輯
+        // FRX官更財產禁止盜版
         R.stores.water = Math.max(R.stores.water, 4);
         R.stores.fuel = Math.max(R.stores.fuel, 4);
         var w0 = P.inv.water || 0, f0 = P.inv.fuel || 0;
